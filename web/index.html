@@ -97,6 +97,10 @@ aside{border-right:1px solid var(--line);background:var(--p1);display:flex;flex-
 .cue-vol{display:inline-flex;align-items:center;gap:4px;color:var(--dim)}.cue-vol input{width:80px;accent-color:#3fb6ff}
 .cue-dev{height:30px;font-size:12px;max-width:170px;padding:0 6px}
 .cbtn.air{border-color:#1f5c38;color:#5fe39a}
+.zoomctl{position:absolute;top:2px;right:30px;display:flex;align-items:center;gap:2px;background:#0b1118e6;border:1px solid #23415c;border-radius:6px;padding:1px;z-index:2}
+.zoomctl button{height:18px;min-width:20px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#cfe9ff;font-size:13px;line-height:1;cursor:pointer}
+.zoomctl button:hover:not(:disabled){background:#1d4f73}.zoomctl button:disabled{opacity:.35;cursor:default}
+.zoomctl .fit{font-size:11px}.zoomctl span{font-size:11px;color:#7fd0ff;min-width:34px;text-align:center}
 .cuewave{height:clamp(40px,5.5vh,72px)!important;margin-top:4px!important;flex:none!important;cursor:pointer}
 .split{display:none;flex:none;height:9px;cursor:row-resize;position:relative;background:var(--bg);touch-action:none}
 .split::before{content:'';position:absolute;left:0;right:0;top:4px;height:1px;background:var(--line)}
@@ -535,7 +539,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
     <button class="cbtn air" id="qAir" title="เล่นเพลงนี้บนเครื่องหลัก — Enter"><svg class="ic"><use href="#i-play"/></svg>ออกอากาศ</button>
     <button class="mini" id="qClose" title="ปิดแถบพรีวิว"><svg class="ic"><use href="#i-x"/></svg></button>
    </div>
-   <div class="wavewrap cuewave" id="qWaveW" title="คลิกเพื่อเลื่อนตำแหน่งพรีวิว · ลากธงเหลืองเพื่อปรับ In/Out"><canvas id="qWave"></canvas><div class="tip num" id="qTip"></div></div>
+   <div class="wavewrap cuewave" id="qWaveW" title="คลิกเพื่อเลื่อนตำแหน่งพรีวิว · ลากธงเหลืองเพื่อปรับ In/Out · หมุนลูกกลิ้งเพื่อซูม"><canvas id="qWave"></canvas><div class="tip num" id="qTip"></div><div class="zoomctl" title="ซูมเส้นเสียงพรีวิว: หมุนลูกกลิ้งบนเส้นเสียง · Shift+ลูกกลิ้งเพื่อเลื่อน"><button type="button" id="qZout" aria-label="ซูมออก">−</button><span class="num" id="qZl">พอดี</span><button type="button" id="qZin" aria-label="ซูมเข้า">+</button><button type="button" id="qZfit" class="fit" disabled>พอดี</button></div></div>
   </div>
   </div>
   <div class="split" id="split" role="separator" aria-orientation="horizontal" title="ลากเพื่อปรับสัดส่วนเครื่องเล่น/บอร์ดเพลย์ลิสต์ · ดับเบิลคลิกเพื่อกลับค่าเริ่มต้น (1:3)"></div>
@@ -902,11 +906,11 @@ function sizeCanvas(c){const r=c.getBoundingClientRect();dpr=devicePixelRatio||1
 const RH=22,GRID='#103d22',WAV='#43d695',WAV_UP='#2a8a5d';
 const tStep=pps=>[1,2,5,10,15,20,30,60,120,300,600,900,1800,3600].find(x=>x*pps>=80)||7200;
 function waveGeom(){const rh=Math.round(Math.min(RH,Math.max(12,H/dpr*.28))*dpr);return{rh,cy:rh+(H-rh)/2,half:(H-rh)/2*.97}}
-function drawGrid(g,du,grid=GRID,mid='#1c5a35'){const {rh,cy,half}=waveGeom();g.fillStyle='#000';g.fillRect(0,0,W,H);
+function drawGrid(g,du,grid=GRID,mid='#1c5a35',v0=0,v1=du){const {rh,cy,half}=waveGeom();g.fillStyle='#000';g.fillRect(0,0,W,H);
  g.fillStyle='#1d1f22';g.fillRect(0,0,W,rh);g.fillStyle='#2c2f33';g.fillRect(0,rh-dpr,W,dpr);
  g.font=`${Math.max(8,Math.min(11,rh/dpr-9))*dpr}px "IBM Plex Sans Thai",sans-serif`;g.textBaseline='middle';
- if(du>0){const pps=W/dpr/du,st_=tStep(pps),sub=st_/4;
-  for(let t=sub;t<du;t+=sub){const x=Math.round(t/du*W);const major=Math.abs(t/st_-Math.round(t/st_))<1e-6;
+ const span=v1-v0;if(du>0&&span>0){const pps=W/dpr/span,st_=tStep(pps),sub=st_/4;
+  for(let k=Math.max(1,Math.ceil(v0/sub));k*sub<v1;k++){const t=k*sub;const x=Math.round((t-v0)/span*W);const major=k%4===0;
    g.fillStyle=major?'#8d949c':'#555a60';g.fillRect(x,rh-(major?9:5)*dpr,dpr,(major?9:5)*dpr-dpr);
    if(major){g.fillStyle=grid;g.fillRect(x,rh,dpr,H-rh);g.fillStyle='#b8bec5';g.fillText(fmt(t),x+4*dpr,rh/2-dpr)}}}
  g.fillStyle='#6d737a';g.fillText('hms',6*dpr,rh/2-dpr);
@@ -917,12 +921,13 @@ function buildWave(){sizeCanvas(wv);W=wv.width;H=wv.height;wBase=wHi=null;const 
   if(m?.pv===2)paintPeaks(g,m,col,'#ff3b30');return c};
  wBase=mk(WAV_UP,true);wHi=m?.pv===2?mk(WAV,true):null}
 const td=new Float32Array(2048);
-function drawRegions(wc,mm,du){const {rh}=waveGeom();if(du&&hasCue(mm)){const S=segs(mm,du),R=regs(mm),si=selIdx(mm);wc.fillStyle='#000000b0';let px0=0;for(const g of S){const a1=g.in/du*W;wc.fillRect(px0,rh,Math.max(0,a1-px0),H-rh);px0=g.out/du*W}wc.fillRect(px0,rh,W-px0,H-rh);
+function drawRegions(wc,mm,du,v0=0,v1=du){const {rh}=waveGeom();const X=t=>(t-v0)/(v1-v0)*W;if(du&&hasCue(mm)){const S=segs(mm,du),R=regs(mm),si=selIdx(mm);wc.fillStyle='#000000b0';let px0=0;for(const g of S){const a1=X(g.in);wc.fillRect(px0,rh,Math.max(0,a1-px0),H-rh);px0=X(g.out)}wc.fillRect(px0,rh,W-px0,H-rh);
   wc.font=`700 ${10*dpr}px sans-serif`;wc.textBaseline='middle';
-  R.forEach((r,i)=>{const xi=r.in/du*W,xo=rOut(r,du)/du*W,sel=i===si,col=sel?'#f5c211':'#a8861a';wc.fillStyle=sel?'#f5c2111c':'#f5c2110a';wc.fillRect(xi,rh,xo-xi,H-rh);
+  R.forEach((r,i)=>{const xi=X(r.in),xo=X(rOut(r,du)),sel=i===si,col=sel?'#f5c211':'#a8861a';wc.fillStyle=sel?'#f5c2111c':'#f5c2110a';wc.fillRect(xi,rh,xo-xi,H-rh);
    for(const [xx,lb,isIn] of [[xi,`${i+1}▸`,1],[xo,`◂${i+1}`,0]]){wc.fillStyle=col;wc.fillRect(Math.round(xx)-dpr/2,rh,Math.max(1,dpr),H-rh);const fw=22*dpr,fx=isIn?xx:xx-fw;wc.fillRect(fx,2*dpr,fw,rh-4*dpr);wc.fillStyle='#1a1400';wc.fillText(lb,fx+4*dpr,rh/2)}})}}
-function paintPeaks(g,m,col,clipCol='#ff3b30'){const {cy,half}=waveGeom(),lo=m.pmin,hi=m.pmax,n=lo.length,gl=dbLin(m.gain||0)/1000,cap=Math.max(1,Math.round(3*dpr));
- for(let px=0;px<W;px++){const s0=Math.floor(px/W*n),e0=Math.max(s0+1,Math.floor((px+1)/W*n));let a=0,b=0;for(let j=s0;j<e0&&j<n;j++){if(hi[j]>b)b=hi[j];if(lo[j]<a)a=lo[j]}
+function paintPeaks(g,m,col,clipCol='#ff3b30',v0=null,v1=null,D=0){const {cy,half}=waveGeom(),lo=m.pmin,hi=m.pmax,n=lo.length,gl=dbLin(m.gain||0)/1000,cap=Math.max(1,Math.round(3*dpr));
+ const zoom=v0!=null&&D>0,f0=zoom?v0/D:0,fs=zoom?(v1-v0)/D:1;
+ for(let px=0;px<W;px++){const s0=Math.floor((f0+px/W*fs)*n),e0=Math.max(s0+1,Math.floor((f0+(px+1)/W*fs)*n));let a=0,b=0;for(let j=s0;j<e0&&j<n;j++){if(hi[j]>b)b=hi[j];if(lo[j]<a)a=lo[j]}
   let t=b*gl,u=a*gl;const ct=t>1,cb=u<-1;t=Math.min(1,t);u=Math.max(-1,u);g.fillStyle=col;const y1=cy-t*half;g.fillRect(px,y1,1,Math.max(1,(t-u)*half));
   if(ct||cb){g.fillStyle=clipCol;if(ct)g.fillRect(px,cy-half,1,cap);if(cb)g.fillRect(px,cy+half-cap,1,cap)}}}
 function withDims(w,h,fn){const a=W,b=H;W=w;H=h;try{return fn()}finally{W=a;H=b}}
@@ -938,8 +943,8 @@ function drawWave(){if(!W)return;const d=decks[A],du=dur(),t=d.el.currentTime||0
  if(hoverX>=0&&du){wc.fillStyle='#ffffff55';wc.fillRect(hoverX*dpr,rh,dpr,H-rh)}}
 let scrub=false;const posAt=e=>{const r=wv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
 let dragCue=null;function cueNear(e){return nearFlag(wv,curM(),dur(),e)}
-function nearFlag(cv,m,du,e){if(!m||!du||!hasCue(m))return null;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(y>RH+4)return null;let best=null,bd=15;
- regs(m).forEach((r,i)=>{const xi=r.in/du*b.width,xo=rOut(r,du)/du*b.width;const di=Math.abs(x-(xi+11)),dd=Math.abs(x-(xo-11));if(di<bd){bd=di;best={r,edge:'in',i}}if(dd<bd){bd=dd;best={r,edge:'out',i}}});return best}
+function nearFlag(cv,m,du,e,v0=0,v1=du){if(!m||!du||!hasCue(m))return null;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(y>RH+4)return null;let best=null,bd=15;
+ const X=t=>(t-v0)/(v1-v0)*b.width;regs(m).forEach((r,i)=>{const xi=X(r.in),xo=X(rOut(r,du));const di=Math.abs(x-(xi+11)),dd=Math.abs(x-(xo-11));if(di<bd){bd=di;best={r,edge:'in',i}}if(dd<bd){bd=dd;best={r,edge:'out',i}}});return best}
 function dragCueTo(t){dragFlagTo(dragCue,curM(),dur(),t)}
 function dragFlagTo(c,m,du,t){if(!m||!c)return;if(c.edge==='in')c.r.in=Math.max(0,Math.min(t,rOut(c.r,du)-.1));else{const v=Math.max(c.r.in+.1,t);c.r.out=du&&v>=du-.05?0:v}sortRegs(m,c.r);saveMeta(m);outHit=false;cuesChanged(false)}
 $('#waveW').addEventListener('pointerdown',e=>{if(!decks[A].fid)return;$('#waveW').setPointerCapture(e.pointerId);dragCue=cueNear(e);if(dragCue){const m=curM();m.cueSel=dragCue.i;updCueInfo();return}scrub=true;seek(posAt(e)*dur())});
@@ -956,18 +961,23 @@ const cueM=()=>files.get(cueF);
 const cueDur=()=>{const e=cueEl.duration;return isFinite(e)&&e>0?e:(cueM()?.duration||0)};
 if(st.cueVol==null)st.cueVol=.8;cueEl.volume=st.cueVol;$('#qVol').value=st.cueVol;
 async function openCue(fid){const m=files.get(fid);if(!m)return;$('#cue').hidden=false;if(cueF===fid){updCueStrip();return}
- const my=++cueTok;cueEl.pause();cueStop=null;cueF=fid;cueBase=null;updCueStrip();
+ const my=++cueTok;cueEl.pause();cueStop=null;cueF=fid;cueBase=null;cueV={a:0,s:0};updCueStrip();
  try{const b=await getBlob(fid);if(my!==cueTok)return;if(cueUrl)URL.revokeObjectURL(cueUrl);cueUrl=URL.createObjectURL(b);cueEl.src=cueUrl;await waitMeta(cueEl);if(my!==cueTok)return;cueEl.currentTime=cin(m)}catch(e){toast('เปิดพรีวิวไฟล์นี้ไม่ได้: '+m.name)}
  if(m.pv!==2&&!m.noPeaks)queuePeaks([fid]);buildCue();updCueStrip()}
 function closeCue(){cueEl.pause();cueStop=null;$('#cue').hidden=true;cueF=null;cueTok++;updCueStrip()}
-function buildCue(){if($('#cue').hidden)return;sizeCanvas(qv);cW=qv.width;cH=qv.height;const m=cueM(),du=cueDur();
- cueBase=withDims(cW,cH,()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');drawGrid(g,du,'#0f2a3d','#1d4f73');
-  if(m?.pv===2)paintPeaks(g,m,CUEW,'#ff3b30');
+let cueV={a:0,s:0};/* visible window: start a, span s (0 = whole file) */
+function cueView(){const du=cueDur();let sp=cueV.s>0?Math.min(cueV.s,du):du;let a=Math.max(0,Math.min(cueV.a,du-sp));if(!(sp>0))return[0,du||1];return[a,a+sp]}
+function setCueView(a,sp){const du=cueDur();if(!du)return;sp=Math.max(2,Math.min(du,sp));if(sp>=du-.01){cueV={a:0,s:0}}else{cueV={a:Math.max(0,Math.min(du-sp,a)),s:sp}}cueBase=null;updZoomLbl()}
+function updZoomLbl(){const du=cueDur(),[v0,v1]=cueView();const z=du?du/(v1-v0):1;$('#qZl').textContent=z>1.05?'×'+(z<10?z.toFixed(1):Math.round(z)):'พอดี';$('#qZfit').disabled=z<=1.05}
+function buildCue(){if($('#cue').hidden)return;sizeCanvas(qv);cW=qv.width;cH=qv.height;const m=cueM(),du=cueDur(),[v0,v1]=cueView();
+ cueBase=withDims(cW,cH,()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');drawGrid(g,du,'#0f2a3d','#1d4f73',v0,v1);
+  if(m?.pv===2)paintPeaks(g,m,CUEW,'#ff3b30',v0,v1,m.duration||du);
   else{g.fillStyle='#8a96a5';g.font=`${12*dpr}px sans-serif`;g.fillText(m&&!m.noPeaks?'กำลังวิเคราะห์เส้นเสียง…':'',10*dpr,RH*dpr+16*dpr)}
   return c})}
-function drawCue(){if($('#cue').hidden||!cW)return;if(!cueBase)buildCue();if(!cueBase)return;const du=cueDur(),t=cueEl.currentTime||0;
- withDims(cW,cH,()=>{const {rh}=waveGeom();qc.clearRect(0,0,W,H);qc.drawImage(cueBase,0,0);drawRegions(qc,cueM(),du);
-  if(du){const px=Math.round(t/du*W);qc.fillStyle='#ffffff';qc.fillRect(px-dpr/2,rh,Math.max(1,dpr*1.5),H-rh);qc.fillStyle='#3fb6ff';qc.beginPath();qc.moveTo(px-6*dpr,4*dpr);qc.lineTo(px+6*dpr,4*dpr);qc.lineTo(px+6*dpr,12*dpr);qc.lineTo(px,rh-2*dpr);qc.lineTo(px-6*dpr,12*dpr);qc.closePath();qc.fill()}
+function drawCue(){if($('#cue').hidden||!cW)return;if(!cueBase)buildCue();if(!cueBase)return;const du=cueDur(),t=cueEl.currentTime||0,[v0,v1]=cueView();
+ withDims(cW,cH,()=>{const {rh}=waveGeom();qc.clearRect(0,0,W,H);qc.drawImage(cueBase,0,0);drawRegions(qc,cueM(),du,v0,v1);
+  if(du&&v1-v0<du-.01){const bw=Math.max(8*dpr,(v1-v0)/du*W),bx=v0/du*W;qc.fillStyle='#ffffff1a';qc.fillRect(0,H-3*dpr,W,3*dpr);qc.fillStyle='#3fb6ffcc';qc.fillRect(bx,H-3*dpr,bw,3*dpr)}
+  if(du&&t>=v0&&t<=v1){const px=Math.round((t-v0)/(v1-v0)*W);qc.fillStyle='#ffffff';qc.fillRect(px-dpr/2,rh,Math.max(1,dpr*1.5),H-rh);qc.fillStyle='#3fb6ff';qc.beginPath();qc.moveTo(px-6*dpr,4*dpr);qc.lineTo(px+6*dpr,4*dpr);qc.lineTo(px+6*dpr,12*dpr);qc.lineTo(px,rh-2*dpr);qc.lineTo(px-6*dpr,12*dpr);qc.closePath();qc.fill()}
   if(cueHover>=0&&du){qc.fillStyle='#ffffff55';qc.fillRect(cueHover*dpr,rh,dpr,H-rh)}})}
 function updCueStrip(){const m=cueM(),R=regs(m),n=R.length,du=cueDur();{const g=m?.gain||0;if(document.activeElement!==$('#qGain'))$('#qGain').value=g;$('#qGainV').textContent=`${g>0?'+':''}${g.toFixed(1)} dB`;$('#qGain').disabled=$('#qAuto').disabled=!m;cueEl.volume=Math.min(1,st.cueVol*dbLin(g))}
  $('#qName').textContent=m?baseName(m.name):'—';$('#qFolder').textContent=m?m.folder:'';
@@ -979,9 +989,10 @@ async function cuePlay(region){const m=cueM();if(!m)return toast('คลิก�
  if(!region&&!cueEl.paused){cueEl.pause();cueStop=null;updCueStrip();return}
  if(region){const b=cueSelBounds(m);cueEl.currentTime=b.in;cueStop=b.out;cueBack=b.in}else{cueStop=null;if(cueEl.ended||cueEl.currentTime>=cueDur()-.05)cueEl.currentTime=cin(m)}
  try{await cueEl.play()}catch(e){toast('พรีวิวไม่ได้ — กดอีกครั้ง')}updCueStrip()}
-cueEl.addEventListener('pause',updCueStrip);cueEl.addEventListener('play',updCueStrip);cueEl.addEventListener('loadedmetadata',()=>{cueBase=null});
+cueEl.addEventListener('pause',updCueStrip);cueEl.addEventListener('play',updCueStrip);cueEl.addEventListener('loadedmetadata',()=>{cueBase=null;updZoomLbl()});
 function cueTick(){if($('#cue').hidden)return;const t=cueEl.currentTime||0,du=cueDur();
  if(cueStop!=null&&!cueEl.paused&&t>=cueStop-.03){cueEl.pause();cueEl.currentTime=cueBack;cueStop=null}
+ if(!cueEl.paused&&cueV.s>0&&!cueScrub){const [v0,v1]=cueView(),sp=v1-v0;if(t>v1-sp*.04||t<v0)setCueView(t-sp*.1,sp)}
  const txt=`${fmtT(t)} / ${fmt(du)}`;if($('#qTime').textContent!==txt)$('#qTime').textContent=txt;drawCue()}
 $('#qPlay').onclick=()=>cuePlay(false);$('#qReg').onclick=()=>cuePlay(true);
 $('#qIn').onclick=()=>setCueFor(cueM(),cueDur(),'in',cueEl.currentTime);$('#qOut').onclick=()=>setCueFor(cueM(),cueDur(),'out',cueEl.currentTime);
@@ -1015,12 +1026,19 @@ $('#qAuto').onclick=async()=>{const m=cueM();if(!m)return;const bt=$('#qAuto');b
 $('#qClose').onclick=closeCue;
 $('#qAir').onclick=()=>{if(!rowSel||!cueF)return;const q=queueOf(rowSel.src);let i=q.findIndex(x=>x.k===rowSel.k);if(i<0)i=q.findIndex(x=>x.f===cueF);if(i<0)return toast('ไม่พบเพลงนี้ในรายการ');cueEl.pause();playAt(rowSel.src,i,{fade:isPlaying()&&S().xfManual?S().xf:0})};
 const qPos=e=>{const r=qv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
-$('#qWaveW').addEventListener('pointerdown',e=>{if(!cueF)return;$('#qWaveW').setPointerCapture(e.pointerId);cueDrag=nearFlag(qv,cueM(),cueDur(),e);if(cueDrag){cueM().cueSel=cueDrag.i;cuesChanged(false);return}cueScrub=true;cueEl.currentTime=qPos(e)*cueDur();cueStop=null});
-$('#qWaveW').addEventListener('pointermove',e=>{const r=qv.getBoundingClientRect();cueHover=e.clientX-r.left;const du=cueDur(),tip=$('#qTip');if(du){tip.style.display='block';tip.style.left=cueHover+'px';tip.textContent=fmt(qPos(e)*du)}
- if(cueDrag)dragFlagTo(cueDrag,cueM(),du,qPos(e)*du);else if(cueScrub)cueEl.currentTime=qPos(e)*du;$('#qWaveW').style.cursor=cueDrag||nearFlag(qv,cueM(),du,e)?'ew-resize':'pointer'});
+const qT=e=>{const [v0,v1]=cueView();return v0+qPos(e)*(v1-v0)};
+$('#qWaveW').addEventListener('pointerdown',e=>{if(!cueF||e.target.closest('.zoomctl'))return;$('#qWaveW').setPointerCapture(e.pointerId);cueDrag=nearFlag(qv,cueM(),cueDur(),e,...cueView());if(cueDrag){cueM().cueSel=cueDrag.i;cuesChanged(false);return}cueScrub=true;cueEl.currentTime=qT(e);cueStop=null});
+$('#qWaveW').addEventListener('pointermove',e=>{const r=qv.getBoundingClientRect();cueHover=e.clientX-r.left;const du=cueDur(),tip=$('#qTip');if(du){tip.style.display='block';tip.style.left=cueHover+'px';tip.textContent=fmtT(qT(e))}
+ if(cueDrag)dragFlagTo(cueDrag,cueM(),du,qT(e));else if(cueScrub)cueEl.currentTime=qT(e);$('#qWaveW').style.cursor=cueDrag||nearFlag(qv,cueM(),du,e,...cueView())?'ew-resize':'pointer'});
 $('#qWaveW').addEventListener('pointerup',()=>{cueScrub=false;if(cueDrag){cueDrag=null;renderList()}});
 $('#qWaveW').addEventListener('pointerleave',()=>{cueHover=-1;$('#qTip').style.display='none'});
 new ResizeObserver(()=>{cueBase=null}).observe($('#qWaveW'));
+/* zoom: wheel = zoom at the cursor, Shift+wheel / sideways = scroll, buttons − + fit */
+$('#qWaveW').addEventListener('wheel',e=>{if(!cueF||!cueDur())return;e.preventDefault();const [v0,v1]=cueView(),sp=v1-v0,r=qv.getBoundingClientRect();
+ if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=(e.deltaX||e.deltaY)/r.width*sp;setCueView(v0+d,sp);return}
+ const f=qPos(e),tc=v0+f*sp,ns=sp*Math.exp(e.deltaY*.0018);setCueView(tc-f*Math.max(2,Math.min(cueDur(),ns)),ns)},{passive:false});
+function zoomBy(k){const [v0,v1]=cueView(),sp=v1-v0,t=cueEl.currentTime||0,c=(t>=v0&&t<=v1)?t:(v0+v1)/2,ns=sp*k;setCueView(c-(c-v0)/sp*ns,ns)}
+$('#qZin').onclick=e=>{e.stopPropagation();zoomBy(.5)};$('#qZout').onclick=e=>{e.stopPropagation();zoomBy(2)};$('#qZfit').onclick=e=>{e.stopPropagation();setCueView(0,cueDur())};
 /* audio output devices: preview to headphones, programme to the PA */
 const canSink='setSinkId'in HTMLMediaElement.prototype;
 async function listOutputs(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audiooutput');return ds}catch(e){return[]}}
