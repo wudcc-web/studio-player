@@ -1,9 +1,11 @@
 // Studio Player — native desktop shell (Electron)
-const { app, BrowserWindow, Menu, dialog, shell, screen, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, dialog, shell, screen, ipcMain, net } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const pkg = require('./package.json');
 const pub = (pkg.build && pkg.build.publish && pkg.build.publish[0]) || {};
 const RELEASES = `https://github.com/${pub.owner}/${pub.repo}/releases`;
+const isMac = process.platform === 'darwin';
+const MOD = isMac ? 'Cmd' : 'Ctrl';
 const path = require('path');
 const fs = require('fs');
 
@@ -39,29 +41,41 @@ const zoomSoon = () => { clearTimeout(zt); zt = setTimeout(applyZoom, 60); };
 
 function stepZoom(d) { cfg.userZoom = d === 0 ? 1 : Math.max(0.5, Math.min(2, (cfg.userZoom || 1) * (d > 0 ? 1.1 : 1 / 1.1))); applyZoom(); saveCfg(); buildMenu(); }
 
+const SITE = `https://${pub.owner}.github.io/${pub.repo}/`;
+function about() { dialog.showMessageBox(win, { type: 'info', title: 'Studio Player', message: 'Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์\n' + SITE }); }
+
 function buildMenu() {
   const tpl = [
+    ...(isMac ? [{ label: 'Studio Player', submenu: [
+      { label: 'เกี่ยวกับ Studio Player', click: about },
+      { label: 'ตรวจสอบการอัปเดต…', click: () => checkUpdate(true) },
+      { type: 'separator' },
+      { label: 'ซ่อน Studio Player', role: 'hide' }, { label: 'ซ่อนแอปอื่น', role: 'hideOthers' }, { label: 'แสดงทั้งหมด', role: 'unhide' },
+      { type: 'separator' },
+      { label: 'ออกจาก Studio Player', role: 'quit' } ] }] : []),
     { label: 'ไฟล์', submenu: [
       { label: 'โหลดหน้าแอปใหม่', accelerator: 'CmdOrCtrl+R', click: () => win && win.reload() },
-      { type: 'separator' },
-      { label: 'ออกจากโปรแกรม', accelerator: 'Alt+F4', role: 'quit' } ] },
+      ...(isMac ? [{ type: 'separator' }, { label: 'ปิดหน้าต่าง', role: 'close' }] : [{ type: 'separator' }, { label: 'ออกจากโปรแกรม', accelerator: 'Alt+F4', role: 'quit' }]) ] },
+    { label: 'แก้ไข', submenu: [
+      { label: 'เลิกทำ', role: 'undo' }, { label: 'ทำซ้ำ', role: 'redo' }, { type: 'separator' },
+      { label: 'ตัด', role: 'cut' }, { label: 'คัดลอก', role: 'copy' }, { label: 'วาง', role: 'paste' }, { label: 'เลือกทั้งหมด', role: 'selectAll' } ] },
     { label: 'มุมมอง', submenu: [
       { label: 'ปรับขนาดตามหน้าต่างอัตโนมัติ', type: 'checkbox', checked: !!cfg.autoScale, click: (m) => { cfg.autoScale = m.checked; applyZoom(); saveCfg(); } },
       { label: 'ขยายตัวอักษร/ส่วนต่างๆ', accelerator: 'CmdOrCtrl+=', click: () => stepZoom(1) },
       { label: 'ย่อตัวอักษร/ส่วนต่างๆ', accelerator: 'CmdOrCtrl+-', click: () => stepZoom(-1) },
       { label: 'ขนาดปกติ', accelerator: 'CmdOrCtrl+0', click: () => stepZoom(0) },
       { type: 'separator' },
-      { label: 'เต็มจอ', accelerator: 'F11', click: () => win && win.setFullScreen(!win.isFullScreen()) },
+      { label: 'เต็มจอ', accelerator: isMac ? 'Ctrl+Cmd+F' : 'F11', click: () => win && win.setFullScreen(!win.isFullScreen()) },
       { label: 'อยู่บนสุดเสมอ', type: 'checkbox', checked: !!cfg.onTop, click: (m) => { cfg.onTop = m.checked; win.setAlwaysOnTop(m.checked); saveCfg(); } },
       { type: 'separator' },
-      { label: 'เครื่องมือนักพัฒนา', accelerator: 'Ctrl+Shift+I', click: () => win && win.webContents.toggleDevTools() } ] },
+      { label: 'เครื่องมือนักพัฒนา', accelerator: isMac ? 'Alt+Cmd+I' : 'Ctrl+Shift+I', click: () => win && win.webContents.toggleDevTools() } ] },
     { label: 'ช่วยเหลือ', submenu: [
       { label: 'คีย์ลัด', click: () => dialog.showMessageBox(win, { type: 'info', title: 'คีย์ลัด', message: 'คีย์ลัด Studio Player',
-        detail: 'Space เล่น/พัก · S หยุด · N ถัดไป · P ก่อนหน้า\n←/→ เลื่อน 5 วิ (Shift = 30 วิ) · ↑/↓ ระดับเสียง · M ปิดเสียง\nI ตั้ง In · O ตั้ง Out · V พรีวิวช่วง · Enter เล่นเพลงที่เลือก\nF เต็มจอวิดีโอ · F11 เต็มจอแอป · Ctrl +/− ขยาย/ย่อ · Ctrl 0 ขนาดปกติ' }) },
+        detail: 'Space เล่น/พัก · S หยุด · N ถัดไป · P ก่อนหน้า\n←/→ เลื่อน 5 วิ (Shift = 30 วิ) · ↑/↓ ระดับเสียง · M ปิดเสียง\nI ตั้ง In · O ตั้ง Out · V พรีวิวช่วง · Enter เล่นเพลงที่เลือก\nF เต็มจอวิดีโอ · ' + (isMac ? 'Ctrl+Cmd+F' : 'F11') + ' เต็มจอแอป · ' + MOD + ' +/− ขยาย/ย่อ · ' + MOD + ' 0 ขนาดปกติ' }) },
       { label: 'ตรวจสอบการอัปเดต…', click: () => checkUpdate(true) },
-      { label: 'หน้าดาวน์โหลด (GitHub Releases)', click: () => shell.openExternal(RELEASES) },
+      { label: 'หน้าดาวน์โหลด', click: () => shell.openExternal(SITE) },
       { type: 'separator' },
-      { label: 'เกี่ยวกับ', click: () => dialog.showMessageBox(win, { type: 'info', title: 'Studio Player', message: 'Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์' }) } ] }
+      { label: 'เกี่ยวกับ', click: about } ] }
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
 }
@@ -108,7 +122,25 @@ function createWindow() {
 // ---------- auto-update from GitHub Releases ----------
 let upd = { state: 'idle' }, manualCheck = false;
 function sendUpd(s) { upd = { ...upd, ...s }; if (win && !win.isDestroyed()) win.webContents.send('update:status', upd); }
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+async function macCheck(manual) {
+  try {
+    const r = await net.fetch(`https://api.github.com/repos/${pub.owner}/${pub.repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'StudioPlayer' } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(), v = String(j.tag_name || '').replace(/^v/, ''), dmg = (j.assets || []).find(a => /\.dmg$/i.test(a.name));
+    if (v && dmg && newer(v, app.getVersion())) {
+      sendUpd({ state: 'manual', version: v, url: dmg.browser_download_url });
+      if (manual) installUpdate();
+    } else {
+      sendUpd({ state: 'latest' });
+      if (manual) dialog.showMessageBox(win, { type: 'info', title: 'อัปเดต', message: 'คุณใช้เวอร์ชันล่าสุดแล้ว', detail: 'เวอร์ชัน ' + app.getVersion() });
+    }
+  } catch (e) {
+    if (manual) dialog.showMessageBox(win, { type: 'warning', title: 'อัปเดต', message: 'ตรวจสอบการอัปเดตไม่สำเร็จ', detail: 'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือดาวน์โหลดเองได้ที่\n' + SITE });
+  }
+}
 function setupUpdater() {
+  if (isMac) { setTimeout(() => checkUpdate(false), 8000); setInterval(() => checkUpdate(false), 4 * 3600 * 1000); return; }
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.on('checking-for-update', () => sendUpd({ state: 'checking' }));
@@ -131,10 +163,17 @@ function setupUpdater() {
 function checkUpdate(manual) {
   if (!app.isPackaged) { if (manual) dialog.showMessageBox(win, { type: 'info', message: 'โหมดพัฒนา: ไม่ตรวจสอบอัปเดต' }); return; }
   if (upd.state === 'ready') { if (manual) installUpdate(); return; }
+  if (isMac) { if (upd.state === 'manual' && manual) return installUpdate(); return macCheck(manual); }
   manualCheck = manual;
   autoUpdater.checkForUpdates().catch(() => {});
 }
 async function installUpdate() {
+  if (upd.state === 'manual') {
+    const r = await dialog.showMessageBox(win, { type: 'info', buttons: ['ภายหลัง', 'ดาวน์โหลด'], defaultId: 1, cancelId: 0, title: 'มีเวอร์ชันใหม่',
+      message: `Studio Player ${upd.version} พร้อมให้ดาวน์โหลด`, detail: 'เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก Studio Player ไปทับในโฟลเดอร์ Applications\nคลังเพลงและเพลย์ลิสต์ยังอยู่ครบ' });
+    if (r.response === 1) shell.openExternal(upd.url);
+    return;
+  }
   if (upd.state !== 'ready') return;
   let playing = false;
   try { playing = await win.webContents.executeJavaScript("document.querySelector('#stateLbl')?.textContent==='กำลังเล่น'"); } catch (e) {}
@@ -148,8 +187,9 @@ async function installUpdate() {
 ipcMain.handle('app:version', () => app.getVersion());
 ipcMain.handle('update:check', () => checkUpdate(true));
 ipcMain.handle('update:install', () => installUpdate());
-ipcMain.handle('update:releases', () => shell.openExternal(RELEASES));
+ipcMain.handle('update:releases', () => shell.openExternal(SITE));
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => { createWindow(); setupUpdater(); });
 app.on('window-all-closed', () => app.quit());
+app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

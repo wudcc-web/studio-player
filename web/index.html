@@ -984,6 +984,7 @@ if(window.studio){const b=$('#bUpd');
  window.studio.onUpdate(u=>{b.classList.remove('ready','dl');
   if(u.state==='downloading'){b.hidden=false;b.classList.add('dl');$('#bUpdL').textContent=`กำลังดาวน์โหลดอัปเดต ${u.percent||0}%`;b.title=`กำลังดาวน์โหลดเวอร์ชัน ${u.version||''}`}
   else if(u.state==='ready'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`อัปเดต v${u.version}`;b.title='คลิกเพื่อรีสตาร์ทและติดตั้ง (หรือจะติดตั้งให้อัตโนมัติเมื่อปิดโปรแกรม)';toast(`เวอร์ชัน ${u.version} ดาวน์โหลดเสร็จแล้ว — จะติดตั้งเมื่อปิดโปรแกรม หรือกดปุ่มอัปเดตด้านบน`,6000)}
+  else if(u.state==='manual'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`ดาวน์โหลด v${u.version}`;b.title='มีเวอร์ชันใหม่ — คลิกเพื่อดาวน์โหลดไฟล์ .dmg แล้วลากทับใน Applications'}
   else b.hidden=true});
  b.onclick=()=>{if(b.classList.contains('ready'))window.studio.installUpdate()}}
 /* ---------- install / offline ---------- */

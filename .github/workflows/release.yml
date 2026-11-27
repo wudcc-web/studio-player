@@ -1,9 +1,9 @@
 name: Build & Release
 
-# Builds the Windows installer and publishes it to GitHub Releases.
-# Start it by pushing a tag such as v1.2.1 (must match "version" in package.json),
-# or from the Actions tab with "Run workflow". Installed apps pick up the new
-# version automatically from the release's latest.yml.
+# Builds the Windows installer (.exe) and the macOS disk image (.dmg, Universal:
+# Apple silicon + Intel) and publishes both to GitHub Releases.
+# Start it by pushing a tag such as v1.3.1 (must match "version" in package.json),
+# or from the Actions tab with "Run workflow".
 on:
   push:
     tags: ['v*']
@@ -17,21 +17,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  windows:
-    runs-on: windows-latest
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      ver: ${{ steps.v.outputs.ver }}
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
       - name: Read version
         id: v
-        shell: bash
         run: |
           VER=$(node -p "require('./package.json').version")
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
@@ -42,30 +37,78 @@ jobs:
             echo "::error::v$VER is already released - bump the version in package.json"; exit 1
           fi
 
+  windows:
+    needs: meta
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
       - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/StudioPlayer-Setup-*.exe
+            dist/StudioPlayer-Setup-*.exe.blockmap
+            dist/latest.yml
+          if-no-files-found: error
 
-      - name: Build installer
-        run: npm run dist
+  mac:
+    needs: meta
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:mac
+      - name: Check the app signature (ad-hoc) and the disk image
+        run: |
+          ls -l dist/*.dmg
+          codesign -dv --verbose=2 "dist/mac-universal/Studio Player.app" 2>&1 | head -20
+          lipo -archs "dist/mac-universal/Studio Player.app/Contents/MacOS/Studio Player"
+          hdiutil verify dist/*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: dist/StudioPlayer-*-mac.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: [meta, windows, mac]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
 
       - name: Remove leftover draft releases
-        shell: bash
         run: |
           gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft) | .id' | while read -r id; do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" && echo "deleted draft $id"
           done
 
       - name: Publish release
-        shell: bash
         run: |
-          VER=${{ steps.v.outputs.ver }}
-          FILES=(dist/StudioPlayer-Setup-$VER.exe dist/StudioPlayer-Setup-$VER.exe.blockmap dist/latest.yml)
-          ls -l "${FILES[@]}"
+          VER=${{ needs.meta.outputs.ver }}
+          ls -l out
+          NOTES="ดาวน์โหลด: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/
+
+          - Windows 10/11: StudioPlayer-Setup-$VER.exe (เครื่องที่ติดตั้งไว้แล้วจะอัปเดตเอง)
+          - macOS 12 ขึ้นไป (Apple silicon และ Intel): StudioPlayer-$VER-mac.dmg"
           if gh release view "v$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "v$VER" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "v$VER" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Studio Player $VER"
+            gh release upload "v$VER" out/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "v$VER" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Studio Player $VER" --notes "$NOTES"
           else
-            gh release create "v$VER" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-              --title "Studio Player $VER" \
-              --notes "ดาวน์โหลด **StudioPlayer-Setup-$VER.exe** แล้วดับเบิลคลิกเพื่อติดตั้ง — เครื่องที่ติดตั้งไว้แล้วจะได้รับอัปเดตนี้อัตโนมัติ"
+            gh release create "v$VER" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Studio Player $VER" --notes "$NOTES"
           fi
-          gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+          gh release view "v$VER" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name)  \(.size)"'

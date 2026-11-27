@@ -44,6 +44,12 @@ nav a:hover{color:var(--ink)}
 .btn.pri:hover{background:#6cc8ff;transform:translateY(-1px)}
 .btn .ic{width:22px;height:22px}
 .btn small{font-weight:500;opacity:.75;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tabs{display:inline-flex;gap:4px;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 22px}
+.tabs button{height:40px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--dim);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tabs button.on{background:#0f2638;color:var(--ink)}
+.tabs .ic{width:18px;height:18px}
+.osp[hidden]{display:none}
 .meta{color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
 .meta b{color:var(--ink);font-weight:600}
 .meta .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--ok)}
@@ -79,6 +85,7 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:b
 .rel .v{font-weight:700;font-size:18px}
 .rel .v small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
 .rel .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140a;background:var(--ok);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.rel .gets{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .rel .notes{color:var(--dim);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
 .rel a.get{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 14px;color:var(--ink);background:var(--p2)}
 .rel a.get:hover{border-color:var(--acc)}
@@ -95,6 +102,7 @@ footer a{color:var(--dim)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
 <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 13h7.5v7L3 19zM12 13h9v8l-9-1.3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
 <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2"/></symbol>
@@ -115,10 +123,13 @@ footer a{color:var(--dim)}
  <h1>เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง</h1>
  <p class="lead">จัดเพลย์ลิสต์หลายชุดบนบอร์ดเดียว นับถอยหลังตัวใหญ่ ครอสเฟดนุ่มระหว่างเพลง ตัดเล่นเฉพาะช่วงด้วย Mark In/Out และมีมิเตอร์ความดังแบบมืออาชีพ ใช้งานออฟไลน์ได้ทั้งหมด</p>
  <div class="dl">
-  <a class="btn pri" id="dlBtn" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-win"/></svg>ดาวน์โหลดสำหรับ Windows <small id="dlSize"></small></a>
-  <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชันล่าสุด <b id="dlVer">—</b></span><span id="dlDate"></span><span>ฟรี · Windows 10/11 (64-bit)</span></div>
+  <div class="btns" id="btns">
+   <a class="btn pri" id="dlWin" data-os="win" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-win"/></svg>ดาวน์โหลดสำหรับ Windows <small class="sz"></small></a>
+   <a class="btn" id="dlMac" data-os="mac" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-apple"/></svg>ดาวน์โหลดสำหรับ macOS <small class="sz"></small></a>
+  </div>
+  <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชันล่าสุด <b id="dlVer">—</b></span><span id="dlDate"></span><span>ฟรี · Windows 10/11 (64-bit) · macOS 12 ขึ้นไป (Apple silicon และ Intel)</span></div>
  </div>
- <p class="notice" id="osNote">โปรแกรมนี้สำหรับ Windows — ดาวน์โหลดไว้แล้วนำไปติดตั้งบนเครื่อง Windows ได้</p>
+ <p class="notice" id="osNote">โปรแกรมนี้ใช้บนคอมพิวเตอร์ Windows และ Mac — ดาวน์โหลดไว้แล้วนำไปติดตั้งบนคอมพิวเตอร์ได้</p>
  <figure class="shot" style="margin-bottom:0;margin-inline:0"><div class="bar"><i></i><i></i><i></i><span>Studio Player</span></div>
   <picture><source srcset="screenshot.webp" type="image/webp"><img src="screenshot-1600.jpg" width="1600" height="900" alt="หน้าจอ Studio Player: จอ RTA และมิเตอร์ด้านบน เส้นเสียงพร้อมช่วง In/Out 2 ช่วง และบอร์ดเพลย์ลิสต์ 3 ชุดด้านล่าง"></picture>
  </figure>
@@ -139,15 +150,27 @@ footer a{color:var(--dim)}
 
 <section id="install" style="padding-top:0"><div class="wrap">
  <h2>ติดตั้งใน 4 ขั้นตอน</h2>
- <p class="sub">ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ติดตั้งครั้งเดียว หลังจากนั้นโปรแกรมอัปเดตตัวเอง</p>
+ <p class="sub">ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ติดตั้งครั้งเดียว หลังจากนั้นโปรแกรมจะแจ้งเมื่อมีเวอร์ชันใหม่</p>
+ <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="win"><svg class="ic"><use href="#i-win"/></svg>Windows</button><button type="button" role="tab" data-tab="mac"><svg class="ic"><use href="#i-apple"/></svg>macOS</button></div>
+ <div class="osp" data-p="win">
  <ol class="steps">
   <li><h3>ดาวน์โหลด</h3><p>กดปุ่ม “ดาวน์โหลดสำหรับ Windows” ด้านบน จะได้ไฟล์ <kbd>StudioPlayer-Setup.exe</kbd> ในโฟลเดอร์ Downloads</p></li>
   <li><h3>เปิดตัวติดตั้ง</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด ถ้า Windows ขึ้นหน้าต่างเตือน ให้กด <kbd>More info</kbd> แล้ว <kbd>Run anyway</kbd></p></li>
   <li><h3>ติดตั้ง</h3><p>กด ถัดไป เลือกโฟลเดอร์ (ใช้ค่าเดิมได้) แล้วกด ติดตั้ง รอประมาณครึ่งนาที จะมีไอคอนบนเดสก์ท็อปและเมนู Start</p></li>
   <li><h3>นำเข้าเพลง</h3><p>เปิดโปรแกรม กด “นำเข้าโฟลเดอร์” หรือลากไฟล์มาวาง สร้างเพลย์ลิสต์ แล้วเปิดบอร์ดเพลย์ลิสต์เพื่อเริ่มงาน</p></li>
  </ol>
- <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>หน้าเตือน “Windows protected your PC” ขึ้นเพราะโปรแกรมยังไม่ได้ซื้อใบรับรองการเซ็นโค้ด ไม่ได้หมายความว่ามีไวรัส และจะถามเฉพาะครั้งแรกเท่านั้น</div></div>
- <div class="req"><span><b>ระบบ</b> Windows 10 หรือ 11 (64-bit)</span><span><b>พื้นที่</b> ประมาณ 400 MB + ไฟล์เพลงที่นำเข้า</span><span><b>อินเทอร์เน็ต</b> ใช้เฉพาะตอนดาวน์โหลดและอัปเดต</span></div>
+ <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>หน้าเตือน “Windows protected your PC” ขึ้นเพราะโปรแกรมยังไม่ได้ซื้อใบรับรองการเซ็นโค้ด ไม่ได้หมายความว่ามีไวรัส และจะถามเฉพาะครั้งแรกเท่านั้น บน Windows โปรแกรมจะดาวน์โหลดและติดตั้งเวอร์ชันใหม่ให้เอง</div></div>
+ </div>
+ <div class="osp" data-p="mac" hidden>
+ <ol class="steps">
+  <li><h3>ดาวน์โหลด</h3><p>กดปุ่ม “ดาวน์โหลดสำหรับ macOS” จะได้ไฟล์ <kbd>StudioPlayer-mac.dmg</kbd> ใช้ได้ทั้ง Mac ชิป Apple (M1–M4) และรุ่น Intel</p></li>
+  <li><h3>ลากไปที่ Applications</h3><p>ดับเบิลคลิกไฟล์ .dmg แล้วลากไอคอน Studio Player ไปวางที่โฟลเดอร์ Applications ในหน้าต่างเดียวกัน</p></li>
+  <li><h3>เปิดครั้งแรก</h3><p>เปิด Studio Player จาก Applications ถ้าขึ้นว่าเปิดไม่ได้ ให้ไปที่ <kbd>System Settings</kbd> → <kbd>Privacy &amp; Security</kbd> เลื่อนลงแล้วกด <kbd>Open Anyway</kbd></p></li>
+  <li><h3>นำเข้าเพลง</h3><p>กด “นำเข้าโฟลเดอร์” หรือลากไฟล์จาก Finder มาวาง เมื่อมีเวอร์ชันใหม่ ปุ่มสีเขียวจะขึ้นมุมขวาบน ให้ดาวน์โหลด .dmg ใหม่แล้วลากทับ</p></li>
+ </ol>
+ <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>macOS จะถามเฉพาะครั้งแรก เพราะโปรแกรมยังไม่ได้ลงทะเบียนกับ Apple ไม่ได้หมายความว่ามีไวรัส บน macOS 14 หรือเก่ากว่า คลิกขวาที่แอปแล้วเลือก Open ก็ได้ ถ้าขึ้นว่าไฟล์ “เสียหาย” (damaged) ให้เปิด Terminal แล้วพิมพ์ <kbd>xattr -cr "/Applications/Studio Player.app"</kbd> จากนั้นเปิดใหม่</div></div>
+ </div>
+ <div class="req"><span><b>ระบบ</b> Windows 10/11 (64-bit) หรือ macOS 12 ขึ้นไป</span><span><b>พื้นที่</b> ประมาณ 400 MB + ไฟล์เพลงที่นำเข้า</span><span><b>อินเทอร์เน็ต</b> ใช้เฉพาะตอนดาวน์โหลดและอัปเดต</span></div>
 </div></section>
 
 <section id="versions" style="padding-top:0"><div class="wrap">
@@ -169,24 +192,31 @@ const $=s=>document.querySelector(s);
 const mb=b=>(b/1048576).toFixed(0)+' MB';
 const thDate=s=>{try{return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
 const exeOf=r=>(r.assets||[]).find(a=>/\.exe$/i.test(a.name));
+const dmgOf=r=>(r.assets||[]).find(a=>/\.dmg$/i.test(a.name));
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 
-if(!/Windows/i.test(navigator.userAgent))$('#osNote').style.display='block';
+const ua=navigator.userAgent,isMac=/Macintosh|Mac OS X/i.test(ua)&&!/iPhone|iPad|iPod/i.test(ua)&&!(navigator.maxTouchPoints>1),isWin=/Windows/i.test(ua),OS=isMac?'mac':'win';
+if(!isMac&&!isWin)$('#osNote').style.display='block';
+if(isMac){$('#dlMac').classList.add('pri');$('#dlWin').classList.remove('pri');$('#btns').prepend($('#dlMac'))}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('.osp').forEach(p=>p.hidden=p.dataset.p!==t)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));tab(OS);
 
 async function load(){
  let rels=[];
  try{const r=await fetch(API+'/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);rels=(await r.json()).filter(x=>!x.draft&&!x.prerelease)}
  catch(e){$('#rels').innerHTML='';const d=el('div','rel load');d.append('โหลดรายการไม่สำเร็จ — ดูทุกเวอร์ชันได้ที่ ');const a=el('a',null,'หน้า Releases บน GitHub');a.href='https://github.com/'+REPO+'/releases';d.append(a);$('#rels').append(d);return}
- const latest=rels.find(r=>exeOf(r));
- if(latest){const a=exeOf(latest);$('#dlBtn').href=a.browser_download_url;$('#dlSize').textContent=mb(a.size);
-  $('#dlVer').textContent=latest.tag_name.replace(/^v/,'');$('#dlDate').textContent='เผยแพร่ '+thDate(latest.published_at)}
+ const latest=rels.find(r=>exeOf(r)||dmgOf(r));
+ const lw=rels.find(r=>exeOf(r)),lm=rels.find(r=>dmgOf(r));
+ if(lw){const a=exeOf(lw);$('#dlWin').href=a.browser_download_url;$('#dlWin .sz').textContent=mb(a.size)}
+ if(lm){const a=dmgOf(lm);$('#dlMac').href=a.browser_download_url;$('#dlMac .sz').textContent=mb(a.size)}else{$('#dlMac .sz').textContent='เร็ว ๆ นี้'}
+ if(latest){$('#dlVer').textContent=latest.tag_name.replace(/^v/,'');$('#dlDate').textContent='เผยแพร่ '+thDate(latest.published_at)}
  const box=$('#rels');box.innerHTML='';
  if(!rels.length){box.append(el('div','rel load','ยังไม่มีเวอร์ชันที่เผยแพร่'));return}
  rels.forEach(r=>{const a=exeOf(r);const row=el('div','rel');
   const v=el('div','v num',r.tag_name.replace(/^v/,'เวอร์ชัน '));if(r===latest)v.append(el('span','tag','ล่าสุด'));v.append(el('small',null,thDate(r.published_at)));
   const notes=el('div','notes',(r.body||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim()||'ตัวติดตั้งสำหรับ Windows (64-bit)');
   row.append(v,notes);
-  if(a){const g=el('a','get');g.href=a.browser_download_url;g.innerHTML='<svg class="ic" style="width:18px;height:18px"><use href="#i-down"/></svg>';g.append(el('span','num','ดาวน์โหลด · '+mb(a.size)));row.append(g)}else row.append(el('span'));
+  const dl=el('div','gets');[[a,'Windows','i-win'],[dmgOf(r),'macOS','i-apple']].forEach(([x,lab,icn])=>{if(!x)return;const g=el('a','get');g.href=x.browser_download_url;g.innerHTML=`<svg class="ic" style="width:16px;height:16px"><use href="#${icn}"/></svg>`;g.append(el('span','num',lab+' · '+mb(x.size)));dl.append(g)});row.append(dl);
   box.append(row)});
 }
 load();
