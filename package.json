@@ -37,7 +37,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "OWNER",
+        "owner": "wudcc-web",
         "repo": "studio-player",
         "releaseType": "release"
       }
