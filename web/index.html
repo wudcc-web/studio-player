@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Player</title>
+<title>MR.JOM Studio Player</title>
 <meta name="theme-color" content="#0c0f14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm broadcast playout desk — precise, quiet, nothing decorative.
    IDEA: the studio playout console: big on-air countdown, waveform strip, cue list.
@@ -29,8 +29,11 @@ button,input,select{font:inherit;color:inherit}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .app{display:grid;grid-template-rows:56px 1fr;height:100dvh}
 header{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--p1)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-right:auto;white-space:nowrap}
-.brand i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#04121c}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap;user-select:none}
+.brand .logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 6px #1764d855)}
+.brand .bw{display:flex;flex-direction:column;line-height:1}
+.brand .bw b{font-family:"Kaushan Script","Brush Script MT",cursive;font-weight:400;font-size:24px;color:#fff;letter-spacing:.3px}
+.brand .bw small{font-size:9px;font-weight:600;letter-spacing:.38em;color:#7fd0ff;margin-top:3px;padding-left:1px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--p2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .btn:hover{background:var(--p3);border-color:#334050}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#04121c;font-weight:600}
@@ -50,7 +53,8 @@ aside{border-right:1px solid var(--line);background:var(--p1);display:flex;flex-
 .nav li .n{margin-left:auto;font-size:12px;color:var(--faint)}
 .nav li .pin{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--faint);display:grid;place-items:center;cursor:pointer;flex:none;margin-right:-4px}
 .nav li .pin .ic{width:16px;height:16px}.nav li .pin.del:hover{color:var(--warn);background:#2a1414}.nav li .pin:hover{background:var(--p3);color:var(--ink)}.nav li .pin.on{color:var(--acc)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 260px;order:1}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;flex:1 1 0;min-width:120px;order:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:2px 0;mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.chips .chip2{flex:none}
 .listbar>h2{order:0}.listbar>input,.listbar>.btn,.listbar>select,.listbar>label{order:2}
 .chip2{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--p1);color:var(--dim);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px}
 .chip2.on{border-color:var(--acc-d);background:#0f2638;color:var(--ink)}.chip2 .ic{width:15px;height:15px}
@@ -300,7 +304,8 @@ input[type=range]{accent-color:var(--acc);height:28px}
  .transport{margin-top:6px}
  .tbtn{width:clamp(34px,4.6vh,44px);height:clamp(34px,4.6vh,44px)}
  .tbtn.play{width:clamp(42px,6vh,56px);height:clamp(42px,6vh,56px)}
- .listbar{padding:8px 14px;gap:8px}
+ .listbar{padding:8px 14px;gap:8px;flex-wrap:nowrap}
+ .listbar>h2{flex:none}
  .listbar h2{font-size:18px}
  .list{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 10px 12px}
  .list.boardmode{display:flex;flex-direction:column;overflow:hidden;padding-bottom:8px}
@@ -318,7 +323,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 @container pl (max-height:165px){.transport .cuebar{display:none}.wavewrap{min-height:40px!important}.transport{margin-top:4px}.tbtn{width:32px!important;height:32px!important}.tbtn.play{width:40px!important;height:40px!important}.onair .oa-r{font-size:22px}.onair .oa-l{display:none}}
 @container pl (max-height:340px){.deck{display:none}.wavewrap{flex:1 1 auto;height:auto!important;min-height:46px}.onair{display:flex!important}.tbtn{width:36px;height:36px}.tbtn.play{width:44px;height:44px}.cbtn{height:30px}.rchip{height:28px}.wavewrap{margin-top:0}}
 @media(min-width:861px) and (max-width:1440px){.pane-h small{display:none}}
-@media(min-width:861px) and (max-width:1200px){.listbar #search{width:150px!important}.listbar .btn{height:32px;padding:0 10px;font-size:13px}.listbar h2 small{display:none}.pane-h small{display:none}.chips{flex-basis:180px}}
+@media(min-width:861px) and (max-width:1200px){.listbar #search{width:150px!important}.listbar .btn{height:32px;padding:0 10px;font-size:13px}.listbar h2 small{display:none}.pane-h small{display:none}}
 </style>
 </head>
 <body>
@@ -355,7 +360,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 
 <div class="app">
 <header>
- <div class="brand"><i><svg class="ic" style="width:16px;height:16px"><use href="#i-play"/></svg></i>Studio Player</div>
+ <div class="brand" title="MR.JOM Studio Player"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#1764d8"/></linearGradient><linearGradient id="lghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgbg)"/><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lghl)"/><path d="M126 156c0-19 20-30 36-21l156 90c16 9 16 33 0 42l-156 90c-16 9-36-2-36-21z" fill="#fff"/><path d="M346 186c22 19 34 44 34 70s-12 51-34 70" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".92"/><path d="M386 146c34 29 52 68 52 110s-18 81-52 110" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".55"/></svg><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></div>
  <button class="btn pri" id="bFiles" title="นำเข้าไฟล์เสียง/วิดีโอ"><svg class="ic"><use href="#i-upload"/></svg><span class="lb">นำเข้าไฟล์</span></button>
  <button class="btn" id="bFolder" title="นำเข้าทั้งโฟลเดอร์"><svg class="ic"><use href="#i-folder"/></svg><span class="lb">นำเข้าโฟลเดอร์</span></button>
  <button class="btn" id="bTimer" title="ตั้งเวลานับถอยหลังเพื่อหยุดเล่น"><svg class="ic"><use href="#i-timer"/></svg><span class="lb">ตั้งเวลาหยุด</span></button>
@@ -1113,7 +1118,7 @@ $('#bSet').onclick=async()=>{const s=S();let est='';try{const e=await navigator.
  await p};
 
 /* ---------- media session ---------- */
-function mediaMeta(){if(!('mediaSession'in navigator))return;const m=files.get(decks[A].fid);if(!m)return;try{navigator.mediaSession.metadata=new MediaMetadata({title:baseName(m.name),artist:m.folder,album:'Studio Player'})}catch(e){}}
+function mediaMeta(){if(!('mediaSession'in navigator))return;const m=files.get(decks[A].fid);if(!m)return;try{navigator.mediaSession.metadata=new MediaMetadata({title:baseName(m.name),artist:m.folder,album:'MR.JOM Studio Player'})}catch(e){}}
 if('mediaSession'in navigator){const ms=navigator.mediaSession;const h={play:toggle,pause:toggle,stop:()=>stop(),nexttrack:()=>next(true),previoustrack:prev,seekto:e=>seek(e.seekTime)};for(const k in h){try{ms.setActionHandler(k,h[k])}catch(e){}}}
 
 /* ---------- main loop ---------- */

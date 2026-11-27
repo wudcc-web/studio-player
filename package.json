@@ -1,8 +1,8 @@
 {
   "name": "studio-player",
   "productName": "Studio Player",
-  "version": "1.4.3",
-  "description": "Studio Player — offline audio/video playout",
+  "version": "1.5.0",
+  "description": "MR.JOM Studio Player — offline audio/video playout",
   "author": "Studio Player",
   "license": "UNLICENSED",
   "private": true,

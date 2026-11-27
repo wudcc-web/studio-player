@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Player — ดาวน์โหลด</title>
-<meta name="description" content="Studio Player เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง บน Windows ใช้งานออฟไลน์ได้ พร้อมเพลย์ลิสต์ ครอสเฟด นับถอยหลัง Mark In/Out และมิเตอร์ LUFS">
-<meta property="og:title" content="Studio Player — เครื่องเล่นเสียงสำหรับงานพิธีการ">
+<title>MR.JOM Studio Player — ดาวน์โหลด</title>
+<meta name="description" content="MR.JOM Studio Player เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง บน Windows ใช้งานออฟไลน์ได้ พร้อมเพลย์ลิสต์ ครอสเฟด นับถอยหลัง Mark In/Out และมิเตอร์ LUFS">
+<meta property="og:title" content="MR.JOM Studio Player — เครื่องเล่นเสียงสำหรับงานพิธีการ">
 <meta property="og:description" content="ดาวน์โหลดฟรีสำหรับ Windows · ใช้งานออฟไลน์ · อัปเดตอัตโนมัติ">
 <meta property="og:image" content="og.jpg">
 <meta name="theme-color" content="#0c0f14">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm product page for a professional tool — sure of itself, no hype.
    IDEA: the playout desk at night; the page is the console's front panel.
@@ -29,8 +31,15 @@ a{color:var(--acc)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header{position:sticky;top:0;z-index:5;background:#0c0f14e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:22px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand img{width:30px;height:30px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:34px;height:34px;filter:drop-shadow(0 2px 6px #1764d855)}
+.bw{display:flex;flex-direction:column;line-height:1}
+.bw b{font-family:"Kaushan Script","Brush Script MT",cursive;font-weight:400;font-size:24px;color:#fff;letter-spacing:.3px}
+.bw small{font-size:9px;font-weight:600;letter-spacing:.38em;color:#7fd0ff;margin-top:3px;padding-left:1px}
+.lockup{display:flex;align-items:center;gap:18px;margin:0 0 22px}
+.lockup img{width:clamp(64px,8vw,92px);height:auto;filter:drop-shadow(0 10px 28px #1764d866)}
+.lockup .bw b{font-size:clamp(44px,6vw,72px)}
+.lockup .bw small{font-size:clamp(11px,1.2vw,14px);margin-top:8px;letter-spacing:.5em}
 nav{display:flex;gap:20px;overflow-x:auto}
 nav a{color:var(--dim);text-decoration:none;font-size:15px;white-space:nowrap}
 nav a:hover{color:var(--ink)}
@@ -114,12 +123,13 @@ footer a{color:var(--dim)}
 </svg>
 
 <header><div class="wrap">
- <a class="brand" href="#"><img src="icon-192.png" alt="">Studio Player</a>
+ <a class="brand" href="#" aria-label="MR.JOM Studio Player"><img src="icon.svg" alt=""><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></a>
  <nav><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#versions">เวอร์ชันทั้งหมด</a><a href="https://github.com/wudcc-web/studio-player">GitHub</a></nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
+ <div class="lockup"><img src="icon.svg" alt=""><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></div>
  <h1>เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง</h1>
  <p class="lead">จัดเพลย์ลิสต์หลายชุดบนบอร์ดเดียว นับถอยหลังตัวใหญ่ ครอสเฟดนุ่มระหว่างเพลง ตัดเล่นเฉพาะช่วงด้วย Mark In/Out และมีมิเตอร์ความดังแบบมืออาชีพ ใช้งานออฟไลน์ได้ทั้งหมด</p>
  <div class="dl">
@@ -130,7 +140,7 @@ footer a{color:var(--dim)}
   <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชันล่าสุด <b id="dlVer">—</b></span><span id="dlDate"></span><span>ฟรี · Windows 10/11 (64-bit) · macOS 12 ขึ้นไป (Apple silicon และ Intel)</span></div>
  </div>
  <p class="notice" id="osNote">โปรแกรมนี้ใช้บนคอมพิวเตอร์ Windows และ Mac — ดาวน์โหลดไว้แล้วนำไปติดตั้งบนคอมพิวเตอร์ได้</p>
- <figure class="shot" style="margin-bottom:0;margin-inline:0"><div class="bar"><i></i><i></i><i></i><span>Studio Player</span></div>
+ <figure class="shot" style="margin-bottom:0;margin-inline:0"><div class="bar"><i></i><i></i><i></i><span>MR.JOM Studio Player</span></div>
   <picture><source srcset="screenshot.webp" type="image/webp"><img src="screenshot-1600.jpg" width="1600" height="900" alt="หน้าจอ Studio Player: จอ RTA และมิเตอร์ด้านบน เส้นเสียงพร้อมช่วง In/Out 2 ช่วง และบอร์ดเพลย์ลิสต์ 3 ชุดด้านล่าง"></picture>
  </figure>
 </div></div>
@@ -181,7 +191,7 @@ footer a{color:var(--dim)}
 </main>
 
 <footer><div class="wrap">
- <span>Studio Player · เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์สำหรับ Windows</span>
+ <span>MR.JOM Studio Player · เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์สำหรับ Windows และ macOS</span>
  <span><a href="https://github.com/wudcc-web/studio-player"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-gh"/></svg> ซอร์สโค้ดบน GitHub</a> · <a href="https://github.com/wudcc-web/studio-player/issues">แจ้งปัญหา</a></span>
 </div></footer>
 

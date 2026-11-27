@@ -1,4 +1,4 @@
-# Studio Player
+# MR.JOM Studio Player
 
 เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์สำหรับงานพิธีการ/งานแสดง สำหรับ Windows และ macOS
 

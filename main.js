@@ -42,12 +42,12 @@ const zoomSoon = () => { clearTimeout(zt); zt = setTimeout(applyZoom, 60); };
 function stepZoom(d) { cfg.userZoom = d === 0 ? 1 : Math.max(0.5, Math.min(2, (cfg.userZoom || 1) * (d > 0 ? 1.1 : 1 / 1.1))); applyZoom(); saveCfg(); buildMenu(); }
 
 const SITE = `https://${pub.owner}.github.io/${pub.repo}/`;
-function about() { dialog.showMessageBox(win, { type: 'info', title: 'Studio Player', message: 'Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์\n' + SITE }); }
+function about() { dialog.showMessageBox(win, { type: 'info', title: 'MR.JOM Studio Player', message: 'MR.JOM Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์\n' + SITE }); }
 
 function buildMenu() {
   const tpl = [
     ...(isMac ? [{ label: 'Studio Player', submenu: [
-      { label: 'เกี่ยวกับ Studio Player', click: about },
+      { label: 'เกี่ยวกับ MR.JOM Studio Player', click: about },
       { label: 'ตรวจสอบการอัปเดต…', click: () => checkUpdate(true) },
       { type: 'separator' },
       { label: 'ซ่อน Studio Player', role: 'hide' }, { label: 'ซ่อนแอปอื่น', role: 'hideOthers' }, { label: 'แสดงทั้งหมด', role: 'unhide' },
@@ -70,7 +70,7 @@ function buildMenu() {
       { type: 'separator' },
       { label: 'เครื่องมือนักพัฒนา', accelerator: isMac ? 'Alt+Cmd+I' : 'Ctrl+Shift+I', click: () => win && win.webContents.toggleDevTools() } ] },
     { label: 'ช่วยเหลือ', submenu: [
-      { label: 'คีย์ลัด', click: () => dialog.showMessageBox(win, { type: 'info', title: 'คีย์ลัด', message: 'คีย์ลัด Studio Player',
+      { label: 'คีย์ลัด', click: () => dialog.showMessageBox(win, { type: 'info', title: 'คีย์ลัด', message: 'คีย์ลัด MR.JOM Studio Player',
         detail: 'Space เล่น/พัก · S หยุด · N ถัดไป · P ก่อนหน้า\n←/→ เลื่อน 5 วิ (Shift = 30 วิ) · ↑/↓ ระดับเสียง · M ปิดเสียง\nI ตั้ง In · O ตั้ง Out · V พรีวิวช่วง · Enter เล่นเพลงที่เลือก\nF เต็มจอวิดีโอ · ' + (isMac ? 'Ctrl+Cmd+F' : 'F11') + ' เต็มจอแอป · ' + MOD + ' +/− ขยาย/ย่อ · ' + MOD + ' 0 ขนาดปกติ' }) },
       { label: 'ตรวจสอบการอัปเดต…', click: () => checkUpdate(true) },
       { label: 'หน้าดาวน์โหลด', click: () => shell.openExternal(SITE) },
@@ -86,7 +86,7 @@ function createWindow() {
   const b = cfg.bounds || { width: Math.min(1440, wa.width), height: Math.min(900, wa.height) };
   win = new BrowserWindow({
     ...b, minWidth: 900, minHeight: 560, show: false,
-    title: 'Studio Player', backgroundColor: '#0c0f14', autoHideMenuBar: true,
+    title: 'MR.JOM Studio Player', backgroundColor: '#0c0f14', autoHideMenuBar: true,
     icon: path.join(__dirname, 'app', 'icon-512.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, spellcheck: false }
   });
@@ -170,7 +170,7 @@ function checkUpdate(manual) {
 async function installUpdate() {
   if (upd.state === 'manual') {
     const r = await dialog.showMessageBox(win, { type: 'info', buttons: ['ภายหลัง', 'ดาวน์โหลด'], defaultId: 1, cancelId: 0, title: 'มีเวอร์ชันใหม่',
-      message: `Studio Player ${upd.version} พร้อมให้ดาวน์โหลด`, detail: 'เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก Studio Player ไปทับในโฟลเดอร์ Applications\nคลังเพลงและเพลย์ลิสต์ยังอยู่ครบ' });
+      message: `MR.JOM Studio Player ${upd.version} พร้อมให้ดาวน์โหลด`, detail: 'เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก Studio Player ไปทับในโฟลเดอร์ Applications\nคลังเพลงและเพลย์ลิสต์ยังอยู่ครบ' });
     if (r.response === 1) shell.openExternal(upd.url);
     return;
   }
