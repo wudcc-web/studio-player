@@ -102,6 +102,7 @@ aside{border-right:1px solid var(--line);background:var(--p1);display:flex;flex-
 .zoomctl button:hover:not(:disabled){background:#1d4f73}.zoomctl button:disabled{opacity:.35;cursor:default}
 .zoomctl .fit{font-size:11px}.zoomctl span{font-size:11px;color:#7fd0ff;min-width:34px;text-align:center}
 .cuewave{height:clamp(40px,5.5vh,72px)!important;margin-top:4px!important;flex:none!important;cursor:pointer}
+.split2[hidden]{display:none!important}
 .split{display:none;flex:none;height:9px;cursor:row-resize;position:relative;background:var(--bg);touch-action:none}
 .split::before{content:'';position:absolute;left:0;right:0;top:4px;height:1px;background:var(--line)}
 .split::after{content:'';position:absolute;left:50%;top:2px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#2e3743}
@@ -343,7 +344,8 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
  .content{--split:25%}
  .topz{flex:0 0 var(--split);min-height:150px;display:flex;flex-direction:column;overflow:hidden}
  /* the CUE strip shares the top area with the player: both waveforms grow and shrink together */
- .topz .cue{flex:1 1 56px;min-height:92px;display:flex;flex-direction:column;overflow:hidden}
+ .topz .cue{flex:0 0 var(--cueh,45%);min-height:70px;display:flex;flex-direction:column;overflow:hidden}
+ .topz .split2:not([hidden]){display:block}
  .topz .cue .cue-h{flex:none}
  .topz .cue .cuewave{flex:1 1 auto!important;height:auto!important;min-height:40px}
  .player{flex:1 1 110px;min-height:96px;padding:8px 14px 6px;display:flex;flex-direction:column;overflow:hidden;container-type:size;container-name:pl}
@@ -523,6 +525,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
     </div>
    </div>
   </div>
+  <div class="split split2" id="split2" role="separator" aria-orientation="horizontal" title="ลากเพื่อแบ่งพื้นที่ระหว่างเครื่องเล่นกับแถบพรีวิว · ดับเบิลคลิกเพื่อกลับค่าเริ่มต้น" hidden></div>
   <div class="cue" id="cue" hidden>
    <div class="cue-h">
     <span class="cue-tag" title="แถบพรีวิว: ฟังและตั้ง In/Out ของเพลงที่เลือก โดยไม่กระทบเพลงที่กำลังเล่น">CUE</span>
@@ -879,13 +882,22 @@ $('#newPl').onsubmit=e=>{e.preventDefault();const n=$('#newPlName').value.trim()
 
 /* ---------- transport ---------- */
 if(st.split==null)st.split=25;
-const applyCompact=()=>{st.split=Math.max(15,Math.min(80,st.split||25));document.querySelector('.content').style.setProperty('--split',st.split+'%');const big=st.split>=40;$('#bCompact').classList.toggle('on',big);$('#bCompact .lb').textContent=big?'ย่อเครื่องเล่น':'ขยายมิเตอร์';$('#bCompact').title=big?'ย่อส่วนเครื่องเล่นเพื่อให้บอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4':'ขยายส่วนเครื่องเล่นเพื่อดูจอ RTA มิเตอร์ และนาฬิกานับถอยหลังแบบเต็ม'};
-$('#bCompact').onclick=()=>{st.split=st.split>=40?25:58;applyCompact();save()};applyCompact();
+const cueOpen=()=>!$('#cue').hidden;
+const applyCompact=()=>{st.split=Math.max(15,Math.min(85,st.split||25));if(!(st.cueH>0))st.cueH=Math.round(st.split*.45*10)/10;
+ st.cueH=Math.max(7,Math.min(st.split-10,st.cueH));document.querySelector('.content').style.setProperty('--split',st.split+'%');
+ $('#topz').style.setProperty('--cueh',(st.cueH/st.split*100)+'%');$('#split2').hidden=!cueOpen();const big=st.split>=40;$('#bCompact').classList.toggle('on',big);$('#bCompact .lb').textContent=big?'ย่อเครื่องเล่น':'ขยายมิเตอร์';$('#bCompact').title=big?'ย่อส่วนเครื่องเล่นเพื่อให้บอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4':'ขยายส่วนเครื่องเล่นเพื่อดูจอ RTA มิเตอร์ และนาฬิกานับถอยหลังแบบเต็ม'};
+$('#bCompact').onclick=()=>{const T=st.split,nT=T>=40?25:58;st.cueH=st.cueH*nT/T;st.split=nT;applyCompact();save()};applyCompact();
 {const sp=$('#split'),ct=document.querySelector('.content');let on=false;
  sp.addEventListener('pointerdown',e=>{on=true;sp.classList.add('drag');sp.setPointerCapture(e.pointerId);e.preventDefault()});
- sp.addEventListener('pointermove',e=>{if(!on)return;const r=ct.getBoundingClientRect();st.split=Math.round((e.clientY-r.top)/r.height*1000)/10;applyCompact()});
+ sp.addEventListener('pointermove',e=>{if(!on)return;const r=ct.getBoundingClientRect(),nT=Math.round((e.clientY-r.top)/r.height*1000)/10;if(cueOpen()){const pH=st.split-st.cueH;st.cueH=Math.max(7,nT-pH);st.split=Math.min(85,pH+st.cueH)}else st.split=nT;applyCompact()});
  sp.addEventListener('pointerup',()=>{if(!on)return;on=false;sp.classList.remove('drag');save()});
- sp.addEventListener('dblclick',()=>{st.split=25;applyCompact();save()})}
+ sp.addEventListener('dblclick',()=>{st.split=25;st.cueH=11;applyCompact();save()})}
+/* middle divider: trades height between the player and the CUE strip; the board does not move */
+{const sp=$('#split2'),ct=document.querySelector('.content');let on=false;
+ sp.addEventListener('pointerdown',e=>{on=true;sp.classList.add('drag');sp.setPointerCapture(e.pointerId);e.preventDefault()});
+ sp.addEventListener('pointermove',e=>{if(!on)return;const r=ct.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*100;st.cueH=Math.round((st.split-y)*10)/10;applyCompact()});
+ sp.addEventListener('pointerup',()=>{if(!on)return;on=false;sp.classList.remove('drag');save()});
+ sp.addEventListener('dblclick',()=>{st.cueH=Math.round(st.split*.45*10)/10;applyCompact();save()})}
 const applySide=()=>{document.querySelector('.app').classList.toggle('sidemini',!!st.sideMini);$('#bSide').classList.toggle('on',!!st.sideMini);$('#bSide').title=st.sideMini?'ขยายแถบคลังด้านซ้าย (Ctrl+B)':'ย่อแถบคลังด้านซ้าย (Ctrl+B)'};
 $('#bSide').onclick=()=>{st.sideMini=!st.sideMini;applySide();save()};applySide();
 $('#bMiniAdd').onclick=()=>{st.sideMini=false;applySide();save();setTimeout(()=>$('#newPlName').focus(),220)};
@@ -964,11 +976,11 @@ const qv=$('#qWave'),qc=qv.getContext('2d'),CUEW='#3fb6ff';
 const cueM=()=>files.get(cueF);
 const cueDur=()=>{const e=cueEl.duration;return isFinite(e)&&e>0?e:(cueM()?.duration||0)};
 if(st.cueVol==null)st.cueVol=.8;cueEl.volume=st.cueVol;$('#qVol').value=st.cueVol;
-async function openCue(fid){const m=files.get(fid);if(!m)return;$('#cue').hidden=false;if(cueF===fid){updCueStrip();return}
+async function openCue(fid){const m=files.get(fid);if(!m)return;$('#cue').hidden=false;$('#split2').hidden=false;if(cueF===fid){updCueStrip();return}
  const my=++cueTok;cueEl.pause();cueStop=null;cueF=fid;cueBase=null;cueV={a:0,s:0};updCueStrip();
  try{const b=await getBlob(fid);if(my!==cueTok)return;if(cueUrl)URL.revokeObjectURL(cueUrl);cueUrl=URL.createObjectURL(b);cueEl.src=cueUrl;await waitMeta(cueEl);if(my!==cueTok)return;cueEl.currentTime=cin(m)}catch(e){toast('เปิดพรีวิวไฟล์นี้ไม่ได้: '+m.name)}
  if(m.pv!==2&&!m.noPeaks)queuePeaks([fid]);buildCue();updCueStrip()}
-function closeCue(){cueEl.pause();cueStop=null;$('#cue').hidden=true;cueF=null;cueTok++;updCueStrip()}
+function closeCue(){cueEl.pause();cueStop=null;$('#cue').hidden=true;$('#split2').hidden=true;cueF=null;cueTok++;updCueStrip()}
 let cueV={a:0,s:0};/* visible window: start a, span s (0 = whole file) */
 function cueView(){const du=cueDur();let sp=cueV.s>0?Math.min(cueV.s,du):du;let a=Math.max(0,Math.min(cueV.a,du-sp));if(!(sp>0))return[0,du||1];return[a,a+sp]}
 function setCueView(a,sp){const du=cueDur();if(!du)return;sp=Math.max(2,Math.min(du,sp));if(sp>=du-.01){cueV={a:0,s:0}}else{cueV={a:Math.max(0,Math.min(du-sp,a)),s:sp}}cueBase=null;updZoomLbl()}
