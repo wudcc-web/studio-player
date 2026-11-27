@@ -342,7 +342,11 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
  .content{overflow:hidden}
  .content{--split:25%}
  .topz{flex:0 0 var(--split);min-height:150px;display:flex;flex-direction:column;overflow:hidden}
- .player{flex:1 1 0;min-height:96px;padding:8px 14px 6px;display:flex;flex-direction:column;overflow:hidden;container-type:size;container-name:pl}
+ /* the CUE strip shares the top area with the player: both waveforms grow and shrink together */
+ .topz .cue{flex:1 1 56px;min-height:92px;display:flex;flex-direction:column;overflow:hidden}
+ .topz .cue .cue-h{flex:none}
+ .topz .cue .cuewave{flex:1 1 auto!important;height:auto!important;min-height:40px}
+ .player{flex:1 1 110px;min-height:96px;padding:8px 14px 6px;display:flex;flex-direction:column;overflow:hidden;container-type:size;container-name:pl}
  .split{display:block}
  .deck{flex:1 1 0;min-height:0;height:auto;grid-template-columns:minmax(0,1fr) clamp(130px,12vw,176px) clamp(230px,22vw,320px);gap:10px}
  .stage{aspect-ratio:auto;height:100%;max-height:none;min-height:0}
@@ -539,7 +543,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
     <button class="cbtn air" id="qAir" title="เล่นเพลงนี้บนเครื่องหลัก — Enter"><svg class="ic"><use href="#i-play"/></svg>ออกอากาศ</button>
     <button class="mini" id="qClose" title="ปิดแถบพรีวิว"><svg class="ic"><use href="#i-x"/></svg></button>
    </div>
-   <div class="wavewrap cuewave" id="qWaveW" title="คลิกเพื่อเลื่อนตำแหน่งพรีวิว · ลากธงเหลืองเพื่อปรับ In/Out · หมุนลูกกลิ้งเพื่อซูม"><canvas id="qWave"></canvas><div class="tip num" id="qTip"></div><div class="zoomctl" title="ซูมเส้นเสียงพรีวิว: หมุนลูกกลิ้งบนเส้นเสียง · Shift+ลูกกลิ้งเพื่อเลื่อน"><button type="button" id="qZout" aria-label="ซูมออก">−</button><span class="num" id="qZl">พอดี</span><button type="button" id="qZin" aria-label="ซูมเข้า">+</button><button type="button" id="qZfit" class="fit" disabled>พอดี</button></div></div>
+   <div class="wavewrap cuewave" id="qWaveW" title="คลิกเพื่อเลื่อนตำแหน่งพรีวิว · ลากธงเหลืองเพื่อปรับ In/Out · หมุนลูกกลิ้งเพื่อซูม"><canvas id="qWave"></canvas><div class="tip num" id="qTip"></div><div class="zoomctl" title="ซูมเส้นเสียงพรีวิว: หมุนลูกกลิ้งบนเส้นเสียง · Shift+ลูกกลิ้งเพื่อเลื่อน"><button type="button" id="qZout" aria-label="ซูมออก">−</button><span class="num" id="qZl">×1</span><button type="button" id="qZin" aria-label="ซูมเข้า">+</button><button type="button" id="qZfit" class="fit" disabled>พอดี</button></div></div>
   </div>
   </div>
   <div class="split" id="split" role="separator" aria-orientation="horizontal" title="ลากเพื่อปรับสัดส่วนเครื่องเล่น/บอร์ดเพลย์ลิสต์ · ดับเบิลคลิกเพื่อกลับค่าเริ่มต้น (1:3)"></div>
@@ -968,7 +972,7 @@ function closeCue(){cueEl.pause();cueStop=null;$('#cue').hidden=true;cueF=null;c
 let cueV={a:0,s:0};/* visible window: start a, span s (0 = whole file) */
 function cueView(){const du=cueDur();let sp=cueV.s>0?Math.min(cueV.s,du):du;let a=Math.max(0,Math.min(cueV.a,du-sp));if(!(sp>0))return[0,du||1];return[a,a+sp]}
 function setCueView(a,sp){const du=cueDur();if(!du)return;sp=Math.max(2,Math.min(du,sp));if(sp>=du-.01){cueV={a:0,s:0}}else{cueV={a:Math.max(0,Math.min(du-sp,a)),s:sp}}cueBase=null;updZoomLbl()}
-function updZoomLbl(){const du=cueDur(),[v0,v1]=cueView();const z=du?du/(v1-v0):1;$('#qZl').textContent=z>1.05?'×'+(z<10?z.toFixed(1):Math.round(z)):'พอดี';$('#qZfit').disabled=z<=1.05}
+function updZoomLbl(){const du=cueDur(),[v0,v1]=cueView();const z=du?du/(v1-v0):1;$('#qZl').textContent='×'+(z<=1.05?'1':z<10?z.toFixed(1):Math.round(z));$('#qZfit').disabled=z<=1.05}
 function buildCue(){if($('#cue').hidden)return;sizeCanvas(qv);cW=qv.width;cH=qv.height;const m=cueM(),du=cueDur(),[v0,v1]=cueView();
  cueBase=withDims(cW,cH,()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');drawGrid(g,du,'#0f2a3d','#1d4f73',v0,v1);
   if(m?.pv===2)paintPeaks(g,m,CUEW,'#ff3b30',v0,v1,m.duration||du);
