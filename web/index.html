@@ -278,6 +278,52 @@ input[type=range]{accent-color:var(--acc);height:28px}
  .kv b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.big.warn{animation:none}.stage video{transition:none!important}}
+/* ===== depth & colour coding: light from above, colour by job ===== */
+header{background:linear-gradient(180deg,#161c25,#10141a);box-shadow:inset 0 -1px 0 #ffffff06,0 4px 16px #0007;position:relative;z-index:3}
+aside{background:linear-gradient(180deg,#131922,#0e1218)}
+.nav li.act{background:linear-gradient(90deg,#17324c,#141b25 85%);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+.nav li.live:not(.act){box-shadow:inset 3px 0 0 var(--ok)}
+.btn,.cbtn,.tbtn{background:linear-gradient(180deg,#232b37,#171c24);border-color:#2e3744;box-shadow:inset 0 1px 0 #ffffff14,0 1px 3px #000a;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+.btn:hover,.cbtn:hover,.tbtn:hover{background:linear-gradient(180deg,#2c3644,#1d232d);border-color:#3c4858}
+.btn:active,.cbtn:active,.tbtn:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #000a}
+.btn.pri,.tbtn.play,.pane-h .pp{background:linear-gradient(180deg,#72d2ff,#2a90e4);border-color:#4cbcff;color:#03111b;box-shadow:inset 0 1px 0 #ffffff70,0 4px 16px #3fb6ff45}
+.btn.pri:hover,.tbtn.play:hover,.pane-h .pp:hover{background:linear-gradient(180deg,#8fdcff,#3aa0f0)}
+.tbtn.on{border-color:var(--acc-d);color:var(--acc);box-shadow:inset 0 1px 0 #ffffff14,0 0 12px #3fb6ff35}
+.tbtn.stopm{box-shadow:inset 0 1px 0 #ffffff10,0 0 12px #ff4b4b35}
+#bStop{color:#ff6b6b}#bStop:hover{border-color:#7a2a2e;color:#ff8a8a}
+#cIn,#cOut,#qIn,#qOut{color:#ffd23f;border-color:#5c4a0e;background:linear-gradient(180deg,#2c2510,#1b170a)}
+#cIn:hover,#cOut:hover,#qIn:hover,#qOut:hover{border-color:#8a6f12;background:linear-gradient(180deg,#3a3014,#221c0b)}
+#cPrev,#cTail,#qReg{color:#8fd6ff;border-color:#1d4f73;background:linear-gradient(180deg,#16293b,#0f1c29)}
+#cPrev:hover,#cTail:hover,#qReg:hover{border-color:#2b6d9c}
+.cbtn.air{color:#fff;font-weight:700;letter-spacing:.3px;border-color:#ff5a5f;background:linear-gradient(180deg,#ff6268,#c61f29);box-shadow:inset 0 1px 0 #ffffff60,0 3px 14px #ff3b3b55}
+.cbtn.air:hover{background:linear-gradient(180deg,#ff7b80,#d8323b);border-color:#ff7b80}
+.btn.danger:hover,.mini.del:hover{background:#2a1414;border-color:#7a2a2e}
+.player{background:linear-gradient(180deg,#121822,#0c0f14)}
+.clock{background:linear-gradient(180deg,#161d27,#10151c);box-shadow:inset 0 1px 0 #ffffff0c,0 6px 18px #0006}
+.bridge,.stage{box-shadow:inset 0 1px 0 #ffffff08,0 6px 18px #0006}
+.stats{box-shadow:0 6px 18px #0005}
+.wavewrap{box-shadow:inset 0 2px 10px #000c,0 1px 0 #ffffff08}
+.cue{background:linear-gradient(180deg,#0f1b28,#0a1119)}
+.listbar{background:linear-gradient(180deg,#11161d,#0c0f14)}
+.pane{background:linear-gradient(180deg,#141a23,#0f1319);box-shadow:inset 0 1px 0 #ffffff0a,0 8px 22px #0006}
+.pane-h{background:linear-gradient(180deg,#1a212c,#141a23);border-radius:12px 12px 0 0}
+.chip2{background:linear-gradient(180deg,#1a212b,#131820)}
+.chip2.on{background:linear-gradient(180deg,#183551,#0f2638);box-shadow:inset 0 1px 0 #ffffff12}
+.rchip.on{box-shadow:0 0 10px #f5c21155}
+/* collapsible library sidebar (icon rail) */
+.main{transition:grid-template-columns .2s ease}
+.sidet{margin-left:-4px}
+.app.sidemini .main{grid-template-columns:64px minmax(0,1fr)}
+.app.sidemini aside .side-sec{font-size:0;padding:10px 0 4px;margin:0 14px;border-top:1px solid var(--line)}
+.app.sidemini aside .side-sec:first-child{border-top:0}
+.app.sidemini .nav{padding:0 8px;overflow-x:hidden}
+.app.sidemini .nav li{justify-content:center;padding:10px 0;position:relative}
+.app.sidemini .nav li .nm,.app.sidemini .nav li .n,.app.sidemini .nav li .pin,.app.sidemini .nav li .eq{display:none}
+.app.sidemini #plList li[data-ix]::after{content:attr(data-ix);position:absolute;right:4px;bottom:3px;font-size:10px;font-weight:700;color:var(--dim)}
+.app.sidemini .newpl,.app.sidemini .side-foot{display:none}
+.mini-add{display:none}
+.app.sidemini .mini-add{display:grid;place-items:center;margin:6px auto 4px;width:40px;height:36px}
+@media(max-width:860px){.sidet{display:none}}
 /* ===== fit-to-window desktop layout: the page never scrolls, only the list panel does ===== */
 @media(min-width:861px){
  .content{overflow:hidden}
@@ -353,6 +399,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" /></symbol>
 <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 4v16M8.5 4v16M13 4.5l4.5 15.5M3 20h18"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></symbol>
 <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 18V10M12 18V6M18 18v-5" stroke-width="2.4"/></symbol>
@@ -360,6 +407,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 
 <div class="app">
 <header>
+ <button class="btn icon sidet" id="bSide" title="ย่อ/ขยายแถบคลังด้านซ้าย (Ctrl+B)"><svg class="ic"><use href="#i-side"/></svg></button>
  <div class="brand" title="MR.JOM Studio Player"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#1764d8"/></linearGradient><linearGradient id="lghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgbg)"/><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lghl)"/><path d="M126 156c0-19 20-30 36-21l156 90c16 9 16 33 0 42l-156 90c-16 9-36-2-36-21z" fill="#fff"/><path d="M346 186c22 19 34 44 34 70s-12 51-34 70" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".92"/><path d="M386 146c34 29 52 68 52 110s-18 81-52 110" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".55"/></svg><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></div>
  <button class="btn pri" id="bFiles" title="นำเข้าไฟล์เสียง/วิดีโอ"><svg class="ic"><use href="#i-upload"/></svg><span class="lb">นำเข้าไฟล์</span></button>
  <button class="btn" id="bFolder" title="นำเข้าทั้งโฟลเดอร์"><svg class="ic"><use href="#i-folder"/></svg><span class="lb">นำเข้าโฟลเดอร์</span></button>
@@ -376,6 +424,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
   <div class="side-sec">คลัง</div>
   <ul class="nav"><li id="navLib" data-view="lib"><svg class="ic"><use href="#i-lib"/></svg><span class="nm">คลังสื่อทั้งหมด</span><svg class="ic eq"><use href="#i-eq"/></svg><span class="n num" id="libCount">0</span></li><li id="navBoard" data-view="board" title="แสดงหลายเพลย์ลิสต์พร้อมกัน"><svg class="ic"><use href="#i-board"/></svg><span class="nm">บอร์ดเพลย์ลิสต์</span><span class="n num" id="boardCount">0</span></li></ul>
   <div class="side-sec">เพลย์ลิสต์</div>
+  <button class="btn icon mini-add" id="bMiniAdd" title="สร้างเพลย์ลิสต์ใหม่"><svg class="ic"><use href="#i-plus"/></svg></button>
   <form class="newpl" id="newPl"><input id="newPlName" placeholder="ชื่อเพลย์ลิสต์ใหม่" maxlength="60" aria-label="ชื่อเพลย์ลิสต์ใหม่"><button class="btn icon" title="สร้างเพลย์ลิสต์"><svg class="ic"><use href="#i-plus"/></svg></button></form>
   <ul class="nav" id="plList"></ul>
   <div class="side-foot" id="storeInfo">ข้อมูลเก็บไว้ในเครื่องนี้ ใช้งานออฟไลน์ได้</div>
@@ -702,7 +751,7 @@ function renderSide(){
  $('#libCount').textContent=files.size;
  $('#navLib').classList.toggle('act',st.view==='lib');$('#navLib').classList.toggle('live',st.cur?.src==='lib'&&isPlaying());
  fixBoard();$('#navBoard').classList.toggle('act',st.view==='board');$('#boardCount').textContent=st.board.length+'/'+st.playlists.length;
- $('#plList').innerHTML=st.playlists.map(p=>{const on=st.board.includes(p.id);return`<li data-view="${esc(p.id)}" class="${st.view===p.id?'act':''} ${st.cur?.src===p.id&&isPlaying()?'live':''}" title="ลากเพลงจากคลังมาวางที่นี่เพื่อเพิ่ม">${ic('list')}<span class="nm">${esc(p.name)}</span><svg class="ic eq"><use href="#i-eq"/></svg><span class="n num">${p.items.filter(x=>files.has(x.f)).length}</span><button class="pin ${on?'on':''}" data-pin="${esc(p.id)}" title="${on?'เอาออกจากบอร์ด':'นำมาแสดงบนบอร์ด'}">${ic('board')}</button><button class="pin del" data-delpl="${esc(p.id)}" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button></li>`}).join('')||`<li style="cursor:default;font-size:13px">ยังไม่มีเพลย์ลิสต์ — พิมพ์ชื่อด้านบนแล้วกด +</li>`;
+ $('#plList').innerHTML=st.playlists.map(p=>{const on=st.board.includes(p.id);return`<li data-view="${esc(p.id)}" data-ix="${st.playlists.indexOf(p)+1}" class="${st.view===p.id?'act':''} ${st.cur?.src===p.id&&isPlaying()?'live':''}" title="${esc(p.name)} — ลากเพลงจากคลังมาวางที่นี่เพื่อเพิ่ม">${ic('list')}<span class="nm">${esc(p.name)}</span><svg class="ic eq"><use href="#i-eq"/></svg><span class="n num">${p.items.filter(x=>files.has(x.f)).length}</span><button class="pin ${on?'on':''}" data-pin="${esc(p.id)}" title="${on?'เอาออกจากบอร์ด':'นำมาแสดงบนบอร์ด'}">${ic('board')}</button><button class="pin del" data-delpl="${esc(p.id)}" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button></li>`}).join('')||`<li style="cursor:default;font-size:13px">ยังไม่มีเพลย์ลิสต์ — พิมพ์ชื่อด้านบนแล้วกด +</li>`;
 }
 function groups(items){const g=[];for(const it of items){const m=files.get(it.f);if(!m)continue;const last=g[g.length-1];if(last&&last.folder===m.folder)last.items.push(it);else g.push({folder:m.folder,items:[it]})}return g}
 const sumDur=items=>items.reduce((a,it)=>a+effLen(files.get(it.f)),0);
@@ -818,6 +867,10 @@ $('#bCompact').onclick=()=>{st.split=st.split>=40?25:58;applyCompact();save()};a
  sp.addEventListener('pointermove',e=>{if(!on)return;const r=ct.getBoundingClientRect();st.split=Math.round((e.clientY-r.top)/r.height*1000)/10;applyCompact()});
  sp.addEventListener('pointerup',()=>{if(!on)return;on=false;sp.classList.remove('drag');save()});
  sp.addEventListener('dblclick',()=>{st.split=25;applyCompact();save()})}
+const applySide=()=>{document.querySelector('.app').classList.toggle('sidemini',!!st.sideMini);$('#bSide').classList.toggle('on',!!st.sideMini);$('#bSide').title=st.sideMini?'ขยายแถบคลังด้านซ้าย (Ctrl+B)':'ย่อแถบคลังด้านซ้าย (Ctrl+B)'};
+$('#bSide').onclick=()=>{st.sideMini=!st.sideMini;applySide();save()};applySide();
+$('#bMiniAdd').onclick=()=>{st.sideMini=false;applySide();save();setTimeout(()=>$('#newPlName').focus(),220)};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();$('#bSide').click()}});
 $('#bPlay').onclick=toggle;$('#bStop').onclick=()=>stop();$('#bNext').onclick=()=>next(true);$('#bPrev').onclick=prev;
 $('#bShuf').onclick=()=>{st.shuffle=!st.shuffle;updModes();save()};
 $('#bRep').onclick=()=>{st.repeat={off:'all',all:'one',one:'stop',stop:'off'}[st.repeat]||'off';updModes();save();toast({off:'เล่นต่อเนื่องจนจบรายการ',all:'เล่นซ้ำทั้งรายการ',one:'เล่นซ้ำเพลงเดียว',stop:'จบเพลงแล้วหยุด — ไม่เล่นเพลงถัดไป'}[st.repeat])};
