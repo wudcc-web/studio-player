@@ -361,7 +361,14 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
  .st .rst{height:26px}
  .wavewrap{flex:none;height:clamp(46px,22cqh,160px);margin-top:8px}
  .stats,.transport{flex:none}
- .transport .vol{order:2}.transport .cuebar{order:3;flex:1 1 100%}.transport>.sep:last-of-type{display:none}
+ /* one row: transport | In/Out/preview tools | volume */
+ .transport{flex-wrap:wrap;row-gap:6px}
+ .transport .cuebar{order:2;flex:0 0 auto;flex-wrap:nowrap}
+ @container pl (max-width:900px){.tbtn{width:38px;height:38px}.tbtn.play{width:48px;height:48px}.transport{gap:6px}.transport .cuebar .cbtn{padding:0 6px}}
+ .transport .vol{order:3;margin-left:auto;flex:none}
+ .transport .cbtn kbd{display:none}
+ .transport .cuebar .cbtn{padding:0 8px}
+ .transport .cueinfo{display:none}
  .transport{column-gap:8px}
  .player .tt{display:none}
  #meter{width:110px}.vol input{width:90px}
@@ -385,7 +392,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
 @media(min-width:861px) and (max-width:1080px){.st.o2{display:none}}
 @media(min-width:861px) and (max-height:820px){.cueinfo{display:none}.chips .chip2{height:26px;font-size:12px}}
 @container pl (max-height:480px){.stats{display:none}}
-@container pl (max-height:165px){.transport .cuebar{display:none}.wavewrap{min-height:40px!important}.transport{margin-top:4px}.tbtn{width:32px!important;height:32px!important}.tbtn.play{width:40px!important;height:40px!important}.onair .oa-r{font-size:22px}.onair .oa-l{display:none}}
+@container pl (max-height:165px){.wavewrap{min-height:40px!important}.transport{margin-top:4px}.tbtn{width:32px!important;height:32px!important}.tbtn.play{width:40px!important;height:40px!important}.onair .oa-r{font-size:22px}.onair .oa-l{display:none}}
 @container pl (max-height:340px){.deck{display:none}.wavewrap{flex:1 1 auto;height:auto!important;min-height:46px}.onair{display:flex!important}.tbtn{width:36px;height:36px}.tbtn.play{width:44px;height:44px}.cbtn{height:30px}.rchip{height:28px}.wavewrap{margin-top:0}}
 @media(min-width:861px) and (max-width:1440px){.pane-h small{display:none}}
 @media(min-width:861px) and (max-width:1200px){.listbar #search{width:150px!important}.listbar .btn{height:32px;padding:0 10px;font-size:13px}.listbar h2 small{display:none}.pane-h small{display:none}}
