@@ -1,7 +1,7 @@
 {
   "name": "studio-player",
   "productName": "Studio Player",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Studio Player — offline audio/video playout",
   "author": "Studio Player",
   "license": "UNLICENSED",
@@ -81,7 +81,10 @@
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "artifactName": "StudioPlayer-${version}-mac.${ext}",
-      "minimumSystemVersion": "12.0"
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Studio Player ใช้สิทธิ์นี้เพื่อแสดงชื่ออุปกรณ์เสียงสำหรับเลือกช่องเสียงออก (ไม่มีการบันทึกเสียง)"
+      }
     },
     "dmg": {
       "title": "Studio Player ${version}",
