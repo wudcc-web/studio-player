@@ -14,7 +14,8 @@ app.setAppUserModelId('com.studioplayer.app');
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 
-const BASE_W = 1440, BASE_H = 860;           // design size: zoom 100%
+const BASE_W = 1440, BASE_H = 860;
+const HEADER_H = 56, HEADER_BG = '#12171f';            // must match the page header           // design size: zoom 100%
 const cfgFile = () => path.join(app.getPath('userData'), 'window.json');
 let cfg = { autoScale: true, userZoom: 1 };
 let win = null, allowClose = false;
@@ -34,7 +35,11 @@ function applyZoom() {
   let z = 1;
   if (cfg.autoScale) z = Math.min(w / BASE_W, h / BASE_H);
   z = Math.max(0.72, Math.min(1.8, z * (cfg.userZoom || 1)));
-  win.webContents.setZoomFactor(Math.round(z * 100) / 100);
+  const zf = Math.round(z * 100) / 100;
+  win.webContents.setZoomFactor(zf);
+  // keep the caption buttons the same height as the (zoomed) header, and tell the page the zoom
+  if (!isMac && win.setTitleBarOverlay) { try { win.setTitleBarOverlay({ color: HEADER_BG, symbolColor: '#c9d3de', height: Math.round(HEADER_H * zf) }); } catch (e) {} }
+  win.webContents.executeJavaScript(`document.documentElement.style.setProperty('--zf','${zf}')`).catch(() => {});
 }
 let zt = null;
 const zoomSoon = () => { clearTimeout(zt); zt = setTimeout(applyZoom, 60); };
@@ -87,6 +92,9 @@ function createWindow() {
   win = new BrowserWindow({
     ...b, minWidth: 900, minHeight: 560, show: false,
     title: 'MR.JOM Studio Player', backgroundColor: '#0c0f14', autoHideMenuBar: true,
+    // one-piece window: the app's own header is the title bar (native caption buttons drawn inside it)
+    ...(isMac ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 16, y: 20 } }
+              : { titleBarStyle: 'hidden', titleBarOverlay: { color: HEADER_BG, symbolColor: '#c9d3de', height: HEADER_H } }),
     icon: path.join(__dirname, 'app', 'icon-512.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, spellcheck: false }
   });
@@ -185,6 +193,7 @@ async function installUpdate() {
   allowClose = true; autoUpdater.quitAndInstall(false, true);
 }
 ipcMain.handle('app:version', () => app.getVersion());
+ipcMain.handle('app:menu', (e, pos) => { const m = Menu.getApplicationMenu(); if (m && win) m.popup({ window: win, ...(pos ? { x: Math.round(pos.x), y: Math.round(pos.y) } : {}) }); });
 ipcMain.handle('update:check', () => checkUpdate(true));
 ipcMain.handle('update:install', () => installUpdate());
 ipcMain.handle('update:releases', () => shell.openExternal(SITE));
