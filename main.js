@@ -1,0 +1,155 @@
+// Studio Player — native desktop shell (Electron)
+const { app, BrowserWindow, Menu, dialog, shell, screen, ipcMain } = require('electron');
+const { autoUpdater } = require('electron-updater');
+const pkg = require('./package.json');
+const pub = (pkg.build && pkg.build.publish && pkg.build.publish[0]) || {};
+const RELEASES = `https://github.com/${pub.owner}/${pub.repo}/releases`;
+const path = require('path');
+const fs = require('fs');
+
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+app.setAppUserModelId('com.studioplayer.app');
+
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+
+const BASE_W = 1440, BASE_H = 860;           // design size: zoom 100%
+const cfgFile = () => path.join(app.getPath('userData'), 'window.json');
+let cfg = { autoScale: true, userZoom: 1 };
+let win = null, allowClose = false;
+
+function loadCfg() { try { cfg = { ...cfg, ...JSON.parse(fs.readFileSync(cfgFile(), 'utf8')) }; } catch (e) {} }
+function saveCfg() {
+  try {
+    if (win && !win.isDestroyed()) { cfg.maximized = win.isMaximized(); if (!cfg.maximized && !win.isFullScreen()) cfg.bounds = win.getBounds(); }
+    fs.writeFileSync(cfgFile(), JSON.stringify(cfg));
+  } catch (e) {}
+}
+
+// Scale the whole interface with the window so everything stays visible without scrolling
+function applyZoom() {
+  if (!win || win.isDestroyed()) return;
+  const [w, h] = win.getContentSize();
+  let z = 1;
+  if (cfg.autoScale) z = Math.min(w / BASE_W, h / BASE_H);
+  z = Math.max(0.72, Math.min(1.8, z * (cfg.userZoom || 1)));
+  win.webContents.setZoomFactor(Math.round(z * 100) / 100);
+}
+let zt = null;
+const zoomSoon = () => { clearTimeout(zt); zt = setTimeout(applyZoom, 60); };
+
+function stepZoom(d) { cfg.userZoom = d === 0 ? 1 : Math.max(0.5, Math.min(2, (cfg.userZoom || 1) * (d > 0 ? 1.1 : 1 / 1.1))); applyZoom(); saveCfg(); buildMenu(); }
+
+function buildMenu() {
+  const tpl = [
+    { label: 'ไฟล์', submenu: [
+      { label: 'โหลดหน้าแอปใหม่', accelerator: 'CmdOrCtrl+R', click: () => win && win.reload() },
+      { type: 'separator' },
+      { label: 'ออกจากโปรแกรม', accelerator: 'Alt+F4', role: 'quit' } ] },
+    { label: 'มุมมอง', submenu: [
+      { label: 'ปรับขนาดตามหน้าต่างอัตโนมัติ', type: 'checkbox', checked: !!cfg.autoScale, click: (m) => { cfg.autoScale = m.checked; applyZoom(); saveCfg(); } },
+      { label: 'ขยายตัวอักษร/ส่วนต่างๆ', accelerator: 'CmdOrCtrl+=', click: () => stepZoom(1) },
+      { label: 'ย่อตัวอักษร/ส่วนต่างๆ', accelerator: 'CmdOrCtrl+-', click: () => stepZoom(-1) },
+      { label: 'ขนาดปกติ', accelerator: 'CmdOrCtrl+0', click: () => stepZoom(0) },
+      { type: 'separator' },
+      { label: 'เต็มจอ', accelerator: 'F11', click: () => win && win.setFullScreen(!win.isFullScreen()) },
+      { label: 'อยู่บนสุดเสมอ', type: 'checkbox', checked: !!cfg.onTop, click: (m) => { cfg.onTop = m.checked; win.setAlwaysOnTop(m.checked); saveCfg(); } },
+      { type: 'separator' },
+      { label: 'เครื่องมือนักพัฒนา', accelerator: 'Ctrl+Shift+I', click: () => win && win.webContents.toggleDevTools() } ] },
+    { label: 'ช่วยเหลือ', submenu: [
+      { label: 'คีย์ลัด', click: () => dialog.showMessageBox(win, { type: 'info', title: 'คีย์ลัด', message: 'คีย์ลัด Studio Player',
+        detail: 'Space เล่น/พัก · S หยุด · N ถัดไป · P ก่อนหน้า\n←/→ เลื่อน 5 วิ (Shift = 30 วิ) · ↑/↓ ระดับเสียง · M ปิดเสียง\nI ตั้ง In · O ตั้ง Out · V พรีวิวช่วง · Enter เล่นเพลงที่เลือก\nF เต็มจอวิดีโอ · F11 เต็มจอแอป · Ctrl +/− ขยาย/ย่อ · Ctrl 0 ขนาดปกติ' }) },
+      { label: 'ตรวจสอบการอัปเดต…', click: () => checkUpdate(true) },
+      { label: 'หน้าดาวน์โหลด (GitHub Releases)', click: () => shell.openExternal(RELEASES) },
+      { type: 'separator' },
+      { label: 'เกี่ยวกับ', click: () => dialog.showMessageBox(win, { type: 'info', title: 'Studio Player', message: 'Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์' }) } ] }
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
+}
+
+function createWindow() {
+  loadCfg();
+  const wa = screen.getPrimaryDisplay().workAreaSize;
+  const b = cfg.bounds || { width: Math.min(1440, wa.width), height: Math.min(900, wa.height) };
+  win = new BrowserWindow({
+    ...b, minWidth: 900, minHeight: 560, show: false,
+    title: 'Studio Player', backgroundColor: '#0c0f14', autoHideMenuBar: true,
+    icon: path.join(__dirname, 'app', 'icon-512.png'),
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, spellcheck: false }
+  });
+  if (cfg.maximized) win.maximize();
+  if (cfg.onTop) win.setAlwaysOnTop(true);
+  buildMenu();
+  win.loadFile(path.join(__dirname, 'app', 'index.html'));
+  win.once('ready-to-show', () => { applyZoom(); win.show(); });
+  win.webContents.on('did-finish-load', () => { applyZoom(); if (upd.state !== 'idle') sendUpd({}); });
+  ['resize', 'maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen'].forEach(ev => win.on(ev, zoomSoon));
+  ['resize', 'move'].forEach(ev => win.on(ev, () => { clearTimeout(win._st); win._st = setTimeout(saveCfg, 400); }));
+  // Ctrl + mouse wheel adjusts scale too
+  win.webContents.on('zoom-changed', (e, dir) => stepZoom(dir === 'in' ? 1 : -1));
+  // open external links in the default browser, never inside the app
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
+  // guard against closing the window by accident while something is on air
+  win.on('close', async (e) => {
+    saveCfg();
+    if (allowClose) return;
+    e.preventDefault();
+    let playing = false;
+    try { playing = await win.webContents.executeJavaScript("document.querySelector('#stateLbl')?.textContent==='กำลังเล่น'"); } catch (err) {}
+    if (playing) {
+      const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['ยกเลิก', 'ปิดโปรแกรม'], defaultId: 0, cancelId: 0, title: 'กำลังเล่นอยู่', message: 'กำลังเล่นเสียงอยู่ ต้องการปิดโปรแกรมหรือไม่?' });
+      if (r.response !== 1) return;
+    }
+    try { await win.webContents.executeJavaScript("dispatchEvent(new Event('pagehide'));true"); } catch (err) {}
+    allowClose = true; win.close();
+  });
+}
+
+// ---------- auto-update from GitHub Releases ----------
+let upd = { state: 'idle' }, manualCheck = false;
+function sendUpd(s) { upd = { ...upd, ...s }; if (win && !win.isDestroyed()) win.webContents.send('update:status', upd); }
+function setupUpdater() {
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('checking-for-update', () => sendUpd({ state: 'checking' }));
+  autoUpdater.on('update-available', (i) => sendUpd({ state: 'downloading', version: i.version, percent: 0 }));
+  autoUpdater.on('download-progress', (p) => sendUpd({ state: 'downloading', percent: Math.round(p.percent) }));
+  autoUpdater.on('update-not-available', () => {
+    sendUpd({ state: 'latest' });
+    if (manualCheck) dialog.showMessageBox(win, { type: 'info', title: 'อัปเดต', message: 'คุณใช้เวอร์ชันล่าสุดแล้ว', detail: 'เวอร์ชัน ' + app.getVersion() });
+    manualCheck = false;
+  });
+  autoUpdater.on('update-downloaded', (i) => { sendUpd({ state: 'ready', version: i.version }); manualCheck = false; });
+  autoUpdater.on('error', (e) => {
+    sendUpd({ state: 'error' });
+    if (manualCheck) dialog.showMessageBox(win, { type: 'warning', title: 'อัปเดต', message: 'ตรวจสอบการอัปเดตไม่สำเร็จ', detail: 'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือดาวน์โหลดเองได้ที่\n' + RELEASES });
+    manualCheck = false;
+  });
+  setTimeout(() => checkUpdate(false), 8000);
+  setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
+}
+function checkUpdate(manual) {
+  if (!app.isPackaged) { if (manual) dialog.showMessageBox(win, { type: 'info', message: 'โหมดพัฒนา: ไม่ตรวจสอบอัปเดต' }); return; }
+  if (upd.state === 'ready') { if (manual) installUpdate(); return; }
+  manualCheck = manual;
+  autoUpdater.checkForUpdates().catch(() => {});
+}
+async function installUpdate() {
+  if (upd.state !== 'ready') return;
+  let playing = false;
+  try { playing = await win.webContents.executeJavaScript("document.querySelector('#stateLbl')?.textContent==='กำลังเล่น'"); } catch (e) {}
+  const r = await dialog.showMessageBox(win, { type: playing ? 'warning' : 'question', buttons: ['ภายหลัง', 'รีสตาร์ทและอัปเดต'], defaultId: playing ? 0 : 1, cancelId: 0,
+    title: 'อัปเดตพร้อมติดตั้ง', message: `เวอร์ชัน ${upd.version} พร้อมติดตั้ง`,
+    detail: (playing ? 'ขณะนี้กำลังเล่นเสียงอยู่ การรีสตาร์ทจะหยุดเสียงทันที\n' : '') + 'ถ้าเลือก "ภายหลัง" ระบบจะติดตั้งให้อัตโนมัติเมื่อปิดโปรแกรมครั้งถัดไป' });
+  if (r.response !== 1) return;
+  try { await win.webContents.executeJavaScript("dispatchEvent(new Event('pagehide'));true"); } catch (e) {}
+  allowClose = true; autoUpdater.quitAndInstall(false, true);
+}
+ipcMain.handle('app:version', () => app.getVersion());
+ipcMain.handle('update:check', () => checkUpdate(true));
+ipcMain.handle('update:install', () => installUpdate());
+ipcMain.handle('update:releases', () => shell.openExternal(RELEASES));
+
+app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+app.whenReady().then(() => { createWindow(); setupUpdater(); });
+app.on('window-all-closed', () => app.quit());
