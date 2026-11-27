@@ -885,8 +885,12 @@ if(st.split==null)st.split=25;
 const cueOpen=()=>!$('#cue').hidden;
 const applyCompact=()=>{st.split=Math.max(15,Math.min(85,st.split||25));if(!(st.cueH>0))st.cueH=Math.round(st.split*.45*10)/10;
  st.cueH=Math.max(7,Math.min(st.split-10,st.cueH));document.querySelector('.content').style.setProperty('--split',st.split+'%');
- $('#topz').style.setProperty('--cueh',(st.cueH/st.split*100)+'%');$('#split2').hidden=!cueOpen();const big=st.split>=40;$('#bCompact').classList.toggle('on',big);$('#bCompact .lb').textContent=big?'ย่อเครื่องเล่น':'ขยายมิเตอร์';$('#bCompact').title=big?'ย่อส่วนเครื่องเล่นเพื่อให้บอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4':'ขยายส่วนเครื่องเล่นเพื่อดูจอ RTA มิเตอร์ และนาฬิกานับถอยหลังแบบเต็ม'};
-$('#bCompact').onclick=()=>{const T=st.split,nT=T>=40?25:58;st.cueH=st.cueH*nT/T;st.split=nT;applyCompact();save()};applyCompact();
+ $('#topz').style.setProperty('--cueh',(st.cueH/st.split*100)+'%');$('#split2').hidden=!cueOpen();const big=(st.split-(cueOpen()?st.cueH:0))>=38;$('#bCompact').classList.toggle('on',big);$('#bCompact .lb').textContent=big?'ย่อเครื่องเล่น':'ขยายมิเตอร์';$('#bCompact').title=big?'ย่อส่วนเครื่องเล่นเพื่อให้บอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4':'ขยายส่วนเครื่องเล่นเพื่อดูจอ RTA มิเตอร์ และนาฬิกานับถอยหลังแบบเต็ม'};
+const PLAYER_BIG=50;/* % of the window the player needs to show the RTA, meters and clock */
+$('#bCompact').onclick=()=>{const c=cueOpen()?st.cueH:0,pH=st.split-c;
+ if(pH>=38){st.split=25;st.cueH=Math.min(st.cueH,11)}            /* back to the 1:3 layout */
+ else{let T=PLAYER_BIG+c;if(T>85){st.cueH=Math.max(7,85-PLAYER_BIG);T=85}st.split=T}  /* player gets room for the meters, CUE keeps its size */
+ applyCompact();save()};applyCompact();
 {const sp=$('#split'),ct=document.querySelector('.content');let on=false;
  sp.addEventListener('pointerdown',e=>{on=true;sp.classList.add('drag');sp.setPointerCapture(e.pointerId);e.preventDefault()});
  sp.addEventListener('pointermove',e=>{if(!on)return;const r=ct.getBoundingClientRect(),nT=Math.round((e.clientY-r.top)/r.height*1000)/10;if(cueOpen()){const pH=st.split-st.cueH;st.cueH=Math.max(7,nT-pH);st.split=Math.min(85,pH+st.cueH)}else st.split=nT;applyCompact()});
@@ -976,11 +980,11 @@ const qv=$('#qWave'),qc=qv.getContext('2d'),CUEW='#3fb6ff';
 const cueM=()=>files.get(cueF);
 const cueDur=()=>{const e=cueEl.duration;return isFinite(e)&&e>0?e:(cueM()?.duration||0)};
 if(st.cueVol==null)st.cueVol=.8;cueEl.volume=st.cueVol;$('#qVol').value=st.cueVol;
-async function openCue(fid){const m=files.get(fid);if(!m)return;$('#cue').hidden=false;$('#split2').hidden=false;if(cueF===fid){updCueStrip();return}
+async function openCue(fid){const m=files.get(fid);if(!m)return;if($('#cue').hidden){const wasBig=st.split>=38;$('#cue').hidden=false;$('#split2').hidden=false;if(wasBig)st.split=Math.min(85,st.split+st.cueH);applyCompact()}if(cueF===fid){updCueStrip();return}
  const my=++cueTok;cueEl.pause();cueStop=null;cueF=fid;cueBase=null;cueV={a:0,s:0};updCueStrip();
  try{const b=await getBlob(fid);if(my!==cueTok)return;if(cueUrl)URL.revokeObjectURL(cueUrl);cueUrl=URL.createObjectURL(b);cueEl.src=cueUrl;await waitMeta(cueEl);if(my!==cueTok)return;cueEl.currentTime=cin(m)}catch(e){toast('เปิดพรีวิวไฟล์นี้ไม่ได้: '+m.name)}
  if(m.pv!==2&&!m.noPeaks)queuePeaks([fid]);buildCue();updCueStrip()}
-function closeCue(){cueEl.pause();cueStop=null;$('#cue').hidden=true;$('#split2').hidden=true;cueF=null;cueTok++;updCueStrip()}
+function closeCue(){cueEl.pause();cueStop=null;if(!$('#cue').hidden&&st.split-st.cueH>=38)st.split=Math.max(25,st.split-st.cueH);$('#cue').hidden=true;$('#split2').hidden=true;applyCompact();cueF=null;cueTok++;updCueStrip()}
 let cueV={a:0,s:0};/* visible window: start a, span s (0 = whole file) */
 function cueView(){const du=cueDur();let sp=cueV.s>0?Math.min(cueV.s,du):du;let a=Math.max(0,Math.min(cueV.a,du-sp));if(!(sp>0))return[0,du||1];return[a,a+sp]}
 function setCueView(a,sp){const du=cueDur();if(!du)return;sp=Math.max(2,Math.min(du,sp));if(sp>=du-.01){cueV={a:0,s:0}}else{cueV={a:Math.max(0,Math.min(du-sp,a)),s:sp}}cueBase=null;updZoomLbl()}
