@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Player — ดาวน์โหลด</title>
+<meta name="description" content="Studio Player เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง บน Windows ใช้งานออฟไลน์ได้ พร้อมเพลย์ลิสต์ ครอสเฟด นับถอยหลัง Mark In/Out และมิเตอร์ LUFS">
+<meta property="og:title" content="Studio Player — เครื่องเล่นเสียงสำหรับงานพิธีการ">
+<meta property="og:description" content="ดาวน์โหลดฟรีสำหรับ Windows · ใช้งานออฟไลน์ · อัปเดตอัตโนมัติ">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm product page for a professional tool — sure of itself, no hype.
+   IDEA: the playout desk at night; the page is the console's front panel.
+   PICTURE: the real app screenshot in a window frame, lit by the on-air green.
+   COLOUR and TYPE: console near-black, signal sky-blue for actions, on-air green for "ready"; IBM Plex Sans Thai, tabular numbers.
+   LAYOUT: header, hero with download + screenshot, features, install steps, release history, footer. */
+:root{color-scheme:dark;--bg:#0c0f14;--p1:#12161d;--p2:#181d26;--line:#262e3a;--ink:#e8edf3;--dim:#93a0b0;--faint:#5b6674;--acc:#3fb6ff;--ok:#33d17a;--warn:#ff4b4b;--y:#f5c211}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:#0c0f14e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav{display:flex;gap:20px;overflow-x:auto}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{padding:clamp(40px,7vw,84px) 0 0;background:radial-gradient(1200px 520px at 70% 100%,#123a2a55,transparent 70%),radial-gradient(900px 420px at 10% 0%,#0f2a4055,transparent 70%)}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 14px;text-wrap:balance;max-width:16em;letter-spacing:-.5px}
+.hero p.lead{font-size:clamp(17px,1.8vw,19px);color:var(--dim);max-width:40em;margin:0 0 28px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--p2);transition:background .15s,transform .15s}
+.btn:hover{background:#1f2630}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#04121c;box-shadow:0 10px 30px #3fb6ff33}
+.btn.pri:hover{background:#6cc8ff;transform:translateY(-1px)}
+.btn .ic{width:22px;height:22px}
+.btn small{font-weight:500;opacity:.75;font-size:14px}
+.meta{color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.meta b{color:var(--ink);font-weight:600}
+.meta .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.notice{margin-top:14px;font-size:14px;color:var(--y);display:none}
+.shot{margin-top:clamp(36px,5vw,56px);border-radius:14px 14px 0 0;border:1px solid #2b3442;border-bottom:0;background:#0a0d11;overflow:hidden;box-shadow:0 -10px 80px #33d17a18,0 30px 80px #000a}
+.shot .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#151a22;border-bottom:1px solid #232b36}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2c3541}
+.shot .bar span{margin-left:10px;font-size:12px;color:var(--faint)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:clamp(48px,7vw,88px) 0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--dim);margin:0 0 34px;max-width:44em}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat div{background:var(--p1);padding:24px 24px 26px}
+.feat h3{margin:12px 0 6px;font-size:18px;line-height:1.3}
+.feat p{margin:0;color:var(--dim);font-size:15px}
+.feat .ic{width:26px;height:26px;color:var(--acc)}
+.feat div:nth-child(3) .ic,.feat div:nth-child(6) .ic{color:var(--ok)}
+.feat div:nth-child(4) .ic{color:var(--y)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0f2638;color:var(--acc);font-weight:700;margin-bottom:12px}
+.steps h3{margin:0 0 6px;font-size:17px}
+.steps p{margin:0;color:var(--dim);font-size:15px}
+.steps kbd{font:inherit;font-size:13px;background:var(--p2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.callout{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:#201a06;border:1px solid #4a3c0c;border-radius:12px;padding:16px 18px;color:#f3dc8a;font-size:15px}
+.callout .ic{color:var(--y);margin-top:2px}
+.req{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;color:var(--dim);font-size:15px}
+.req b{color:var(--ink);font-weight:600}
+.rels{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rel{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 22px;align-items:start;padding:18px 22px;border-top:1px solid var(--line);background:var(--p1)}
+.rel:first-child{border-top:0}
+.rel .v{font-weight:700;font-size:18px}
+.rel .v small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.rel .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140a;background:var(--ok);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.rel .notes{color:var(--dim);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.rel a.get{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 14px;color:var(--ink);background:var(--p2)}
+.rel a.get:hover{border-color:var(--acc)}
+.rel.load{color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--dim)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:700px){nav{display:none}.rel{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 13h7.5v7L3 19zM12 13h9v8l-9-1.3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-meter" viewBox="0 0 24 24"><path d="M6 20V10M10 20V4M14 20v-7M18 20V8"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3v10M7 8l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .4 1 .2 2 .1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header><div class="wrap">
+ <a class="brand" href="#"><img src="icon-192.png" alt="">Studio Player</a>
+ <nav><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#versions">เวอร์ชันทั้งหมด</a><a href="https://github.com/wudcc-web/studio-player">GitHub</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <h1>เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง</h1>
+ <p class="lead">จัดเพลย์ลิสต์หลายชุดบนบอร์ดเดียว นับถอยหลังตัวใหญ่ ครอสเฟดนุ่มระหว่างเพลง ตัดเล่นเฉพาะช่วงด้วย Mark In/Out และมีมิเตอร์ความดังแบบมืออาชีพ ใช้งานออฟไลน์ได้ทั้งหมด</p>
+ <div class="dl">
+  <a class="btn pri" id="dlBtn" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-win"/></svg>ดาวน์โหลดสำหรับ Windows <small id="dlSize"></small></a>
+  <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชันล่าสุด <b id="dlVer">—</b></span><span id="dlDate"></span><span>ฟรี · Windows 10/11 (64-bit)</span></div>
+ </div>
+ <p class="notice" id="osNote">โปรแกรมนี้สำหรับ Windows — ดาวน์โหลดไว้แล้วนำไปติดตั้งบนเครื่อง Windows ได้</p>
+ <figure class="shot" style="margin-bottom:0;margin-inline:0"><div class="bar"><i></i><i></i><i></i><span>Studio Player</span></div>
+  <picture><source srcset="screenshot.webp" type="image/webp"><img src="screenshot-1600.jpg" width="1600" height="900" alt="หน้าจอ Studio Player: จอ RTA และมิเตอร์ด้านบน เส้นเสียงพร้อมช่วง In/Out 2 ช่วง และบอร์ดเพลย์ลิสต์ 3 ชุดด้านล่าง"></picture>
+ </figure>
+</div></div>
+
+<section id="features"><div class="wrap">
+ <h2>ทุกอย่างที่ต้องใช้หน้างาน อยู่ในหน้าจอเดียว</h2>
+ <p class="sub">ออกแบบมาสำหรับคนคุมเสียงในงานพิธีการ งานรับปริญญา งานแสดง และงานประชุม ที่ต้องปล่อยคิวเสียงให้ตรงจังหวะ</p>
+ <div class="feat">
+  <div><svg class="ic"><use href="#i-list"/></svg><h3>บอร์ดเพลย์ลิสต์หลายชุด</h3><p>เปิดหลายเพลย์ลิสต์เคียงกัน แยกชื่อโฟลเดอร์กับชื่อเพลง ลากจัดลำดับหรือคัดลอกข้ามชุด กรอบเขียวบอกชุดที่ใช้งาน กรอบแดงบอกชุดที่เลือก</p></div>
+  <div><svg class="ic"><use href="#i-clock"/></svg><h3>นับถอยหลังและตั้งเวลา</h3><p>เวลาคงเหลือตัวใหญ่ถึงทศนิยม กะพริบแดงเมื่อใกล้หมด บอกเวลาที่ทั้งรายการจะจบ และตั้งเวลาให้เฟดออกแล้วหยุดเองได้</p></div>
+  <div><svg class="ic"><use href="#i-wave"/></svg><h3>ครอสเฟดและเฟดปรับได้</h3><p>ผสมเสียงระหว่างเพลง 0–15 วินาที แบบนุ่มหรือเส้นตรง เฟดเข้า-ออกเมื่อเล่น/พัก และเลือกให้หยุดหลังจบแต่ละเพลงสำหรับงานคิวเสียง</p></div>
+  <div><svg class="ic"><use href="#i-flag"/></svg><h3>Mark In / Out หลายช่วง</h3><p>เห็นเส้นเสียงจริงของไฟล์ ตั้งจุดเริ่ม-จบได้หลายช่วงในไฟล์เดียว เล่นต่อเนื่องทุกช่วงหรือเลือกเล่นช่วงเดียว พร้อมพรีวิวก่อนขึ้นจริง</p></div>
+  <div><svg class="ic"><use href="#i-meter"/></svg><h3>มิเตอร์แบบมิกเซอร์</h3><p>RTA 1/3 ออกเตฟ, Peak/RMS L-R พร้อมไฟ Clip, ความดัง LUFS ตามมาตรฐาน ITU-R BS.1770, LRA และ Correlation</p></div>
+  <div><svg class="ic"><use href="#i-off"/></svg><h3>ออฟไลน์และอัปเดตเอง</h3><p>เล่นได้แทบทุกไฟล์เสียงและวิดีโอโดยไม่ต้องใช้อินเทอร์เน็ต จำทุกอย่างเมื่อปิด-เปิดใหม่ และอัปเดตเวอร์ชันใหม่ให้อัตโนมัติเมื่อออนไลน์</p></div>
+ </div>
+</div></section>
+
+<section id="install" style="padding-top:0"><div class="wrap">
+ <h2>ติดตั้งใน 4 ขั้นตอน</h2>
+ <p class="sub">ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ติดตั้งครั้งเดียว หลังจากนั้นโปรแกรมอัปเดตตัวเอง</p>
+ <ol class="steps">
+  <li><h3>ดาวน์โหลด</h3><p>กดปุ่ม “ดาวน์โหลดสำหรับ Windows” ด้านบน จะได้ไฟล์ <kbd>StudioPlayer-Setup.exe</kbd> ในโฟลเดอร์ Downloads</p></li>
+  <li><h3>เปิดตัวติดตั้ง</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด ถ้า Windows ขึ้นหน้าต่างเตือน ให้กด <kbd>More info</kbd> แล้ว <kbd>Run anyway</kbd></p></li>
+  <li><h3>ติดตั้ง</h3><p>กด ถัดไป เลือกโฟลเดอร์ (ใช้ค่าเดิมได้) แล้วกด ติดตั้ง รอประมาณครึ่งนาที จะมีไอคอนบนเดสก์ท็อปและเมนู Start</p></li>
+  <li><h3>นำเข้าเพลง</h3><p>เปิดโปรแกรม กด “นำเข้าโฟลเดอร์” หรือลากไฟล์มาวาง สร้างเพลย์ลิสต์ แล้วเปิดบอร์ดเพลย์ลิสต์เพื่อเริ่มงาน</p></li>
+ </ol>
+ <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>หน้าเตือน “Windows protected your PC” ขึ้นเพราะโปรแกรมยังไม่ได้ซื้อใบรับรองการเซ็นโค้ด ไม่ได้หมายความว่ามีไวรัส และจะถามเฉพาะครั้งแรกเท่านั้น</div></div>
+ <div class="req"><span><b>ระบบ</b> Windows 10 หรือ 11 (64-bit)</span><span><b>พื้นที่</b> ประมาณ 400 MB + ไฟล์เพลงที่นำเข้า</span><span><b>อินเทอร์เน็ต</b> ใช้เฉพาะตอนดาวน์โหลดและอัปเดต</span></div>
+</div></section>
+
+<section id="versions" style="padding-top:0"><div class="wrap">
+ <h2>เวอร์ชันทั้งหมด</h2>
+ <p class="sub">ดาวน์โหลดเวอร์ชันก่อนหน้าได้ถ้าจำเป็น ข้อมูลนี้ดึงจาก GitHub Releases โดยตรง</p>
+ <div class="rels" id="rels"><div class="rel load">กำลังโหลดรายการเวอร์ชัน…</div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>Studio Player · เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์สำหรับ Windows</span>
+ <span><a href="https://github.com/wudcc-web/studio-player"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-gh"/></svg> ซอร์สโค้ดบน GitHub</a> · <a href="https://github.com/wudcc-web/studio-player/issues">แจ้งปัญหา</a></span>
+</div></footer>
+
+<script>
+{
+const REPO='wudcc-web/studio-player',API='https://api.github.com/repos/'+REPO;
+const $=s=>document.querySelector(s);
+const mb=b=>(b/1048576).toFixed(0)+' MB';
+const thDate=s=>{try{return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+const exeOf=r=>(r.assets||[]).find(a=>/\.exe$/i.test(a.name));
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+if(!/Windows/i.test(navigator.userAgent))$('#osNote').style.display='block';
+
+async function load(){
+ let rels=[];
+ try{const r=await fetch(API+'/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);rels=(await r.json()).filter(x=>!x.draft&&!x.prerelease)}
+ catch(e){$('#rels').innerHTML='';const d=el('div','rel load');d.append('โหลดรายการไม่สำเร็จ — ดูทุกเวอร์ชันได้ที่ ');const a=el('a',null,'หน้า Releases บน GitHub');a.href='https://github.com/'+REPO+'/releases';d.append(a);$('#rels').append(d);return}
+ const latest=rels.find(r=>exeOf(r));
+ if(latest){const a=exeOf(latest);$('#dlBtn').href=a.browser_download_url;$('#dlSize').textContent=mb(a.size);
+  $('#dlVer').textContent=latest.tag_name.replace(/^v/,'');$('#dlDate').textContent='เผยแพร่ '+thDate(latest.published_at)}
+ const box=$('#rels');box.innerHTML='';
+ if(!rels.length){box.append(el('div','rel load','ยังไม่มีเวอร์ชันที่เผยแพร่'));return}
+ rels.forEach(r=>{const a=exeOf(r);const row=el('div','rel');
+  const v=el('div','v num',r.tag_name.replace(/^v/,'เวอร์ชัน '));if(r===latest)v.append(el('span','tag','ล่าสุด'));v.append(el('small',null,thDate(r.published_at)));
+  const notes=el('div','notes',(r.body||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim()||'ตัวติดตั้งสำหรับ Windows (64-bit)');
+  row.append(v,notes);
+  if(a){const g=el('a','get');g.href=a.browser_download_url;g.innerHTML='<svg class="ic" style="width:18px;height:18px"><use href="#i-down"/></svg>';g.append(el('span','num','ดาวน์โหลด · '+mb(a.size)));row.append(g)}else row.append(el('span'));
+  box.append(row)});
+}
+load();
+}
+</script>
+</body>
+</html>
