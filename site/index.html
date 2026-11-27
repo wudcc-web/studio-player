@@ -71,6 +71,11 @@ nav a:hover{color:var(--ink)}
 section{padding:clamp(48px,7vw,88px) 0}
 h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
 .sub{color:var(--dim);margin:0 0 34px;max-width:44em}
+.whatsnew{background:linear-gradient(180deg,#141d29,#0f141b);border:1px solid #23415c;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:inset 0 1px 0 #ffffff0d,0 10px 30px #0006}
+.wn-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wn-h h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.wn-tag{font-size:12px;font-weight:700;color:#03111b;background:var(--acc);border-radius:6px;padding:3px 9px}
+.whatsnew ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--dim)}.whatsnew li b{color:var(--ink)}.whatsnew li::marker{color:var(--acc)}
+.wn-f{margin:14px 0 0;font-size:14px;color:var(--faint)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .feat div{background:var(--p1);padding:24px 24px 26px}
 .feat h3{margin:12px 0 6px;font-size:18px;line-height:1.3}
@@ -112,6 +117,8 @@ footer a{color:var(--dim)}
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
 <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 13h7.5v7L3 19zM12 13h9v8l-9-1.3z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-cue" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+<symbol id="i-gain" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="3.5" y="13" width="5" height="3" rx="1" fill="currentColor"/><rect x="9.5" y="7" width="5" height="3" rx="1" fill="currentColor"/><rect x="15.5" y="15" width="5" height="3" rx="1" fill="currentColor"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
 <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2"/></symbol>
@@ -124,7 +131,7 @@ footer a{color:var(--dim)}
 
 <header><div class="wrap">
  <a class="brand" href="#" aria-label="MR.JOM Studio Player"><img src="icon.svg" alt=""><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></a>
- <nav><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#versions">เวอร์ชันทั้งหมด</a><a href="https://github.com/wudcc-web/studio-player">GitHub</a></nav>
+ <nav><a href="#new">มีอะไรใหม่</a><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#versions">เวอร์ชันทั้งหมด</a><a href="https://github.com/wudcc-web/studio-player">GitHub</a></nav>
 </div></header>
 
 <main>
@@ -145,16 +152,30 @@ footer a{color:var(--dim)}
  </figure>
 </div></div>
 
+<section id="new" style="padding-bottom:0"><div class="wrap">
+ <div class="whatsnew">
+  <div class="wn-h"><span class="wn-tag">ใหม่</span><h2>มีอะไรใหม่ในเวอร์ชัน 1.6</h2></div>
+  <ul>
+   <li><b>หน้าตาใหม่ MR.JOM</b> ไอคอนและโลโก้ลายมือใหม่ ปุ่มมีมิติ แยกสีตามหน้าที่: ออกอากาศแดง, In/Out เหลือง, พรีวิวฟ้า</li>
+   <li><b>แถบพรีวิว (CUE)</b> คลิกเพลงครั้งเดียวเพื่อดูเส้นเสียง ฟังพรีวิว และตั้ง In/Out โดยไม่กระทบเพลงที่ออกอากาศ</li>
+   <li><b>เกนรายเพลง</b> ปรับความดังแต่ละเพลง พร้อมปุ่มปรับอัตโนมัติตามเป้า LUFS</li>
+   <li><b>โหมดจบเพลงแล้วหยุด</b> เล่นจบแล้วรอ ไม่ข้ามไปเพลงถัดไป เหมาะกับงานคิวเสียงพิธีการ</li>
+   <li><b>ย่อแถบคลังด้านซ้ายได้</b> (Ctrl+B) และบอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4 ของจอเสมอ</li>
+  </ul>
+  <p class="wn-f">เครื่องที่ติดตั้งไว้แล้ว: Windows อัปเดตให้เอง · Mac จะขึ้นปุ่มสีเขียวให้ดาวน์โหลดเวอร์ชันใหม่</p>
+ </div>
+</div></section>
+
 <section id="features"><div class="wrap">
  <h2>ทุกอย่างที่ต้องใช้หน้างาน อยู่ในหน้าจอเดียว</h2>
  <p class="sub">ออกแบบมาสำหรับคนคุมเสียงในงานพิธีการ งานรับปริญญา งานแสดง และงานประชุม ที่ต้องปล่อยคิวเสียงให้ตรงจังหวะ</p>
  <div class="feat">
-  <div><svg class="ic"><use href="#i-list"/></svg><h3>บอร์ดเพลย์ลิสต์หลายชุด</h3><p>เปิดหลายเพลย์ลิสต์เคียงกัน แยกชื่อโฟลเดอร์กับชื่อเพลง ลากจัดลำดับหรือคัดลอกข้ามชุด กรอบเขียวบอกชุดที่กำลังออกอากาศ กรอบฟ้าบอกชุดที่เลือก</p></div>
-  <div><svg class="ic"><use href="#i-clock"/></svg><h3>นับถอยหลังและตั้งเวลา</h3><p>เวลาคงเหลือตัวใหญ่ถึงทศนิยม กะพริบแดงเมื่อใกล้หมด บอกเวลาที่ทั้งรายการจะจบ และตั้งเวลาให้เฟดออกแล้วหยุดเองได้</p></div>
-  <div><svg class="ic"><use href="#i-wave"/></svg><h3>ครอสเฟดและเฟดปรับได้</h3><p>ผสมเสียงระหว่างเพลง 0–15 วินาที แบบนุ่มหรือเส้นตรง เฟดเข้า-ออกเมื่อเล่น/พัก และเลือกให้หยุดหลังจบแต่ละเพลงสำหรับงานคิวเสียง</p></div>
-  <div><svg class="ic"><use href="#i-flag"/></svg><h3>Mark In / Out หลายช่วง</h3><p>เห็นเส้นเสียงจริงของไฟล์ ตั้งจุดเริ่ม-จบได้หลายช่วงในไฟล์เดียว เล่นต่อเนื่องทุกช่วงหรือเลือกเล่นช่วงเดียว พร้อมพรีวิวก่อนขึ้นจริง</p></div>
-  <div><svg class="ic"><use href="#i-meter"/></svg><h3>มิเตอร์แบบมิกเซอร์</h3><p>RTA 1/3 ออกเตฟ, Peak/RMS L-R พร้อมไฟ Clip, ความดัง LUFS ตามมาตรฐาน ITU-R BS.1770, LRA และ Correlation</p></div>
-  <div><svg class="ic"><use href="#i-off"/></svg><h3>ออฟไลน์และอัปเดตเอง</h3><p>เล่นได้แทบทุกไฟล์เสียงและวิดีโอโดยไม่ต้องใช้อินเทอร์เน็ต จำทุกอย่างเมื่อปิด-เปิดใหม่ และอัปเดตเวอร์ชันใหม่ให้อัตโนมัติเมื่อออนไลน์</p></div>
+  <div><svg class="ic"><use href="#i-list"/></svg><h3>บอร์ดเพลย์ลิสต์หลายชุด</h3><p>เปิดหลายเพลย์ลิสต์เคียงกันบนพื้นที่ 3 ใน 4 ของจอ แยกชื่อโฟลเดอร์กับชื่อเพลง ลากจัดลำดับหรือคัดลอกข้ามชุด กรอบเขียวคือกำลังออกอากาศ กรอบฟ้าคือที่เลือกไว้ ย่อแถบคลังด้านซ้ายเพื่อให้บอร์ดกว้างขึ้นได้</p></div>
+  <div><svg class="ic"><use href="#i-cue"/></svg><h3>แถบพรีวิว (CUE)</h3><p>คลิกเพลงครั้งเดียว เส้นเสียงของเพลงนั้นขึ้นใต้เพลงที่กำลังออกอากาศ ฟังพรีวิวผ่านหูฟังแยกช่องเสียงได้ ตั้ง In/Out แล้วกดปุ่มออกอากาศสีแดงเมื่อพร้อม</p></div>
+  <div><svg class="ic"><use href="#i-flag"/></svg><h3>Mark In / Out หลายช่วง</h3><p>ตั้งจุดเริ่ม-จบได้หลายช่วงในไฟล์เดียว เล่นต่อเนื่องทุกช่วงหรือเลือกเล่นช่วงเดียว ป้ายสีเหลืองหน้าลำดับเพลงบอกว่าเพลงไหนตั้งช่วงไว้</p></div>
+  <div><svg class="ic"><use href="#i-gain"/></svg><h3>เกนความดังรายเพลง</h3><p>ปรับเกนแต่ละเพลง −24 ถึง +12 dB เส้นเสียงย่อ-ขยายตามจริง หรือกดอัตโนมัติให้วัด LUFS แล้วปรับให้ตรงเป้า โดยไม่ให้พีคเกิน −1 dBFS</p></div>
+  <div><svg class="ic"><use href="#i-clock"/></svg><h3>นับถอยหลัง ครอสเฟด และโหมดเล่น</h3><p>เวลาคงเหลือตัวใหญ่ กะพริบแดงเมื่อใกล้หมด ครอสเฟด 0–15 วินาที และเลือกโหมดเล่นต่อเนื่อง ซ้ำทั้งรายการ ซ้ำเพลงเดียว หรือจบเพลงแล้วหยุด</p></div>
+  <div><svg class="ic"><use href="#i-meter"/></svg><h3>มิเตอร์แบบมิกเซอร์</h3><p>RTA 1/3 ออกเตฟ, Peak/RMS L-R พร้อมไฟ Clip, ความดัง LUFS ตามมาตรฐาน ITU-R BS.1770, LRA และ Correlation เลือกช่องเสียงหลักออกมิกเซอร์ได้</p></div>
  </div>
 </div></section>
 
