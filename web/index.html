@@ -105,7 +105,7 @@ aside{border-right:1px solid var(--line);background:var(--p1);display:flex;flex-
 .pane.col .pane-b{display:none}.pane.col .chev{transform:rotate(-90deg)}
 .pane-b{overflow:auto;padding:2px 4px 8px;min-height:44px}
 .pane .grp{top:-2px;background:var(--p1);padding:10px 8px 4px;font-size:13px}
-.pane .row{grid-template-columns:22px 30px minmax(0,1fr) 50px auto;padding:4px 6px}
+.pane .row{grid-template-columns:46px 22px 30px minmax(0,1fr) 50px auto;padding:4px 6px}
 .pane .row .ext{display:none}.pane .row .pb{width:28px;height:28px}
 .pane .empty2{color:var(--faint);font-size:13px;padding:16px 10px;text-align:center}
 .nav li .eq{display:none;color:var(--acc)}
@@ -177,6 +177,9 @@ aside{border-right:1px solid var(--line);background:var(--p1);display:flex;flex-
 .cbtn.on{border-color:#f5c211;color:#f5c211}.cbtn kbd{font:inherit;font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:3px;padding:0 4px}
 .cueinfo{color:var(--dim);margin-left:6px}.cueinfo b{color:#f5c211;font-weight:600}
 .row .cue.gn{color:#7fd0ff;border-color:#1d4f73}
+.row .cuemk{display:flex;justify-content:flex-end;min-width:0}
+.row .cuemk b{font-size:10px;font-weight:700;color:#1a1400;background:#f5c211;border-radius:4px;padding:1px 5px;white-space:nowrap;line-height:1.5}
+.pane .row{gap:6px}
 .row .cue{font-size:10px;font-weight:700;color:#f5c211;border:1px solid #5c4a0e;border-radius:4px;padding:0 4px;margin-left:6px}
 .transport{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--p2);display:grid;place-items:center;cursor:pointer}
@@ -204,7 +207,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 .grp .meta{color:var(--faint);font-weight:500;font-size:12px}
 .grp .acts{margin-left:auto;display:flex;gap:6px}
 .grp[draggable=true]{cursor:grab}
-.row{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto 70px auto;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;cursor:default;border:1px solid transparent}
+.row{display:grid;grid-template-columns:50px 28px 34px minmax(0,1fr) auto 70px auto;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;cursor:default;border:1px solid transparent}
 .row:hover{background:var(--p1)}
 .row{cursor:pointer}
 .row.sel{border-color:#ff4b4b;background:#2a1012}
@@ -266,7 +269,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 }
 @media(max-width:600px){
  header .btn .lb{display:none}header .btn{width:38px;padding:0;justify-content:center}
- .row{grid-template-columns:30px minmax(0,1fr) 56px auto}.row .idx,.row .ext,.row .grip{display:none}
+ .row{grid-template-columns:46px 30px minmax(0,1fr) 56px auto}.row .idx,.row .ext,.row .grip{display:none}
  .wavewrap{height:120px}.vol{margin-left:0;width:100%}.vol input{flex:1}#meter{width:90px}
  .kv b{font-size:15px}
 }
@@ -700,9 +703,10 @@ function groups(items){const g=[];for(const it of items){const m=files.get(it.f)
 const sumDur=items=>items.reduce((a,it)=>a+effLen(files.get(it.f)),0);
 function rowHtml(it,n,isPl){const m=files.get(it.f);const e=extOf(m.name);
  return `<div class="row ${m.err?'err':''}" data-k="${esc(it.k)}" data-f="${esc(it.f)}" ${isPl?`data-i="${n}"`:''} draggable="true">
+ <span class="cuemk">${hasCue(m)?`<b title="${regs(m).length>1?'มี '+regs(m).length+' ช่วง In/Out'+(m.cueMode==='one'?' (เล่นช่วงเดียว)':' (เล่นต่อเนื่อง)'):'เล่นเฉพาะช่วง In–Out'}">${regs(m).length>1?regs(m).length+' ช่วง'+(m.cueMode==='one'?'·1':''):'IN/OUT'}</b>`:''}</span>
  <span class="idx num">${n+1}</span>
  <button class="pb" data-act="play" title="เล่น">${ic('play')}</button>
- <span class="name" title="${esc(m.name)}">${esc(baseName(m.name))}${m.gain?`<span class="cue gn" title="เกนของเพลงนี้">${m.gain>0?'+':''}${(+m.gain).toFixed(1)} dB</span>`:''}${hasCue(m)?`<span class="cue" title="เล่นเฉพาะช่วง In–Out">${regs(m).length>1?regs(m).length+' ช่วง'+(m.cueMode==='one'?' · เดี่ยว':''):'IN/OUT'}</span>`:''}</span>
+ <span class="name" title="${esc(m.name)}">${esc(baseName(m.name))}${m.gain?`<span class="cue gn" title="เกนของเพลงนี้">${m.gain>0?'+':''}${(+m.gain).toFixed(1)} dB</span>`:''}</span>
  <span class="ext ${m.kind==='video'?'v':''}">${esc(e)}</span>
  <span class="d num">${m.duration?fmt(effLen(m)):'—'}</span>
  <span class="acts">${isPl?`<span class="grip mini" title="ลากเพื่อจัดลำดับ">${ic('grip')}</span><button class="mini del" data-act="rm" title="นำออกจากเพลย์ลิสต์">${ic('x')}</button>`:`<button class="mini add" data-act="add" title="เพิ่มลงเพลย์ลิสต์ที่เลือก">${ic('plus')}</button><button class="mini del" data-act="delfile" title="ลบออกจากคลัง">${ic('trash')}</button>`}</span></div>`}
