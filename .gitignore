@@ -2,3 +2,4 @@ node_modules/
 dist/
 app/index.html
 *.log
+app/remote.html

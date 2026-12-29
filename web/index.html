@@ -260,6 +260,33 @@ input[type=range]{accent-color:var(--acc);height:28px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg .btn{height:34px}
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rbadge{min-width:18px;height:18px;border-radius:9px;background:var(--ok);color:#03160b;font-size:11px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px;margin-left:2px}
+#bRemote.live{border-color:#33d17a88;color:var(--ok)}
+.dlpanel{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));background:var(--p1);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #000a;z-index:65;overflow:hidden}
+.dlpanel[hidden]{display:none}
+.dlp-h{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}.dlp-h span{flex:1}
+.dlp-h .btn{width:30px;height:30px}
+#dlList{max-height:260px;overflow:auto}
+.dlj{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13px}.dlj:last-child{border-bottom:0}
+.dlj .t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.dlj .s{grid-column:1/-1;color:var(--dim)}.dlj.err .s{color:var(--warn)}.dlj.done .s{color:var(--ok)}
+.dlj .bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--p3);overflow:hidden}.dlj .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.dlj.done .bar i{background:var(--ok)}.dlj.err .bar{display:none}
+.dlj .a{display:flex;gap:4px}.dlj .a .btn{height:26px;padding:0 8px;font-size:12px}
+.rqr{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.rqr img{width:200px;height:200px;border-radius:10px;background:#fff;padding:6px}
+.rinfo .k{font-size:12px;color:var(--dim);margin-top:10px}.rinfo .k:first-child{margin-top:0}
+.rinfo .v{font-size:15px;font-weight:600;word-break:break-all;user-select:text}
+.rinfo .pin{font-size:30px;letter-spacing:.18em;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc)}
+.rsteps{margin:14px 0 0;padding-left:20px;color:var(--dim);font-size:13px;line-height:1.7}
+.rnote{margin-top:12px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.dlurl{width:100%;height:42px;font-size:15px}
+.dlmodes{display:grid;gap:8px;margin-top:14px}
+.dlmodes label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.dlmodes label:has(input:checked){border-color:var(--acc);background:#3fb6ff12}
+.dlmodes input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--acc);grid-row:span 2}
+.dlmodes b{font-weight:600}.dlmodes small{color:var(--dim);font-size:12.5px}
+@media(max-width:640px){.rqr{grid-template-columns:1fr}.rqr img{margin:auto}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--p3);border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:70;font-size:14px;max-width:90vw;box-shadow:0 10px 30px #0008;transition:opacity .3s}
 .toast[hidden]{display:block;opacity:0;pointer-events:none}
 .hideS{display:none}
@@ -429,6 +456,8 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
 <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/></symbol>
 <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
 <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 18V10M12 18V6M18 18v-5" stroke-width="2.4"/></symbol>
 </svg>
 
@@ -439,9 +468,11 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
  <div class="brand" title="MR.JOM Studio Player"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#1764d8"/></linearGradient><linearGradient id="lghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgbg)"/><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lghl)"/><path d="M126 156c0-19 20-30 36-21l156 90c16 9 16 33 0 42l-156 90c-16 9-36-2-36-21z" fill="#fff"/><path d="M346 186c22 19 34 44 34 70s-12 51-34 70" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity=".92"/><path d="M386 146c34 29 52 68 52 110s-18 81-52 110" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".55"/></svg><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></div>
  <button class="btn pri" id="bFiles" title="นำเข้าไฟล์เสียง/วิดีโอ"><svg class="ic"><use href="#i-upload"/></svg><span class="lb">นำเข้าไฟล์</span></button>
  <button class="btn" id="bFolder" title="นำเข้าทั้งโฟลเดอร์"><svg class="ic"><use href="#i-folder"/></svg><span class="lb">นำเข้าโฟลเดอร์</span></button>
+ <button class="btn" id="bDl" hidden title="ดาวน์โหลดวิดีโอหรือเสียงจากลิงก์ เช่น YouTube, Facebook, TikTok"><svg class="ic"><use href="#i-link"/></svg><span class="lb">ดาวน์โหลดจากลิงก์</span></button>
+ <button class="btn" id="bRemote" hidden title="ควบคุมโปรแกรมด้วยโทรศัพท์มือถือผ่าน Wi-Fi"><svg class="ic"><use href="#i-phone"/></svg><span class="lb">รีโมตมือถือ</span><span class="rbadge" id="rBadge" hidden></span></button>
  <button class="btn" id="bTimer" title="ตั้งเวลานับถอยหลังเพื่อหยุดเล่น"><svg class="ic"><use href="#i-timer"/></svg><span class="lb">ตั้งเวลาหยุด</span></button>
- <button class="btn" id="bCompact" title="ย่อ/ขยายส่วนจอภาพและมิเตอร์ เพื่อให้มีพื้นที่ดูเพลย์ลิสต์มากขึ้น"><svg class="ic"><use href="#i-board"/></svg><span class="lb">ย่อมิเตอร์</span></button>
- <button class="btn icon" id="bSet" title="ตั้งค่า (เฟด/ครอสเฟด)"><svg class="ic"><use href="#i-gear"/></svg></button>
+ <button class="btn" id="bCompact" title="ย่อหรือขยายส่วนจอภาพและมิเตอร์ เพื่อเพิ่มพื้นที่แสดงเพลย์ลิสต์"><svg class="ic"><use href="#i-board"/></svg><span class="lb">ย่อมิเตอร์</span></button>
+ <button class="btn icon" id="bSet" title="การตั้งค่าโปรแกรม"><svg class="ic"><use href="#i-gear"/></svg></button>
  <button class="btn" id="bUpd" hidden title="อัปเดตเวอร์ชันใหม่จาก GitHub"><svg class="ic"><use href="#i-down"/></svg><span class="lb" id="bUpdL"></span></button>
  <button class="btn" id="bInstall" hidden><svg class="ic"><use href="#i-down"/></svg><span class="lb">ติดตั้งแอป</span></button>
  <input type="file" id="inFiles" multiple hidden>
@@ -455,7 +486,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
   <button class="btn icon mini-add" id="bMiniAdd" title="สร้างเพลย์ลิสต์ใหม่"><svg class="ic"><use href="#i-plus"/></svg></button>
   <form class="newpl" id="newPl"><input id="newPlName" placeholder="ชื่อเพลย์ลิสต์ใหม่" maxlength="60" aria-label="ชื่อเพลย์ลิสต์ใหม่"><button class="btn icon" title="สร้างเพลย์ลิสต์"><svg class="ic"><use href="#i-plus"/></svg></button></form>
   <ul class="nav" id="plList"></ul>
-  <div class="side-foot" id="storeInfo">ข้อมูลเก็บไว้ในเครื่องนี้ ใช้งานออฟไลน์ได้</div>
+  <div class="side-foot" id="storeInfo">ข้อมูลทั้งหมดจัดเก็บในเครื่องนี้ · ใช้งานแบบออฟไลน์</div>
  </aside>
  <section class="content">
   <div class="topz" id="topz">
@@ -466,10 +497,10 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
      <video id="v1" playsinline preload="auto"></video>
      <canvas id="viz"></canvas>
      <div class="rtabar"><button data-r="oct" title="แถบความถี่ 1/3 ออกเตฟ (31 แบนด์)">1/3 OCT</button><button data-r="fft" title="สเปกตรัม FFT ความละเอียดสูง">FFT</button></div>
-     <div class="empty" id="sEmpty"><div><svg class="ic" style="width:44px;height:44px;stroke-width:1.3"><use href="#i-music"/></svg><div style="margin-top:8px">เลือกเพลงหรือวิดีโอจากรายการด้านล่างเพื่อเริ่มเล่น</div></div></div>
+     <div class="empty" id="sEmpty"><div><svg class="ic" style="width:44px;height:44px;stroke-width:1.3"><use href="#i-music"/></svg><div style="margin-top:8px">เลือกไฟล์เสียงหรือวิดีโอจากรายการด้านล่างเพื่อเริ่มเล่น</div></div></div>
      <button class="btn icon fs" id="bFs" title="เต็มจอ (F)"><svg class="ic"><use href="#i-full"/></svg></button>
     </div>
-    <div class="bridge" title="คลิกเพื่อรีเซ็ตค่าพีคค้าง"><canvas id="mb"></canvas><div class="ptog"><button data-t="pre" title="วัดสัญญาณก่อนปุ่มวอลุ่ม">PRE</button><button data-t="post" title="วัดสัญญาณหลังปุ่มวอลุ่ม">POST</button></div></div>
+    <div class="bridge" title="คลิกเพื่อรีเซ็ตค่า Peak hold"><canvas id="mb"></canvas><div class="ptog"><button data-t="pre" title="วัดสัญญาณก่อนผ่านระดับเสียงหลัก (Pre-fader)">PRE</button><button data-t="post" title="วัดสัญญาณหลังผ่านระดับเสียงหลัก (Post-fader)">POST</button></div></div>
     <div class="clock">
      <div class="nowp" id="nowp">—</div>
      <div class="lbl"><span>เวลาคงเหลือ</span><span id="stateLbl">หยุด</span></div>
@@ -514,12 +545,12 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
     <span class="tt num hide-m"><b id="tNow">0:00</b> / <span id="tDur">0:00</span> · เหลือ <b id="tRem" style="color:var(--acc)">-0:00</b></span>
     <span class="sep"></span>
    <span class="cuebar">
-    <button class="cbtn" id="cIn" title="Mark In — กดหลังจุด Out ของช่วงเดิมจะสร้างช่วงใหม่ได้หลายช่วง (ลากธงสีเหลืองบนไม้บรรทัดเวลาได้) — คีย์ I · [ ] เลือกช่วงก่อนหน้า/ถัดไป">[ In <kbd>I</kbd></button>
+    <button class="cbtn" id="cIn" title="Mark In — ตั้งหลังจุด Out ของช่วงเดิมเพื่อเพิ่มช่วงใหม่ ปรับตำแหน่งได้ด้วยการลากธงสีเหลือง · คีย์ I · [ ] เลือกช่วงก่อนหน้า/ถัดไป">[ In <kbd>I</kbd></button>
     <button class="cbtn" id="cOut" title="ตั้งจุดจบ (Mark Out) ที่ตำแหน่งปัจจุบัน — คีย์ O">Out ] <kbd>O</kbd></button>
     <span class="rchips" id="regChips"></span>
     <button class="cbtn" id="cMode" hidden title="สลับ: เล่นทุกช่วงต่อเนื่องกัน / เล่นเฉพาะช่วงที่เลือก"></button>
     <button class="cbtn" id="cPrev" title="พรีวิวเฉพาะช่วง In → Out แล้วกลับมาที่ In — คีย์ V"><svg class="ic"><use href="#i-play"/></svg>พรีวิว <kbd>V</kbd></button>
-    <button class="cbtn" id="cTail" title="ฟัง 3 วินาทีก่อนจุด Out เพื่อตรวจจุดจบ">ก่อน Out</button>
+    <button class="cbtn" id="cTail" title="ฟังตรวจสอบ 3 วินาทีก่อนจุด Out">ก่อน Out</button>
     <button class="cbtn" id="cLoop" title="วนเล่นช่วง In–Out"><svg class="ic"><use href="#i-repeat"/></svg>วน</button>
     <button class="cbtn" id="cDel" hidden title="ลบช่วงที่เลือก"><svg class="ic"><use href="#i-x"/></svg>ลบช่วง</button>
     <button class="cbtn" id="cClr" hidden title="ล้างทุกช่วงของไฟล์นี้"><svg class="ic"><use href="#i-trash"/></svg>ล้างทั้งหมด</button>
@@ -565,6 +596,7 @@ html.native.plat-darwin header{padding-left:calc(84px / var(--zf,1))}
 <div class="dropcover" id="dropcover">วางไฟล์หรือโฟลเดอร์เพื่อนำเข้า</div>
 <div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true"><h3 id="mTitle"></h3><div id="mBody"></div><div class="mact" id="mAct"></div></div></div>
 <div class="toast" id="toast" hidden></div>
+<div class="dlpanel" id="dlPanel" hidden><div class="dlp-h"><span>ดาวน์โหลดจากลิงก์</span><button class="btn icon mini" id="dlFolder" title="เปิดโฟลเดอร์ที่จัดเก็บไฟล์"><svg class="ic"><use href="#i-folder"/></svg></button><button class="btn icon mini" id="dlHide" title="ซ่อน"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="dlList"></div></div>
 
 <script>
 {
@@ -610,7 +642,7 @@ function probe(file,kind){return new Promise(res=>{const el=document.createEleme
 let memWarned=false;
 async function importList(list){
  list=list.filter(x=>kindOf(x.file));
- if(!list.length){toast('ไม่พบไฟล์เสียงหรือวิดีโอที่รองรับ');return}
+ if(!list.length){toast('ไม่พบไฟล์เสียงหรือวิดีโอในรูปแบบที่รองรับ');return}
  const added=[];let n=0;
  for(const {file,folder} of list){
   const kind=kindOf(file);const id=uid();
@@ -618,7 +650,7 @@ async function importList(list){
   const d=await probe(file,kind);
   const m={id,name:file.name,folder:folder||'ไฟล์เดี่ยว',kind,size:file.size,duration:Math.max(0,d),bad:d<0,peaks:null,added:Date.now()};
   try{await tx('blobs','readwrite',s=>s.put(file,id));await tx('meta','readwrite',s=>s.put(m))}
-  catch(e){mem.set(id,file);m.mem=true;if(!memWarned){memWarned=true;setTimeout(()=>toast('พื้นที่จัดเก็บในเครื่องไม่พอหรือถูกปิด — ไฟล์บางส่วนจะใช้ได้จนกว่าจะปิดแอป',6000),400)}}
+  catch(e){mem.set(id,file);m.mem=true;if(!memWarned){memWarned=true;setTimeout(()=>toast('พื้นที่จัดเก็บในเครื่องไม่เพียงพอ ไฟล์บางส่วนจะใช้งานได้จนกว่าจะปิดโปรแกรม',6000),400)}}
   files.set(id,m);added.push(id);
  }
  const p=st.view!=='lib'&&plById(st.view);
@@ -671,7 +703,7 @@ function ramp(d,to,dur,curve=S().curve){if(!d.gain||dur<=.02)return setG(d,to);c
  try{if(curve==='equal'){const n=64,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1);a[i]=to>from?from+(to-from)*Math.sin(x*Math.PI/2):to+(from-to)*Math.cos(x*Math.PI/2)}p.setValueCurveAtTime(a,t+.005,dur)}else{p.setValueAtTime(from,t);p.linearRampToValueAtTime(to,t+dur)}}
  catch(e){try{p.setValueAtTime(from,t);p.linearRampToValueAtTime(to,t+dur)}catch(e2){p.value=to}}}
 function applyVol(){const v=st.muted?0:st.vol;if(master)master.gain.setTargetAtTime(v,ctx.currentTime,.02);else decks.forEach(d=>d.el.volume=v);$('#vol').value=st.vol;$('#volUse').setAttribute('href',st.muted||!st.vol?'#i-mute':'#i-vol')}
-async function safePlay(el){try{await el.play();return true}catch(e){if(e.name!=='AbortError')toast('เบราว์เซอร์ไม่อนุญาตให้เล่นอัตโนมัติ — กดปุ่มเล่นอีกครั้ง');return false}}
+async function safePlay(el){try{await el.play();return true}catch(e){if(e.name!=='AbortError')toast('ระบบไม่อนุญาตให้เล่นอัตโนมัติ กรุณากดปุ่มเล่นอีกครั้ง');return false}}
 function waitMeta(el){return new Promise((res,rej)=>{if(el.readyState>=1)return res();const ok=()=>{cl();res()},er=()=>{cl();rej(new Error('decode'))},cl=()=>{el.removeEventListener('loadedmetadata',ok);el.removeEventListener('error',er)};el.addEventListener('loadedmetadata',ok);el.addEventListener('error',er)})}
 const dbLin=db=>Math.pow(10,(db||0)/20);
 async function load(d,fid){const m=files.get(fid);if(d.trim)d.trim.gain.setValueAtTime(dbLin(m?.gain||0),ctx.currentTime);const b=await getBlob(fid);if(!b)throw new Error('missing');if(d.url)URL.revokeObjectURL(d.url);d.url=URL.createObjectURL(b);d.fid=fid;d.el.src=d.url;d.el.load();await waitMeta(d.el);
@@ -698,7 +730,7 @@ async function playAtInner(src,i,{fade=0,start=null,play=true}={}){
    if(play){setG(cur,ctx?0:1);if(await safePlay(cur.el))ramp(cur,1,S().fadeIn,'lin')}else setG(cur,1);
   }
   m.err=false;
- }catch(e){m.err=true;renderList();toast('เล่นไฟล์นี้ไม่ได้ (รูปแบบไม่รองรับในเบราว์เซอร์นี้): '+m.name,5000);busy=false;if(play){const n=nextIdx();if(n>=0&&n!==i)setTimeout(()=>playAt(src,n,{}),400)}return}
+ }catch(e){m.err=true;renderList();toast('ไม่สามารถเล่นไฟล์นี้ได้ เนื่องจากไม่รองรับรูปแบบไฟล์: '+m.name,5000);busy=false;if(play){const n=nextIdx();if(n>=0&&n!==i)setTimeout(()=>playAt(src,n,{}),400)}return}
  busy=false;markStage();buildWave();updCueInfo();if(play&&S().mReset&&!fade)resetMeters();renderHighlights();mediaMeta();save();
 }
 function nextIdx(){const q=curQ();if(!q.length)return-1;let i=curIdx(q);
@@ -707,14 +739,14 @@ function nextIdx(){const q=curQ();if(!q.length)return-1;let i=curIdx(q);
  if(i+1<q.length)return i+1;return st.repeat==='all'?0:-1}
 function prevIdx(){const q=curQ();if(!q.length)return-1;const i=curIdx(q);if(i<=0)return st.repeat==='all'?q.length-1:0;return i-1}
 async function toggle(){ensureCtx();clearTimeout(qpT);const d=decks[A];
- if(!d.fid){const src=st.cur?.src||(st.view==='board'?(st.board||[])[0]:st.view),q=queueOf(src);if(q.length)return playAt(src,Math.max(0,st.cur?curIdx(q):0));return toast('ยังไม่มีไฟล์ — กด “นำเข้าไฟล์” เพื่อเริ่ม')}
+ if(!d.fid){const src=st.cur?.src||(st.view==='board'?(st.board||[])[0]:st.view),q=queueOf(src);if(q.length)return playAt(src,Math.max(0,st.cur?curIdx(q):0));return toast('ยังไม่มีไฟล์ในคลัง กรุณากด “นำเข้าไฟล์” เพื่อเริ่มต้น')}
  if(pausing){clearTimeout(pausing);pausing=null;ramp(d,1,S().fadeIn,'lin');return updPlayBtn()}
  preview=false;if(d.el.paused){{const m=curM();if(d.el.ended||d.el.currentTime>=cout(m,dur())-.05||d.el.currentTime<cin(m)-.05)d.el.currentTime=cin(m);outHit=false}setG(d,ctx?0:1);if(await safePlay(d.el))ramp(d,1,S().fadeIn,'lin')}
  else{finishXf();const f=S().fadeOut;ramp(d,0,f,'lin');pausing=setTimeout(()=>{d.el.pause();pausing=null;updPlayBtn();save()},f*1000+20)}
  updPlayBtn()}
 function stop(fadeSec){const d=decks[A];if(!d.fid)return;finishXf();const f=fadeSec??S().fadeOut;if(pausing)clearTimeout(pausing);ramp(d,0,f,'lin');
  pausing=setTimeout(()=>{d.el.pause();d.el.currentTime=cin(curM());outHit=false;preview=false;pausing=null;updPlayBtn();save()},f*1000+20);updPlayBtn()}
-function next(manual=true){const n=nextIdx();if(n<0){if(manual)toast('สุดรายการแล้ว');return}const playing=isPlaying();playAt(st.cur.src,n,{fade:playing&&S().xfManual?S().xf:0,play:playing||!manual})}
+function next(manual=true){const n=nextIdx();if(n<0){if(manual)toast('ถึงรายการสุดท้ายแล้ว');return}const playing=isPlaying();playAt(st.cur.src,n,{fade:playing&&S().xfManual?S().xf:0,play:playing||!manual})}
 function prev(){const d=decks[A];{const c=cin(curM());if(d.el.currentTime>c+3){seek(c);return}}const n=prevIdx();if(n<0)return;const playing=isPlaying();playAt(st.cur.src,n,{fade:playing&&S().xfManual?S().xf:0,play:playing})}
 function seek(t){finishXf();const d=decks[A];if(!d.fid)return;const du=dur();d.el.currentTime=Math.max(0,Math.min(du?du-.05:t,t));save()}
 const isPlaying=()=>!decks[A].el.paused&&!pausing;
@@ -780,7 +812,7 @@ function renderSide(){
  $('#libCount').textContent=files.size;
  $('#navLib').classList.toggle('act',st.view==='lib');$('#navLib').classList.toggle('live',st.cur?.src==='lib'&&isPlaying());
  fixBoard();$('#navBoard').classList.toggle('act',st.view==='board');$('#boardCount').textContent=st.board.length+'/'+st.playlists.length;
- $('#plList').innerHTML=st.playlists.map(p=>{const on=st.board.includes(p.id);return`<li data-view="${esc(p.id)}" data-ix="${st.playlists.indexOf(p)+1}" class="${st.view===p.id?'act':''} ${st.cur?.src===p.id&&isPlaying()?'live':''}" title="${esc(p.name)} — ลากเพลงจากคลังมาวางที่นี่เพื่อเพิ่ม">${ic('list')}<span class="nm">${esc(p.name)}</span><svg class="ic eq"><use href="#i-eq"/></svg><span class="n num">${p.items.filter(x=>files.has(x.f)).length}</span><button class="pin ${on?'on':''}" data-pin="${esc(p.id)}" title="${on?'เอาออกจากบอร์ด':'นำมาแสดงบนบอร์ด'}">${ic('board')}</button><button class="pin del" data-delpl="${esc(p.id)}" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button></li>`}).join('')||`<li style="cursor:default;font-size:13px">ยังไม่มีเพลย์ลิสต์ — พิมพ์ชื่อด้านบนแล้วกด +</li>`;
+ $('#plList').innerHTML=st.playlists.map(p=>{const on=st.board.includes(p.id);return`<li data-view="${esc(p.id)}" data-ix="${st.playlists.indexOf(p)+1}" class="${st.view===p.id?'act':''} ${st.cur?.src===p.id&&isPlaying()?'live':''}" title="${esc(p.name)} — ลากเพลงจากคลังมาวางที่นี่เพื่อเพิ่ม">${ic('list')}<span class="nm">${esc(p.name)}</span><svg class="ic eq"><use href="#i-eq"/></svg><span class="n num">${p.items.filter(x=>files.has(x.f)).length}</span><button class="pin ${on?'on':''}" data-pin="${esc(p.id)}" title="${on?'นำออกจากบอร์ด':'นำมาแสดงบนบอร์ด'}">${ic('board')}</button><button class="pin del" data-delpl="${esc(p.id)}" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button></li>`}).join('')||`<li style="cursor:default;font-size:13px">ยังไม่มีเพลย์ลิสต์ · พิมพ์ชื่อในช่องด้านบนแล้วกด +</li>`;
 }
 function groups(items){const g=[];for(const it of items){const m=files.get(it.f);if(!m)continue;const last=g[g.length-1];if(last&&last.folder===m.folder)last.items.push(it);else g.push({folder:m.folder,items:[it]})}return g}
 const sumDur=items=>items.reduce((a,it)=>a+effLen(files.get(it.f)),0);
@@ -799,14 +831,14 @@ async function delPlaylist(id){const p=plById(id);if(!p)return;if(!await confirm
  st.playlists=st.playlists.filter(x=>x!==p);if(st.cur?.src===id)st.cur={...st.cur,src:'lib',k:st.cur.f};if(st.boardSel===id)st.boardSel=null;if(st.view===id)st.view=st.board&&st.board.length>1?'board':'lib';fixBoard();save();renderAll();toast(`ลบเพลย์ลิสต์ “${p.name}” แล้ว`)}
 const srcOf=el=>el.closest('[data-pl]')?.dataset.pl||st.view;
 function renderBoard(qf,search){const lb=$('#listbar'),L=$('#list');fixBoard();
- lb.innerHTML=`<h2>${ic('board')}บอร์ดเพลย์ลิสต์ <small class="num">แสดง ${st.board.length} จาก ${st.playlists.length}</small></h2>${search}<button class="btn" data-bact="all">แสดงทั้งหมด</button><button class="btn" data-bact="none">เอาออกทั้งหมด</button>
- <div class="chips">${st.playlists.map(p=>`<button class="chip2 ${st.board.includes(p.id)?'on':''}" data-pin="${esc(p.id)}" title="กดเพื่อนำมาแสดง/เอาออกจากบอร์ด">${ic(st.board.includes(p.id)?'board':'plus')}${esc(p.name)}</button>`).join('')||'<span style="color:var(--dim);font-size:13px">ยังไม่มีเพลย์ลิสต์ — สร้างได้ที่ช่องด้านซ้าย</span>'}</div>`;
+ lb.innerHTML=`<h2>${ic('board')}บอร์ดเพลย์ลิสต์ <small class="num">แสดง ${st.board.length} จาก ${st.playlists.length}</small></h2>${search}<button class="btn" data-bact="all">แสดงทั้งหมด</button><button class="btn" data-bact="none">นำออกทั้งหมด</button>
+ <div class="chips">${st.playlists.map(p=>`<button class="chip2 ${st.board.includes(p.id)?'on':''}" data-pin="${esc(p.id)}" title="กดเพื่อนำมาแสดง/นำออกจากบอร์ด">${ic(st.board.includes(p.id)?'board':'plus')}${esc(p.name)}</button>`).join('')||'<span style="color:var(--dim);font-size:13px">ยังไม่มีเพลย์ลิสต์ · สร้างได้ที่แถบด้านซ้าย</span>'}</div>`;
  if(!st.board.length){L.innerHTML=`<div class="emptybox">${ic('board')}<h3>ยังไม่มีเพลย์ลิสต์บนบอร์ด</h3>กดชื่อเพลย์ลิสต์ด้านบน หรือไอคอนข้างชื่อเพลย์ลิสต์ด้านซ้าย เพื่อนำมาแสดง</div>`;return}
  L.innerHTML=`<div class="board">${st.board.map(id=>{const p=plById(id),items=p.items.filter(x=>files.has(x.f)),idx=new Map(items.map((it,i)=>[it.k,i]));
   const shown=qf?items.filter(it=>{const m=files.get(it.f);return(m.name+' '+m.folder).toLowerCase().includes(qf)}):items;const col=!!st.boardCol[id];
   return`<section class="pane ${col?'col':''} ${st.cur?.src===id?'live':''} ${st.boardSel===id?'sel':''}" data-pl="${esc(id)}"><div class="pane-h"><button class="pp" data-act="pplay" title="เล่นเพลย์ลิสต์นี้">${ic('play')}</button><span class="ttl">${esc(p.name)}</span><span class="tag l">ออกอากาศ</span><span class="tag s">เลือกอยู่</span><small class="num">${items.length} · ${fmt(sumDur(items))}</small>
-  <button class="mini" data-act="popen" title="เปิดเพลย์ลิสต์นี้เต็มหน้า">${ic('list')}</button><button class="mini chev" data-act="pcol" title="ย่อ/ขยาย">${ic('chev')}</button><button class="mini del" data-act="pdel" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button><button class="mini" data-act="pclose" title="เอาออกจากบอร์ด (ไม่ลบเพลย์ลิสต์)">${ic('x')}</button></div>
-  <div class="pane-b">${shown.length?groups(shown).map(g=>`<div class="grp">${ic('folder')}<span>${esc(g.folder)}</span><span class="meta num">${g.items.length} · ${fmt(sumDur(g.items))}</span></div>`+g.items.map(it=>rowHtml(it,idx.get(it.k),true)).join('')).join(''):`<div class="empty2">${qf?'ไม่พบรายการที่ค้นหา':'ว่าง — ลากเพลงจากเพลย์ลิสต์อื่นมาวางได้'}</div>`}</div></section>`}).join('')}</div>`}
+  <button class="mini" data-act="popen" title="เปิดเพลย์ลิสต์นี้เต็มหน้า">${ic('list')}</button><button class="mini chev" data-act="pcol" title="ย่อ/ขยาย">${ic('chev')}</button><button class="mini del" data-act="pdel" title="ลบเพลย์ลิสต์นี้">${ic('trash')}</button><button class="mini" data-act="pclose" title="นำออกจากบอร์ด (ไม่ลบเพลย์ลิสต์)">${ic('x')}</button></div>
+  <div class="pane-b">${shown.length?groups(shown).map(g=>`<div class="grp">${ic('folder')}<span>${esc(g.folder)}</span><span class="meta num">${g.items.length} · ${fmt(sumDur(g.items))}</span></div>`+g.items.map(it=>rowHtml(it,idx.get(it.k),true)).join('')).join(''):`<div class="empty2">${qf?'ไม่พบรายการที่ค้นหา':'ยังไม่มีรายการ · ลากเพลงจากคลังหรือเพลย์ลิสต์อื่นมาวางได้'}</div>`}</div></section>`}).join('')}</div>`}
 function renderList(){
  const lb=$('#listbar'),L=$('#list');L.classList.toggle('boardmode',st.view==='board');const qf=($('#search')?.value||'').trim().toLowerCase();
  if(st.target&&!plById(st.target))st.target=null;if(!st.target&&st.playlists[0])st.target=st.playlists[0].id;
@@ -821,7 +853,7 @@ function renderList(){
  const idxOf=new Map(items.map((it,i)=>[it.k,i]));
  let shown=items;if(qf)shown=items.filter(it=>{const m=files.get(it.f);return(m.name+' '+m.folder).toLowerCase().includes(qf)});
  if(!items.length){L.innerHTML=isPl?`<div class="emptybox">${ic('list')}<h3>เพลย์ลิสต์นี้ยังว่าง</h3>ไปที่ “คลังสื่อทั้งหมด” แล้วกด + ที่เพลงหรือโฟลเดอร์ หรือลากเพลงมาวางที่ชื่อเพลย์ลิสต์ด้านซ้าย<br>ไฟล์ที่นำเข้าขณะเปิดเพลย์ลิสต์นี้จะถูกใส่ไว้ที่นี่โดยอัตโนมัติ<div class="row2"><button class="btn pri" data-act="pick">${ic('upload')}นำเข้าไฟล์</button><button class="btn" data-act="pickdir">${ic('folder')}นำเข้าโฟลเดอร์</button></div></div>`
-  :`<div class="emptybox"><svg class="ic" style="width:40px;height:40px"><use href="#i-music"/></svg><h3>เริ่มจากนำเข้าไฟล์เสียงหรือวิดีโอ</h3>รองรับ MP3, WAV, FLAC, AAC/M4A, OGG, OPUS, MP4, WEBM, MOV และอื่น ๆ ที่เบราว์เซอร์ถอดรหัสได้ ลากไฟล์หรือทั้งโฟลเดอร์มาวางที่หน้านี้ได้เลย<div class="row2"><button class="btn pri" data-act="pick">${ic('upload')}นำเข้าไฟล์</button><button class="btn" data-act="pickdir">${ic('folder')}นำเข้าโฟลเดอร์</button></div></div>`}
+  :`<div class="emptybox"><svg class="ic" style="width:40px;height:40px"><use href="#i-music"/></svg><h3>เริ่มจากนำเข้าไฟล์เสียงหรือวิดีโอ</h3>รองรับ MP3, WAV, FLAC, AAC/M4A, OGG, OPUS, MP4, WEBM, MOV และรูปแบบอื่นที่ระบบถอดรหัสได้ · ลากไฟล์หรือโฟลเดอร์มาวางในหน้าต่างนี้เพื่อนำเข้า<div class="row2"><button class="btn pri" data-act="pick">${ic('upload')}นำเข้าไฟล์</button><button class="btn" data-act="pickdir">${ic('folder')}นำเข้าโฟลเดอร์</button></div></div>`}
  else L.innerHTML=groups(shown).map(g=>`<div class="grp" ${isPl?'':`draggable="true" data-folder="${esc(g.folder)}"`}>${ic('folder')}<span>${esc(g.folder)}</span><span class="meta num">${g.items.length} ไฟล์ · ${fmt(sumDur(g.items))}</span><span class="acts">${isPl?'':`<button class="mini add" data-act="addfolder" data-folder="${esc(g.folder)}" title="เพิ่มทั้งโฟลเดอร์ลงเพลย์ลิสต์ที่เลือก">${ic('plus')}</button><button class="mini del" data-act="delfolder" data-folder="${esc(g.folder)}" title="ลบโฟลเดอร์นี้ออกจากคลัง">${ic('trash')}</button>`}</span></div>`+g.items.map(it=>rowHtml(it,idxOf.get(it.k),isPl)).join('')).join('')+(qf&&!shown.length?'<div class="emptybox">ไม่พบรายการที่ค้นหา</div>':'');
  const s=$('#search');if(s){s.oninput=()=>{const pos=s.selectionStart;renderList();const n=$('#search');n.focus();n.setSelectionRange(pos,pos)}}
  const t=$('#target');if(t)t.onchange=()=>{st.target=t.value;save()};
@@ -837,10 +869,10 @@ function markStage(){const d=decks[A],m=files.get(d.fid);const st_=$('#stage');
  $('#sEmpty').style.display=m?'none':'grid';$('#nowp').innerHTML=m?`${esc(baseName(m.name))}<small>${esc(m.folder)}</small>`:'—';updNext()}
 function updNext(){if(st.repeat==='stop'||!S().autoNext){$('#nextName').textContent='หยุดเมื่อจบเพลงนี้';return}if(st.repeat==='one'){$('#nextName').textContent='เล่นเพลงนี้ซ้ำ';return}const n=st.cur?nextIdx():-1,q=curQ();const it=n>=0?q[n]:null;$('#nextName').textContent=it&&!st.shuffle?baseName(files.get(it.f).name):(st.shuffle&&q.length?'สุ่ม':'—')}
 function updPlayBtn(){const p=isPlaying();$('#playUse').setAttribute('href',p?'#i-pause':'#i-play');$('#stateLbl').textContent=p?'กำลังเล่น':(decks[A].fid?'พัก':'หยุด');$('#stateLbl').style.color=p?'var(--ok)':'';renderSide();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'}
-function updModes(){if(!['off','all','one','stop'].includes(st.repeat))st.repeat='off';$('#bShuf').classList.toggle('on',st.shuffle);$('#bRep').classList.toggle('on',st.repeat!=='off');$('#bRep').classList.toggle('stopm',st.repeat==='stop');$('#repUse').setAttribute('href',st.repeat==='stop'?'#i-stopend':'#i-repeat');$('#repBadge').textContent=st.repeat==='one'?'1':'';$('#bRep').title={off:'เล่นต่อเนื่อง (คลิกเพื่อเปลี่ยนโหมด)',all:'เล่นซ้ำทั้งรายการ',one:'เล่นซ้ำเพลงเดียว',stop:'จบเพลงแล้วหยุด — ไม่เล่นเพลงถัดไป'}[st.repeat];updNext()}
+function updModes(){if(!['off','all','one','stop'].includes(st.repeat))st.repeat='off';$('#bShuf').classList.toggle('on',st.shuffle);$('#bRep').classList.toggle('on',st.repeat!=='off');$('#bRep').classList.toggle('stopm',st.repeat==='stop');$('#repUse').setAttribute('href',st.repeat==='stop'?'#i-stopend':'#i-repeat');$('#repBadge').textContent=st.repeat==='one'?'1':'';$('#bRep').title={off:'เล่นต่อเนื่อง (คลิกเพื่อเปลี่ยนโหมด)',all:'เล่นซ้ำทั้งรายการ',one:'เล่นซ้ำเพลงเดียว',stop:'จบเพลงแล้วหยุด (ไม่เล่นเพลงถัดไป)'}[st.repeat];updNext()}
 
 /* ---------- list interactions ---------- */
-function addToTarget(fids){let p=plById(st.target);if(!p){toast('สร้างเพลย์ลิสต์ก่อน (ช่องด้านซ้าย)');$('#newPlName').focus();return}
+function addToTarget(fids){let p=plById(st.target);if(!p){toast('กรุณาสร้างเพลย์ลิสต์ก่อน (แถบด้านซ้าย)');$('#newPlName').focus();return}
  fids.forEach(f=>p.items.push({k:uid(),f}));save();renderSide();toast(`เพิ่ม ${fids.length} รายการลง “${p.name}” แล้ว`)}
 async function delFiles(ids){if(ids.includes(decks[A].fid)||ids.includes(decks[1-A].fid)){finishXf();decks.forEach(d=>{if(ids.includes(d.fid)){d.el.pause();d.el.removeAttribute('src');d.el.load();d.fid=null}});if(st.cur&&ids.includes(st.cur.f))st.cur=null}
  for(const id of ids){files.delete(id);mem.delete(id);try{await tx('blobs','readwrite',s=>s.delete(id));await tx('meta','readwrite',s=>s.delete(id))}catch(e){}}
@@ -855,8 +887,8 @@ $('#list').addEventListener('click',async e=>{const b=e.target.closest('[data-ac
  else if(a==='add')addToTarget([row.dataset.f]);
  else if(a==='addfolder')addToTarget(libOrder().filter(id=>files.get(id).folder===b.dataset.folder));
  else if(a==='rm'){const p=plById(src);p.items=p.items.filter(x=>x.k!==row.dataset.k);save();renderList();renderSide()}
- else if(a==='delfile'){const m=files.get(row.dataset.f);if(await confirmBox('ลบไฟล์ออกจากคลัง?',`“${m.name}” จะถูกลบออกจากแอปและทุกเพลย์ลิสต์ (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)`,'ลบ'))delFiles([m.id])}
- else if(a==='delfolder'){const ids=libOrder().filter(id=>files.get(id).folder===b.dataset.folder);if(await confirmBox('ลบทั้งโฟลเดอร์ออกจากคลัง?',`${ids.length} ไฟล์ใน “${b.dataset.folder}” จะถูกลบออกจากแอปและทุกเพลย์ลิสต์ (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)`,'ลบ'))delFiles(ids)}
+ else if(a==='delfile'){const m=files.get(row.dataset.f);if(await confirmBox('ลบไฟล์ออกจากคลัง?',`“${m.name}” จะถูกลบออกจากโปรแกรมและทุกเพลย์ลิสต์ (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)`,'ลบ'))delFiles([m.id])}
+ else if(a==='delfolder'){const ids=libOrder().filter(id=>files.get(id).folder===b.dataset.folder);if(await confirmBox('ลบทั้งโฟลเดอร์ออกจากคลัง?',`${ids.length} ไฟล์ใน “${b.dataset.folder}” จะถูกลบออกจากโปรแกรมและทุกเพลย์ลิสต์ (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)`,'ลบ'))delFiles(ids)}
  else if(a==='pick')$('#inFiles').click();else if(a==='pickdir')$('#inFolder').click()});
 let rowSel=null;
 function paintRowSel(){document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));if(!rowSel)return;
@@ -885,7 +917,7 @@ addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.over-top,.
 $('#plList').addEventListener('dragover',e=>{const li=e.target.closest('li[data-view]');if(!li||drag?.type!=='add')return;e.preventDefault();document.querySelectorAll('.nav li.drop').forEach(x=>x.classList.remove('drop'));li.classList.add('drop')});
 $('#plList').addEventListener('drop',e=>{const li=e.target.closest('li[data-view]');if(!li||drag?.type!=='add')return;e.preventDefault();e.stopPropagation();const old=st.target;st.target=li.dataset.view;addToTarget(drag.fids);st.target=old;li.classList.remove('drop')});
 document.querySelector('aside').addEventListener('click',e=>{const dp=e.target.closest('[data-delpl]');if(dp){e.stopPropagation();delPlaylist(dp.dataset.delpl);return}const pin=e.target.closest('[data-pin]');if(pin){e.stopPropagation();togBoard(pin.dataset.pin);return}const li=e.target.closest('li[data-view]');if(!li)return;st.view=li.dataset.view;if(plById(st.view))st.target=st.view;const s=$('#search');if(s)s.value='';save();renderAll()});
-$('#newPl').onsubmit=e=>{e.preventDefault();const n=$('#newPlName').value.trim();if(!n){$('#newPlName').focus();return}const p={id:uid(),name:n,items:[]};st.playlists.push(p);fixBoard();if(!st.board.includes(p.id))st.board.push(p.id);st.target=p.id;$('#newPlName').value='';save();renderAll();toast(`สร้างเพลย์ลิสต์ “${n}” แล้ว — เพิ่มเพลงจากคลังด้วยปุ่ม +`)};
+$('#newPl').onsubmit=e=>{e.preventDefault();const n=$('#newPlName').value.trim();if(!n){$('#newPlName').focus();return}const p={id:uid(),name:n,items:[]};st.playlists.push(p);fixBoard();if(!st.board.includes(p.id))st.board.push(p.id);st.target=p.id;$('#newPlName').value='';save();renderAll();toast(`สร้างเพลย์ลิสต์ “${n}” เรียบร้อยแล้ว · เพิ่มเพลงจากคลังได้ด้วยปุ่ม +`)};
 
 /* ---------- transport ---------- */
 if(st.split==null)st.split=25;
@@ -915,7 +947,7 @@ $('#bMiniAdd').onclick=()=>{st.sideMini=false;applySide();save();setTimeout(()=>
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();$('#bSide').click()}});
 $('#bPlay').onclick=toggle;$('#bStop').onclick=()=>stop();$('#bNext').onclick=()=>next(true);$('#bPrev').onclick=prev;
 $('#bShuf').onclick=()=>{st.shuffle=!st.shuffle;updModes();save()};
-$('#bRep').onclick=()=>{st.repeat={off:'all',all:'one',one:'stop',stop:'off'}[st.repeat]||'off';updModes();save();toast({off:'เล่นต่อเนื่องจนจบรายการ',all:'เล่นซ้ำทั้งรายการ',one:'เล่นซ้ำเพลงเดียว',stop:'จบเพลงแล้วหยุด — ไม่เล่นเพลงถัดไป'}[st.repeat])};
+$('#bRep').onclick=()=>{st.repeat={off:'all',all:'one',one:'stop',stop:'off'}[st.repeat]||'off';updModes();save();toast({off:'เล่นต่อเนื่องจนจบรายการ',all:'เล่นซ้ำทั้งรายการ',one:'เล่นซ้ำเพลงเดียว',stop:'จบเพลงแล้วหยุด (ไม่เล่นเพลงถัดไป)'}[st.repeat])};
 $('#vol').oninput=e=>{st.vol=+e.target.value;st.muted=false;applyVol();save()};
 $('#bMute').onclick=()=>{st.muted=!st.muted;applyVol();save()};
 $('#bFs').onclick=()=>{const s=$('#stage');try{document.fullscreenElement?document.exitFullscreen():(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(e){}};
@@ -989,7 +1021,7 @@ const cueDur=()=>{const e=cueEl.duration;return isFinite(e)&&e>0?e:(cueM()?.dura
 if(st.cueVol==null)st.cueVol=.8;cueEl.volume=st.cueVol;$('#qVol').value=st.cueVol;
 async function openCue(fid){const m=files.get(fid);if(!m)return;if($('#cue').hidden){const wasBig=st.split>=38;$('#cue').hidden=false;$('#split2').hidden=false;if(wasBig)st.split=Math.min(85,st.split+st.cueH);applyCompact()}if(cueF===fid){updCueStrip();return}
  const my=++cueTok;cueEl.pause();cueStop=null;cueF=fid;cueBase=null;cueV={a:0,s:0};updCueStrip();
- try{const b=await getBlob(fid);if(my!==cueTok)return;if(cueUrl)URL.revokeObjectURL(cueUrl);cueUrl=URL.createObjectURL(b);cueEl.src=cueUrl;await waitMeta(cueEl);if(my!==cueTok)return;cueEl.currentTime=cin(m)}catch(e){toast('เปิดพรีวิวไฟล์นี้ไม่ได้: '+m.name)}
+ try{const b=await getBlob(fid);if(my!==cueTok)return;if(cueUrl)URL.revokeObjectURL(cueUrl);cueUrl=URL.createObjectURL(b);cueEl.src=cueUrl;await waitMeta(cueEl);if(my!==cueTok)return;cueEl.currentTime=cin(m)}catch(e){toast('ไม่สามารถเปิดพรีวิวไฟล์นี้ได้: '+m.name)}
  if(m.pv!==2&&!m.noPeaks)queuePeaks([fid]);buildCue();updCueStrip()}
 function closeCue(){cueEl.pause();cueStop=null;if(!$('#cue').hidden&&st.split-st.cueH>=38)st.split=Math.max(25,st.split-st.cueH);$('#cue').hidden=true;$('#split2').hidden=true;applyCompact();cueF=null;cueTok++;updCueStrip()}
 let cueV={a:0,s:0};/* visible window: start a, span s (0 = whole file) */
@@ -1015,7 +1047,7 @@ function cueSelBounds(m){const R=regs(m),du=cueDur();if(!R.length)return{in:0,ou
 async function cuePlay(region){const m=cueM();if(!m)return toast('คลิกเลือกเพลงในรายการเพื่อพรีวิว');
  if(!region&&!cueEl.paused){cueEl.pause();cueStop=null;updCueStrip();return}
  if(region){const b=cueSelBounds(m);cueEl.currentTime=b.in;cueStop=b.out;cueBack=b.in}else{cueStop=null;if(cueEl.ended||cueEl.currentTime>=cueDur()-.05)cueEl.currentTime=cin(m)}
- try{await cueEl.play()}catch(e){toast('พรีวิวไม่ได้ — กดอีกครั้ง')}updCueStrip()}
+ try{await cueEl.play()}catch(e){toast('พรีวิวไม่สำเร็จ กรุณากดอีกครั้ง')}updCueStrip()}
 cueEl.addEventListener('pause',updCueStrip);cueEl.addEventListener('play',updCueStrip);cueEl.addEventListener('loadedmetadata',()=>{cueBase=null;updZoomLbl()});
 function cueTick(){if($('#cue').hidden)return;const t=cueEl.currentTime||0,du=cueDur();
  if(cueStop!=null&&!cueEl.paused&&t>=cueStop-.03){cueEl.pause();cueEl.currentTime=cueBack;cueStop=null}
@@ -1048,7 +1080,7 @@ $('#qAuto').onclick=async()=>{const m=cueM();if(!m)return;const bt=$('#qAuto');b
   let g=S().lufsT-r.lufs;const lim=-1-r.peak;let capped=false;if(g>lim){g=lim;capped=true}
   setGain(m,g);$('#qGain').value=m.gain;renderList();
   toast(`วัดได้ ${m.lufs.toFixed(1)} LUFS (พีค ${m.peakDb.toFixed(1)} dBFS) → ตั้งเกน ${m.gain>0?'+':''}${m.gain.toFixed(1)} dB${capped?' (จำกัดไม่ให้พีคเกิน −1 dBFS)':''} · เป้า ${S().lufsT} LUFS`,7000)}
- catch(e){toast('วัดความดังของไฟล์นี้ไม่ได้')}
+ catch(e){toast('ไม่สามารถวัดความดังของไฟล์นี้ได้')}
  bt.disabled=false;bt.textContent='อัตโนมัติ'};
 $('#qClose').onclick=closeCue;
 $('#qAir').onclick=()=>{if(!rowSel||!cueF)return;const q=queueOf(rowSel.src);let i=q.findIndex(x=>x.k===rowSel.k);if(i<0)i=q.findIndex(x=>x.f===cueF);if(i<0)return toast('ไม่พบเพลงนี้ในรายการ');cueEl.pause();playAt(rowSel.src,i,{fade:isPlaying()&&S().xfManual?S().xf:0})};
@@ -1075,7 +1107,7 @@ async function fillDevSelect(sel,cur){const ds=await listOutputs();if(!ds.length
  sel.value=ds.some(d=>d.deviceId===cur)?cur:(ds[0]?.deviceId||'')}
 async function unlockNames(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}catch(e){toast('ไม่ได้รับอนุญาตให้อ่านชื่ออุปกรณ์เสียง')}}
 if(canSink){const sel=$('#qDev');sel.title='ช่องเสียงพรีวิว (เช่น หูฟัง) — แยกจากเสียงหลัก';fillDevSelect(sel,st.cueSink);
- sel.onchange=async()=>{if(sel.value==='__names'){await unlockNames();return fillDevSelect(sel,st.cueSink)}try{await cueEl.setSinkId(sel.value);st.cueSink=sel.value;save()}catch(e){toast('เปลี่ยนช่องเสียงพรีวิวไม่ได้')}};
+ sel.onchange=async()=>{if(sel.value==='__names'){await unlockNames();return fillDevSelect(sel,st.cueSink)}try{await cueEl.setSinkId(sel.value);st.cueSink=sel.value;save()}catch(e){toast('ไม่สามารถเปลี่ยนช่องเสียงพรีวิวได้')}};
  if(st.cueSink)cueEl.setSinkId(st.cueSink).catch(()=>{});
  navigator.mediaDevices?.addEventListener?.('devicechange',()=>fillDevSelect(sel,st.cueSink))}
 /* ---------- meters + spectrum ---------- */
@@ -1198,32 +1230,32 @@ new ResizeObserver(sizeAll).observe($('#waveW'));new ResizeObserver(()=>sizeCanv
 /* ---------- stop timer (countdown) ---------- */
 let timerEnd=st.timerEnd&&st.timerEnd>Date.now()?st.timerEnd:0;
 $('#bTimer').onclick=async()=>{const pre=[5,10,15,30,45,60,90,120];
- const r=await modal('ตั้งเวลานับถอยหลังเพื่อหยุดเล่น',`<p style="margin:0 0 12px;color:var(--dim)">เมื่อหมดเวลา เสียงจะค่อย ๆ เฟดออกแล้วหยุดเอง</p><div class="presets">${pre.map(m=>`<button type="button" class="btn" data-m="${m}">${m} นาที</button>`).join('')}</div><div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input class="field" id="tMin" type="number" min="1" max="720" placeholder="กำหนดเอง (นาที)" style="flex:1"><button class="btn" type="button" id="tEnd">เมื่อจบเพลงนี้</button></div>`,
+ const r=await modal('ตั้งเวลานับถอยหลังเพื่อหยุดเล่น',`<p style="margin:0 0 12px;color:var(--dim)">เมื่อครบเวลา ระบบจะเฟดเสียงออกและหยุดเล่นโดยอัตโนมัติ</p><div class="presets">${pre.map(m=>`<button type="button" class="btn" data-m="${m}">${m} นาที</button>`).join('')}</div><div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input class="field" id="tMin" type="number" min="1" max="720" placeholder="กำหนดเอง (นาที)" style="flex:1"><button class="btn" type="button" id="tEnd">เมื่อจบเพลงนี้</button></div>`,
   [{label:'ปิดตัวจับเวลา',v:'off'},{label:'เริ่มนับ',cls:'pri',val:()=>+$('#tMin').value||null}]);
  if(r==='off'){timerEnd=0}else if(r>0)timerEnd=Date.now()+r*60000;st.timerEnd=timerEnd;save()};
 $('#mBody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){$('#tMin').value=b.dataset.m;$('#mAct').lastChild.click()}if(e.target.id==='tEnd'){const d=decks[A];const left=dur()-d.el.currentTime;$('#tMin').value=(Math.max(.05,left/60)).toFixed(2);$('#mAct').lastChild.click()}});
 $('#timerCancel').onclick=()=>{timerEnd=0;st.timerEnd=0;save()};
 
 /* ---------- settings ---------- */
-$('#bSet').onclick=async()=>{const s=S();let est='';try{const e=await navigator.storage.estimate();est=`ใช้พื้นที่ ${(e.usage/1048576).toFixed(0)} MB จาก ${(e.quota/1073741824).toFixed(1)} GB ที่เบราว์เซอร์อนุญาต`}catch(e){}
+$('#bSet').onclick=async()=>{const s=S();let est='';try{const e=await navigator.storage.estimate();est=`ใช้พื้นที่ ${(e.usage/1048576).toFixed(0)} MB จาก ${(e.quota/1073741824).toFixed(1)} GB ที่ระบบอนุญาต`}catch(e){}
  const rng=(id,lbl,h,min,max,step,v,unit)=>`<div class="set"><label for="${id}">${lbl}</label><span class="val num" id="${id}V">${v}${unit}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" data-u="${unit}"><span class="h">${h}</span></div>`;
  const chk=(id,lbl,h,v)=>`<div class="set"><label for="${id}">${lbl}</label><input type="checkbox" id="${id}" ${v?'checked':''}><span class="h">${h}</span></div>`;
  const body=rng('sXf','ครอสเฟดระหว่างเพลง','เพลงถัดไปจะเริ่มก่อนเพลงเดิมจบ แล้วผสมเสียงกันตามเวลานี้ (0 = ตัดต่อทันที)',0,15,.5,s.xf,' วิ')
   +`<div class="set"><label>รูปแบบเส้นเฟด</label><span></span><div class="seg" style="grid-column:1/-1"><button type="button" class="btn ${s.curve==='equal'?'on':''}" data-c="equal">นุ่มนวล (Equal power)</button><button type="button" class="btn ${s.curve==='lin'?'on':''}" data-c="lin">เส้นตรง (Linear)</button></div></div>`
   +chk('sMan','ครอสเฟดเมื่อกดเปลี่ยนเพลงเอง','ใช้กับปุ่มถัดไป/ก่อนหน้า และการดับเบิลคลิกเพลงขณะกำลังเล่น',s.xfManual)
-  +chk('sAuto','เล่นเพลงถัดไปอัตโนมัติ','ปิดไว้เมื่อต้องการให้หยุดหลังจบแต่ละเพลง (เหมาะกับงานพิธีการ/คิวเสียง)',s.autoNext)
+  +chk('sAuto','เล่นเพลงถัดไปอัตโนมัติ','ปิดตัวเลือกนี้เมื่อต้องการให้หยุดหลังจบแต่ละเพลง เหมาะสำหรับงานพิธีการและการปล่อยคิวเสียง',s.autoNext)
   +rng('sIn','เฟดเข้าเมื่อเริ่มเล่น','',0,5,.05,s.fadeIn,' วิ')+rng('sOut','เฟดออกเมื่อพัก/หยุด','',0,5,.05,s.fadeOut,' วิ')
   +rng('sWarn','เตือนเวลาใกล้หมด','ตัวเลขนับถอยหลังจะเป็นสีแดงกะพริบเมื่อเหลือน้อยกว่านี้ (0 = ปิด)',0,60,1,s.warn,' วิ')
   +`<div class="set"><label>เป้าความดัง (Loudness target)</label><span class="val num" id="sLuV">${s.lufsT} LUFS</span><div class="seg" style="grid-column:1/-1">${[[-14,'ออนไลน์/YouTube −14'],[-16,'Podcast/Apple −16'],[-23,'ทีวี EBU R128 −23'],[-24,'ทีวี ATSC −24']].map(([v,l])=>`<button type="button" class="btn ${s.lufsT===v?'on':''}" data-lu="${v}">${l}</button>`).join('')}</div><span class="h">ใช้แสดงเส้นเป้าบนมิเตอร์ LUFS และสีของค่าความดัง (เขียว = ตรงเป้า ±1 LU)</span></div>`
   +chk('sMR','รีเซ็ตมิเตอร์เมื่อเริ่มเพลงใหม่','ค่า Integrated, LRA, Peak hold และ Clip จะนับใหม่ทุกเพลง',s.mReset)
-  +(canSink&&window.AudioContext&&AudioContext.prototype.setSinkId?`<div class="set"><label>ช่องเสียงหลัก (ออกอากาศ)</label><span></span><select class="field" id="sDev" style="grid-column:1/-1;width:100%"></select><span class="h">เลือกการ์ดเสียงหรือมิกเซอร์ที่ต่อเข้าเครื่องเสียงหลัก ส่วนเสียงพรีวิว (CUE) เลือกช่องแยกได้ที่แถบพรีวิว เช่น หูฟัง เพื่อไม่ให้เสียงพรีวิวออกลำโพงงาน</span></div>`:'')
-  +(window.studio?`<div class="set"><label>เวอร์ชันโปรแกรม</label><span class="val num" id="sVer">…</span><div class="seg" style="grid-column:1/-1"><button type="button" class="btn" id="sChk">ตรวจสอบการอัปเดต</button><button type="button" class="btn" id="sRel">หน้าดาวน์โหลดบน GitHub</button></div><span class="h">โปรแกรมตรวจหาเวอร์ชันใหม่จาก GitHub ให้อัตโนมัติเมื่อเชื่อมต่ออินเทอร์เน็ต และติดตั้งให้เมื่อปิดโปรแกรม</span></div>`:'')
+  +(canSink&&window.AudioContext&&AudioContext.prototype.setSinkId?`<div class="set"><label>ช่องเสียงหลัก (ออกอากาศ)</label><span></span><select class="field" id="sDev" style="grid-column:1/-1;width:100%"></select><span class="h">เลือกการ์ดเสียงหรือมิกเซอร์ที่ต่อเข้าเครื่องเสียงหลัก ส่วนเสียงพรีวิว (CUE) เลือกช่องแยกได้ที่แถบพรีวิว เช่น หูฟัง เพื่อป้องกันไม่ให้เสียงพรีวิวออกลำโพงหลัก</span></div>`:'')
+  +(window.studio?`<div class="set"><label>เวอร์ชันโปรแกรม</label><span class="val num" id="sVer">…</span><div class="seg" style="grid-column:1/-1"><button type="button" class="btn" id="sChk">ตรวจสอบการอัปเดต</button><button type="button" class="btn" id="sRel">หน้าดาวน์โหลดบน GitHub</button></div><span class="h">โปรแกรมตรวจสอบเวอร์ชันใหม่โดยอัตโนมัติเมื่อเชื่อมต่ออินเทอร์เน็ต และติดตั้งเมื่อปิดโปรแกรม</span></div>`:'')
   +`<div class="set"><label>พื้นที่จัดเก็บในเครื่อง</label><button type="button" class="btn danger" id="sClear">ล้างคลังทั้งหมด</button><span class="h">${esc(est)}</span></div>`;
- const p=modal('ตั้งค่าการเล่น',body,[{label:'เสร็จ',cls:'pri',v:true}]);
- {const sd=$('#sDev');if(sd){fillDevSelect(sd,st.mainSink);sd.onchange=async()=>{if(sd.value==='__names'){await unlockNames();return fillDevSelect(sd,st.mainSink)}ensureCtx();try{if(ctx&&ctx.setSinkId)await ctx.setSinkId(sd.value==='default'?'':sd.value);st.mainSink=sd.value==='default'?'':sd.value;save();toast('เปลี่ยนช่องเสียงหลักแล้ว')}catch(e){toast('เปลี่ยนช่องเสียงหลักไม่ได้')}}}}
+ const p=modal('การตั้งค่า',body,[{label:'เสร็จ',cls:'pri',v:true}]);
+ {const sd=$('#sDev');if(sd){fillDevSelect(sd,st.mainSink);sd.onchange=async()=>{if(sd.value==='__names'){await unlockNames();return fillDevSelect(sd,st.mainSink)}ensureCtx();try{if(ctx&&ctx.setSinkId)await ctx.setSinkId(sd.value==='default'?'':sd.value);st.mainSink=sd.value==='default'?'':sd.value;save();toast('เปลี่ยนช่องเสียงหลักแล้ว')}catch(e){toast('ไม่สามารถเปลี่ยนช่องเสียงหลักได้')}}}}
  if(window.studio){window.studio.version().then(v=>{const e=$('#sVer');if(e)e.textContent='v'+v});$('#sChk').onclick=()=>window.studio.checkUpdate();$('#sRel').onclick=()=>window.studio.openReleases()}
  const box=$('#mBody');box.oninput=e=>{const t=e.target;if(t.type==='range'){$('#'+t.id+'V').textContent=t.value+t.dataset.u;const v=+t.value;({sXf:()=>s.xf=v,sIn:()=>s.fadeIn=v,sOut:()=>s.fadeOut=v,sWarn:()=>s.warn=v})[t.id]()}if(t.id==='sMan')s.xfManual=t.checked;if(t.id==='sAuto')s.autoNext=t.checked;if(t.id==='sMR')s.mReset=t.checked;save();updNext()};
- box.onclick=async e=>{const lu=e.target.closest('[data-lu]');if(lu){s.lufsT=+lu.dataset.lu;$('#sLuV').textContent=s.lufsT+' LUFS';box.querySelectorAll('[data-lu]').forEach(b=>b.classList.toggle('on',b===lu));save()}const c=e.target.closest('[data-c]');if(c){s.curve=c.dataset.c;box.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b===c));save()}if(e.target.id==='sClear'){$('#modal').hidden=true;if(await confirmBox('ล้างคลังทั้งหมด?','ไฟล์ทั้งหมดและเพลย์ลิสต์จะถูกลบออกจากแอป (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)','ล้างทั้งหมด')){await delFiles([...files.keys()]);st.playlists=[];st.view='lib';save();renderAll()}}};
+ box.onclick=async e=>{const lu=e.target.closest('[data-lu]');if(lu){s.lufsT=+lu.dataset.lu;$('#sLuV').textContent=s.lufsT+' LUFS';box.querySelectorAll('[data-lu]').forEach(b=>b.classList.toggle('on',b===lu));save()}const c=e.target.closest('[data-c]');if(c){s.curve=c.dataset.c;box.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b===c));save()}if(e.target.id==='sClear'){$('#modal').hidden=true;if(await confirmBox('ล้างคลังทั้งหมด?','ไฟล์ทั้งหมดและเพลย์ลิสต์จะถูกลบออกจากโปรแกรม (ไฟล์ต้นฉบับในเครื่องไม่ถูกลบ)','ล้างทั้งหมด')){await delFiles([...files.keys()]);st.playlists=[];st.view='lib';save();renderAll()}}};
  await p};
 
 /* ---------- media session ---------- */
@@ -1241,7 +1273,7 @@ function loop(now){requestAnimationFrame(loop);const d=decks[A],du=dur(),t=d.el.
  const q=curQ(),i=curIdx(q);let qr=rem;if(i>=0&&!st.shuffle)for(let j=i+1;j<q.length;j++)qr+=effLen(files.get(q[j].f));
  $('#qrem').textContent=fmt(qr);$('#endAt').textContent=d.fid?new Date(Date.now()+qr*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'--:--';
  if(playing&&!busy&&!xf&&!preview&&!loopReg&&S().autoNext&&S().xf>0&&st.repeat!=='one'&&st.repeat!=='stop'&&tot>S().xf*2&&rem<=S().xf&&rem>.08){const n=nextIdx();if(n>=0){busy=true;playAt(st.cur.src,n,{fade:Math.max(.3,Math.min(S().xf,rem))})}}
- if(timerEnd){const left=(timerEnd-Date.now())/1000;$('#timerChip').hidden=false;$('#timerLeft').textContent=fmt(Math.ceil(left));if(left<=0){timerEnd=0;st.timerEnd=0;if(isPlaying())stop(3);toast('หมดเวลาตามที่ตั้งไว้ — หยุดเล่นแล้ว');save()}}else $('#timerChip').hidden=true;
+ if(timerEnd){const left=(timerEnd-Date.now())/1000;$('#timerChip').hidden=false;$('#timerLeft').textContent=fmt(Math.ceil(left));if(left<=0){timerEnd=0;st.timerEnd=0;if(isPlaying())stop(3);toast('ครบเวลาที่ตั้งไว้ ระบบหยุดเล่นแล้ว');save()}}else $('#timerChip').hidden=true;
  drawWave();cueTick();drawMeter(now);if(files.get(d.fid)?.kind!=='video')drawViz(now);drawBridge(now);updStats();
  if(now-lastSave>2000){lastSave=now;if(playing)saveNow()}
  if('mediaSession'in navigator&&navigator.mediaSession.setPositionState&&du&&playing&&now%1000<20){try{navigator.mediaSession.setPositionState({duration:du,position:Math.min(t,du),playbackRate:1})}catch(e){}}}
@@ -1254,10 +1286,67 @@ if(window.studio){document.documentElement.classList.add('native','plat-'+(windo
 if(window.studio){const b=$('#bUpd');
  window.studio.onUpdate(u=>{b.classList.remove('ready','dl');
   if(u.state==='downloading'){b.hidden=false;b.classList.add('dl');$('#bUpdL').textContent=`กำลังดาวน์โหลดอัปเดต ${u.percent||0}%`;b.title=`กำลังดาวน์โหลดเวอร์ชัน ${u.version||''}`}
-  else if(u.state==='ready'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`อัปเดต v${u.version}`;b.title='คลิกเพื่อรีสตาร์ทและติดตั้ง (หรือจะติดตั้งให้อัตโนมัติเมื่อปิดโปรแกรม)';toast(`เวอร์ชัน ${u.version} ดาวน์โหลดเสร็จแล้ว — จะติดตั้งเมื่อปิดโปรแกรม หรือกดปุ่มอัปเดตด้านบน`,6000)}
-  else if(u.state==='manual'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`ดาวน์โหลด v${u.version}`;b.title='มีเวอร์ชันใหม่ — คลิกเพื่อดาวน์โหลดไฟล์ .dmg แล้วลากทับใน Applications'}
+  else if(u.state==='ready'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`อัปเดต v${u.version}`;b.title='คลิกเพื่อรีสตาร์ทและติดตั้ง (หรือจะติดตั้งให้อัตโนมัติเมื่อปิดโปรแกรม)';toast(`เวอร์ชัน ${u.version} ดาวน์โหลดเสร็จแล้ว ระบบจะติดตั้งเมื่อปิดโปรแกรม หรือกดปุ่มอัปเดตด้านบนเพื่อติดตั้งทันที`,6000)}
+  else if(u.state==='manual'){b.hidden=false;b.classList.add('ready');$('#bUpdL').textContent=`ดาวน์โหลด v${u.version}`;b.title='มีเวอร์ชันใหม่ · คลิกเพื่อดาวน์โหลดไฟล์ .dmg แล้วลากไปแทนที่ในโฟลเดอร์ Applications'}
   else b.hidden=true});
  b.onclick=()=>{if(b.classList.contains('ready'))window.studio.installUpdate()}}
+
+/* ---------- download from a link (desktop app) ---------- */
+if(window.studio&&window.studio.dl){const DL=window.studio.dl,jobsUI=new Map();$('#bDl').hidden=false;
+ const dlMode=()=>localStorage.getItem('sp.dlMode')||'compat';
+ const paint=()=>{const L=$('#dlList');L.innerHTML=[...jobsUI.values()].reverse().map(j=>{const sp=j.speed?` · ${(j.speed/1048576).toFixed(1)} MB/s`:'',eta=j.eta?` · เหลือประมาณ ${fmt(j.eta)}`:'';
+   const s=j.status==='error'?esc(j.error):j.status==='done'?(j.imported?'เพิ่มเข้าคลังแล้ว':'ดาวน์โหลดเสร็จแล้ว กำลังนำเข้าคลัง…'):j.status==='canceled'?'ยกเลิกแล้ว':esc(j.stage||'')+(j.percent?` ${Math.floor(j.percent)}%`:'')+sp+eta;
+   const act=j.status==='running'?`<button class="btn" data-dlc="${j.id}">ยกเลิก</button>`:j.status==='done'?`<button class="btn" data-dlr="${j.id}">แสดงไฟล์</button>`:`<button class="btn" data-dlx="${j.id}">ลบ</button>`;
+   return`<div class="dlj ${j.status==='error'?'err':j.status==='done'?'done':''}"><span class="t" title="${esc(j.title||j.url)}">${esc(j.title||j.url)}</span><span class="a">${act}</span><span class="bar"><i style="width:${j.status==='done'?100:Math.max(2,j.percent||0)}%"></i></span><span class="s">${s}</span></div>`}).join('');$('#dlPanel').hidden=!jobsUI.size};
+ $('#dlList').onclick=e=>{const c=e.target.closest('[data-dlc]'),r=e.target.closest('[data-dlr]'),x=e.target.closest('[data-dlx]');if(c)DL.cancel(c.dataset.dlc);if(r)DL.reveal(jobsUI.get(r.dataset.dlr)?.file);if(x){jobsUI.delete(x.dataset.dlx);paint()}};
+ $('#dlHide').onclick=()=>{for(const [k,j] of jobsUI)if(j.status!=='running')jobsUI.delete(k);paint();if(jobsUI.size)$('#dlPanel').hidden=true};
+ $('#dlFolder').onclick=()=>DL.reveal('');
+ DL.onProgress(async p=>{const j={...(jobsUI.get(p.id)||{}),...p};jobsUI.set(p.id,j);paint();
+  if(p.status==='done'&&!j.importing){j.importing=true;try{const buf=await DL.read(p.file);const name=p.file.split(/[\\/]/).pop().replace(/ \[[^\]]+\](?=\.\w+$)/,'');const f=new File([buf],name,{type:/\.mp3$/i.test(name)?'audio/mpeg':'video/mp4'});await importList([{file:f,folder:'ดาวน์โหลดจากลิงก์'}]);j.imported=true}catch(e){j.status='error';j.error='ดาวน์โหลดสำเร็จ แต่นำเข้าคลังไม่ได้ — ไฟล์ยังอยู่ในโฟลเดอร์ดาวน์โหลด'}paint()}});
+ $('#bDl').onclick=async()=>{let clip='';try{clip=(await navigator.clipboard.readText()).trim()}catch(e){}if(!/^https?:\/\/\S+$/i.test(clip))clip='';const m=dlMode();
+  const opt=(v,t,h)=>`<label><input type="radio" name="dlm" value="${v}" ${m===v?'checked':''}><b>${t}</b><small>${h}</small></label>`;
+  const tgt=st.view!=='lib'&&st.view!=='board'&&plById(st.view);
+  const url=await modal('ดาวน์โหลดจากลิงก์',`<input type="text" class="field dlurl" id="dlUrl" placeholder="วางลิงก์ เช่น https://www.youtube.com/watch?v=…" value="${esc(clip)}" autocomplete="off" spellcheck="false">
+   <div class="dlmodes">${opt('compat','วิดีโอ MP4 (แนะนำ)','H.264 สูงสุด 1080p เล่นได้ราบรื่นทุกเครื่อง เหมาะกับงานออกอากาศ')}${opt('best','วิดีโอคุณภาพสูงสุด','ความละเอียดสูงสุดที่ต้นทางมี (อาจถึง 4K) ไฟล์ใหญ่กว่าและใช้ทรัพยากรเครื่องมากกว่า')}${opt('audio','เฉพาะเสียง MP3','แยกเสียงคุณภาพสูงสุดเป็นไฟล์ MP3')}</div>
+   <p class="rnote">ไฟล์จะถูกบันทึกในโฟลเดอร์ Downloads › MR.JOM Studio Player และนำเข้าคลังสื่อ${tgt?` พร้อมเพิ่มลงเพลย์ลิสต์ “${esc(tgt.name)}”`:''}โดยอัตโนมัติ การใช้งานครั้งแรกระบบจะติดตั้งเครื่องมือดาวน์โหลดให้ (ประมาณ 100 MB) กรุณาใช้กับเนื้อหาที่ได้รับอนุญาตหรือมีสิทธิ์ใช้งานเท่านั้น</p>`,
+   [{label:'ยกเลิก',v:null},{label:'เริ่มดาวน์โหลด',cls:'pri',val:()=>{const mm=document.querySelector('input[name=dlm]:checked');if(mm)localStorage.setItem('sp.dlMode',mm.value);return $('#dlUrl').value.trim()}}]);
+  if(!url)return;if(!/^https?:\/\/\S+$/i.test(url))return toast('ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://');
+  try{const id=await DL.start({url,mode:dlMode()});if(!jobsUI.has(id))jobsUI.set(id,{id,url,status:'running',stage:'กำลังเตรียมการ',percent:0});$('#dlPanel').hidden=false;paint()}catch(e){toast('เริ่มดาวน์โหลดไม่สำเร็จ: '+(e.message||e))}}}
+
+/* ---------- phone remote (desktop app) ---------- */
+if(window.studio&&window.studio.remote){const R=window.studio.remote;let rInfo={running:false},rClients=0,rView=null,dynSig='',listSig='',plSig='';$('#bRemote').hidden=false;
+ const setBadge=()=>{const b=$('#rBadge');b.hidden=!rClients;b.textContent=rClients;$('#bRemote').classList.toggle('live',!!rInfo.running);$('#bRemote').title=rInfo.running?`รีโมตมือถือ: เปิดอยู่ · เชื่อมต่อ ${rClients} เครื่อง`:'ควบคุมโปรแกรมด้วยโทรศัพท์มือถือผ่าน Wi-Fi'};
+ R.info().then(i=>{rInfo=i;setBadge()});
+ R.onClients(n=>{const more=n>rClients;rClients=n;setBadge();if(more){dynSig=listSig=plSig='';push(true)}if(!$('#modal').hidden&&$('#rCount'))$('#rCount').textContent=n});
+ const items=src=>queueOf(src).map(it=>{const m=files.get(it.f);return{k:it.k,n:baseName(m.name),f:m.folder,c:hasCue(m)?1:0,l:Math.round(effLen(m)),v:m.kind==='video'?1:0}});
+ let lastList=0;
+ function push(force){if(!rInfo.running||(!rClients&&!force))return;const d=decks[A],m=curM(),du=dur(),t=d.el.currentTime||0;let rem=0,tot=0;
+  if(m){const SG=segs(m,du);tot=SG.reduce((a,x)=>a+Math.max(0,x.out-x.in),0);rem=remAt(m,t,du)}
+  let nx=null;if(!st.shuffle&&st.cur){const q=curQ(),n=nextIdx();if(n>=0&&q[n]){const nm=files.get(q[n].f);nx=nm?baseName(nm.name):null}}
+  const dyn={playing:isPlaying(),label:$('#stateLbl').textContent,title:m?baseName(m.name):'',folder:m?m.folder:'',video:m?.kind==='video',rem:Math.round(rem*100)/100,tot:Math.round(tot*100)/100,warnAt:S().warn,warn:$('#remain').classList.contains('warn'),vol:st.vol,muted:st.muted,repeat:st.repeat,shuffle:st.shuffle,next:nx,endAt:$('#endAt').textContent,src:st.cur?.src||null,k:st.cur?.k||null,timer:timerEnd?Math.max(0,Math.round((timerEnd-Date.now())/1000)):0,ver:1};
+  const ds=JSON.stringify(dyn);const out={};if(ds!==dynSig||force){dynSig=ds;Object.assign(out,dyn,{at:Date.now()})}
+  const now=performance.now();if(force||now-lastList>1000){lastList=now;
+   const pls=[{id:'lib',name:'คลังสื่อทั้งหมด',n:files.size},...st.playlists.map(p=>({id:p.id,name:p.name,n:queueOf(p.id).length}))],ps=JSON.stringify(pls);if(ps!==plSig||force){plSig=ps;out.playlists=pls}
+   let vs=rView&&(rView==='lib'||plById(rView))?rView:(st.cur?.src&&(st.cur.src==='lib'||plById(st.cur.src))?st.cur.src:(st.view!=='board'&&(st.view==='lib'||plById(st.view))?st.view:'lib'));
+   const it=items(vs),ls=vs+'|'+it.map(x=>x.k+x.n+x.c+x.l).join(',');if(ls!==listSig||force){listSig=ls;out.list={src:vs,name:vs==='lib'?'คลังสื่อทั้งหมด':plById(vs).name,items:it}}}
+  if(Object.keys(out).length)R.state(out)}
+ setInterval(()=>push(false),250);
+ const effSeek=f=>{const m=curM(),du=dur();if(!m)return;const SG=segs(m,du),tot=SG.reduce((a,x)=>a+Math.max(0,x.out-x.in),0);let left=Math.max(0,Math.min(1,f))*tot;for(const g of SG){const L=g.out-g.in;if(left<=L){seek(g.in+left);return}left-=L}seek(SG[SG.length-1].out-.05)};
+ R.onCommand(async c=>{try{ensureCtx();switch(c.cmd){
+  case'toggle':await toggle();break;case'play':if(!isPlaying())await toggle();break;case'pause':if(isPlaying())await toggle();break;
+  case'stop':stop();break;case'fadeStop':stop(3);break;case'next':next(true);break;case'prev':prev();break;
+  case'seek':if(typeof c.t==='number')effSeek(c.t);break;case'nudge':if(typeof c.d==='number')seek((decks[A].el.currentTime||0)+c.d);break;
+  case'vol':if(typeof c.v==='number'){st.vol=Math.max(0,Math.min(1,c.v));applyVol();save()}break;case'mute':st.muted=!st.muted;applyVol();save();break;
+  case'repeat':$('#bRep').click();break;case'shuffle':$('#bShuf').click();break;
+  case'playItem':{const q=queueOf(c.src),i=q.findIndex(x=>x.k===c.k);if(i>=0)await playAt(c.src,i,{fade:isPlaying()&&S().xfManual?S().xf:0});break}
+  case'view':rView=c.src||null;listSig='';break;case'sync':dynSig=listSig=plSig='';break}}catch(e){}push(true)});
+ async function remoteDialog(){const body=()=>rInfo.running?`<div class="rqr"><img src="${rInfo.qr}" alt="QR code สำหรับเชื่อมต่อรีโมต"><div class="rinfo"><div class="k">สถานะ</div><div class="v" style="color:var(--ok)">เปิดใช้งาน · เชื่อมต่อแล้ว <span id="rCount">${rClients}</span> เครื่อง</div><div class="k">ที่อยู่สำหรับเปิดในเบราว์เซอร์มือถือ</div><div class="v">${esc(rInfo.url)}</div><div class="k">รหัสเชื่อมต่อ</div><div class="v pin">${esc(rInfo.pin)}</div></div></div>
+   <ol class="rsteps"><li>เชื่อมต่อโทรศัพท์กับ Wi-Fi เครือข่ายเดียวกับเครื่องนี้</li><li>สแกน QR code ด้วยกล้องโทรศัพท์ (เชื่อมต่อให้อัตโนมัติ) หรือเปิดที่อยู่ด้านบนแล้วกรอกรหัสเชื่อมต่อ</li><li>ควบคุมการเล่น ระดับเสียง และเลือกคิวเพลงจากโทรศัพท์ได้ทันที</li></ol>
+   <p class="rnote">หาก Windows หรือ macOS ถามสิทธิ์การเชื่อมต่อเครือข่าย ให้กด “อนุญาต” (Allow) สำหรับเครือข่ายส่วนตัว · การเปลี่ยนรหัสจะตัดการเชื่อมต่อโทรศัพท์ทุกเครื่องที่เชื่อมอยู่${rInfo.urls&&rInfo.urls.length>1?`<br>ที่อยู่อื่นของเครื่องนี้: ${rInfo.urls.slice(1).map(u=>esc(u.url)).join(' · ')}`:''}</p>`
+   :`<p style="margin:0;color:var(--dim);line-height:1.7">ใช้โทรศัพท์มือถือเป็นรีโมตควบคุมโปรแกรมผ่าน Wi-Fi เครือข่ายเดียวกัน ไม่ต้องติดตั้งแอปเพิ่มเติม</p><ul class="rsteps"><li>เล่น พัก หยุด เปลี่ยนเพลง และเลื่อนตำแหน่ง</li><li>ปรับระดับเสียงและปิดเสียง</li><li>ดูเวลาคงเหลือ และเลือกคิวเพลงจากเพลย์ลิสต์</li></ul>${rInfo.error?`<p class="rnote" style="color:var(--warn)">${esc(rInfo.error)}</p>`:''}`;
+  const acts=()=>rInfo.running?[{label:'ปิดรีโมต',cls:'danger',v:'off'},{label:'เปลี่ยนรหัส',v:'pin'},{label:'เสร็จ',cls:'pri',v:null}]:[{label:'ยกเลิก',v:null},{label:'เปิดใช้รีโมต',cls:'pri',v:'on'}];
+  for(;;){const r=await modal('รีโมตมือถือ',body(),acts());if(r==='on'){rInfo=await R.start();setBadge();if(rInfo.running)push(true);continue}if(r==='off'){rInfo=await R.stop();setBadge();break}if(r==='pin'){rInfo=await R.newPin();setBadge();continue}break}}
+ $('#bRemote').onclick=remoteDialog}
 /* ---------- install / offline ---------- */
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#bInstall').hidden=false});
 $('#bInstall').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#bInstall').hidden=true};
@@ -1267,11 +1356,11 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 /* ---------- boot: restore library, playlists and last position ---------- */
 (async()=>{applyVol();updModes();renderAll();requestAnimationFrame(loop);
  db=await openDB();if(db){try{const all=await tx('meta','readonly',s=>s.getAll());(all||[]).forEach(m=>files.set(m.id,m))}catch(e){}}
- else $('#storeInfo').textContent='เบราว์เซอร์นี้ไม่อนุญาตให้จัดเก็บไฟล์ — คลังจะหายเมื่อปิดแอป';
+ else $('#storeInfo').textContent='ไม่สามารถจัดเก็บไฟล์ในเครื่องนี้ได้ คลังสื่อจะถูกล้างเมื่อปิดโปรแกรม';
  st.playlists.forEach(p=>p.items=p.items.filter(x=>files.has(x.f)));if(st.view!=='lib'&&st.view!=='board'&&!plById(st.view))st.view='lib';
  renderAll();queuePeaks([...files.values()].filter(m=>m.pv!==2&&!m.noPeaks).map(m=>m.id));
  if(st.cur&&files.has(st.cur.f)){const q=queueOf(st.cur.src);let i=q.findIndex(x=>x.k===st.cur.k);if(i<0)i=q.findIndex(x=>x.f===st.cur.f);
-  if(i>=0){let pos=st.cur.pos||0;const md=files.get(st.cur.f).duration;if(md&&pos>md-1)pos=0;await playAt(st.cur.src,i,{start:pos,play:false});if(pos>1)toast(`พร้อมเล่นต่อจาก ${fmt(pos)} — กด Space หรือปุ่มเล่น`)}}
+  if(i>=0){let pos=st.cur.pos||0;const md=files.get(st.cur.f).duration;if(md&&pos>md-1)pos=0;await playAt(st.cur.src,i,{start:pos,play:false});if(pos>1)toast(`พร้อมเล่นต่อจาก ${fmt(pos)} · กด Space หรือปุ่มเล่นเพื่อเริ่ม`)}}
  else st.cur=null;updPlayBtn()})();
 }
 </script>

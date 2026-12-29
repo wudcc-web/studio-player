@@ -8,6 +8,8 @@ const isMac = process.platform === 'darwin';
 const MOD = isMac ? 'Cmd' : 'Ctrl';
 const path = require('path');
 const fs = require('fs');
+const { createRemote } = require('./remote');
+const { createDownloader } = require('./downloader');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.setAppUserModelId('com.studioplayer.app');
@@ -47,7 +49,8 @@ const zoomSoon = () => { clearTimeout(zt); zt = setTimeout(applyZoom, 60); };
 function stepZoom(d) { cfg.userZoom = d === 0 ? 1 : Math.max(0.5, Math.min(2, (cfg.userZoom || 1) * (d > 0 ? 1.1 : 1 / 1.1))); applyZoom(); saveCfg(); buildMenu(); }
 
 const SITE = `https://${pub.owner}.github.io/${pub.repo}/`;
-function about() { dialog.showMessageBox(win, { type: 'info', title: 'MR.JOM Studio Player', message: 'MR.JOM Studio Player ' + app.getVersion(), detail: 'เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์\n' + SITE }); }
+const pageClick = (sel) => { if (win && !win.isDestroyed()) win.webContents.executeJavaScript(`document.querySelector('${sel}')?.click()`).catch(() => {}); };
+function about() { dialog.showMessageBox(win, { type: 'info', title: 'MR.JOM Studio Player', message: 'MR.JOM Studio Player ' + app.getVersion(), detail: 'ระบบเล่นเสียงและวิดีโอสำหรับงานพิธีการ งานแสดง และงานถ่ายทอด\n' + SITE }); }
 
 function buildMenu() {
   const tpl = [
@@ -59,7 +62,11 @@ function buildMenu() {
       { type: 'separator' },
       { label: 'ออกจาก Studio Player', role: 'quit' } ] }] : []),
     { label: 'ไฟล์', submenu: [
-      { label: 'โหลดหน้าแอปใหม่', accelerator: 'CmdOrCtrl+R', click: () => win && win.reload() },
+      { label: 'ดาวน์โหลดจากลิงก์…', accelerator: 'CmdOrCtrl+L', click: () => pageClick('#bDl') },
+      { label: 'รีโมตมือถือ…', click: () => pageClick('#bRemote') },
+      { label: 'เปิดโฟลเดอร์ไฟล์ที่ดาวน์โหลด', click: () => { const d = path.join(app.getPath('downloads'), 'MR.JOM Studio Player'); fs.mkdirSync(d, { recursive: true }); shell.openPath(d); } },
+      { type: 'separator' },
+      { label: 'โหลดหน้าต่างใหม่', accelerator: 'CmdOrCtrl+R', click: () => win && win.reload() },
       ...(isMac ? [{ type: 'separator' }, { label: 'ปิดหน้าต่าง', role: 'close' }] : [{ type: 'separator' }, { label: 'ออกจากโปรแกรม', accelerator: 'Alt+F4', role: 'quit' }]) ] },
     { label: 'แก้ไข', submenu: [
       { label: 'เลิกทำ', role: 'undo' }, { label: 'ทำซ้ำ', role: 'redo' }, { type: 'separator' },
@@ -119,7 +126,7 @@ function createWindow() {
     let playing = false;
     try { playing = await win.webContents.executeJavaScript("document.querySelector('#stateLbl')?.textContent==='กำลังเล่น'"); } catch (err) {}
     if (playing) {
-      const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['ยกเลิก', 'ปิดโปรแกรม'], defaultId: 0, cancelId: 0, title: 'กำลังเล่นอยู่', message: 'กำลังเล่นเสียงอยู่ ต้องการปิดโปรแกรมหรือไม่?' });
+      const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['ยกเลิก', 'ปิดโปรแกรม'], defaultId: 0, cancelId: 0, title: 'กำลังเล่นอยู่', message: 'ขณะนี้กำลังเล่นเสียงอยู่ ต้องการปิดโปรแกรมหรือไม่', detail: 'เสียงที่กำลังออกอากาศจะหยุดทันที' });
       if (r.response !== 1) return;
     }
     try { await win.webContents.executeJavaScript("dispatchEvent(new Event('pagehide'));true"); } catch (err) {}
@@ -169,7 +176,7 @@ function setupUpdater() {
   setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
 }
 function checkUpdate(manual) {
-  if (!app.isPackaged) { if (manual) dialog.showMessageBox(win, { type: 'info', message: 'โหมดพัฒนา: ไม่ตรวจสอบอัปเดต' }); return; }
+  if (!app.isPackaged) { if (manual) dialog.showMessageBox(win, { type: 'info', message: 'โหมดพัฒนา: ไม่มีการตรวจสอบอัปเดต' }); return; }
   if (upd.state === 'ready') { if (manual) installUpdate(); return; }
   if (isMac) { if (upd.state === 'manual' && manual) return installUpdate(); return macCheck(manual); }
   manualCheck = manual;
@@ -178,7 +185,7 @@ function checkUpdate(manual) {
 async function installUpdate() {
   if (upd.state === 'manual') {
     const r = await dialog.showMessageBox(win, { type: 'info', buttons: ['ภายหลัง', 'ดาวน์โหลด'], defaultId: 1, cancelId: 0, title: 'มีเวอร์ชันใหม่',
-      message: `MR.JOM Studio Player ${upd.version} พร้อมให้ดาวน์โหลด`, detail: 'เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก Studio Player ไปทับในโฟลเดอร์ Applications\nคลังเพลงและเพลย์ลิสต์ยังอยู่ครบ' });
+      message: `MR.JOM Studio Player ${upd.version} พร้อมให้ดาวน์โหลด`, detail: 'เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก Studio Player ไปแทนที่ในโฟลเดอร์ Applications\nคลังสื่อและเพลย์ลิสต์จะยังอยู่ครบถ้วน' });
     if (r.response === 1) shell.openExternal(upd.url);
     return;
   }
@@ -198,7 +205,43 @@ ipcMain.handle('update:check', () => checkUpdate(true));
 ipcMain.handle('update:install', () => installUpdate());
 ipcMain.handle('update:releases', () => shell.openExternal(SITE));
 
+// ---------- phone remote ----------
+const toPage = (ch, data) => { if (win && !win.isDestroyed()) win.webContents.send(ch, data); };
+const remote = createRemote({
+  pageFile: path.join(__dirname, 'app', 'remote.html'),
+  onCommand: (c) => toPage('remote:cmd', c),
+  onClients: (n) => toPage('remote:clients', n)
+});
+async function remoteStart() {
+  const info = await remote.start(cfg.remotePin);
+  cfg.remotePin = info.pin; cfg.remote = true; saveCfg();
+  return info;
+}
+ipcMain.handle('remote:start', async () => { try { return await remoteStart(); } catch (e) { return { running: false, error: String(e.message || e) }; } });
+ipcMain.handle('remote:stop', () => { remote.stop(); cfg.remote = false; saveCfg(); return { running: false }; });
+ipcMain.handle('remote:info', () => remote.info());
+ipcMain.handle('remote:newPin', () => { cfg.remotePin = remote.newPin(); saveCfg(); return remote.info(); });
+ipcMain.on('remote:state', (_e, s) => { if (s && typeof s === 'object') remote.push(s); });
+
+// ---------- download from a link ----------
+let dl = null;
+const downloader = () => dl || (dl = createDownloader({
+  dataDir: app.getPath('userData'),
+  outDir: path.join(app.getPath('downloads'), 'MR.JOM Studio Player'),
+  fetchImpl: (u) => net.fetch(u, { headers: { 'User-Agent': 'StudioPlayer' } }),
+  onProgress: (p) => toPage('dl:progress', p)
+}));
+ipcMain.handle('dl:start', (_e, o) => {
+  const url = String(o && o.url || '').trim();
+  if (!/^https?:\/\/\S+$/i.test(url)) throw new Error('ลิงก์ไม่ถูกต้อง');
+  return downloader().start({ url, mode: ['audio', 'best', 'compat'].includes(o.mode) ? o.mode : 'compat' });
+});
+ipcMain.handle('dl:cancel', (_e, id) => downloader().cancel(String(id)));
+ipcMain.handle('dl:read', async (_e, file) => { const b = await downloader().readFile(String(file)); return new Uint8Array(b.buffer, b.byteOffset, b.byteLength); });
+ipcMain.handle('dl:reveal', (_e, file) => { if (file) shell.showItemInFolder(String(file)); else { fs.mkdirSync(downloader().outDir, { recursive: true }); shell.openPath(downloader().outDir); } });
+
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(() => { createWindow(); setupUpdater(); });
+app.whenReady().then(() => { createWindow(); setupUpdater(); if (cfg.remote) remoteStart().catch(() => {}); });
+app.on('before-quit', () => { try { remote.stop(); if (dl) dl.cancelAll(); } catch (e) {} });
 app.on('window-all-closed', () => app.quit());
 app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

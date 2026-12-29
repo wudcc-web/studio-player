@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MR.JOM Studio Player — ดาวน์โหลด</title>
-<meta name="description" content="MR.JOM Studio Player เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง บน Windows ใช้งานออฟไลน์ได้ พร้อมเพลย์ลิสต์ ครอสเฟด นับถอยหลัง Mark In/Out และมิเตอร์ LUFS">
-<meta property="og:title" content="MR.JOM Studio Player — เครื่องเล่นเสียงสำหรับงานพิธีการ">
-<meta property="og:description" content="ดาวน์โหลดฟรีสำหรับ Windows · ใช้งานออฟไลน์ · อัปเดตอัตโนมัติ">
+<title>MR.JOM Studio Player — ดาวน์โหลดโปรแกรม</title>
+<meta name="description" content="MR.JOM Studio Player ระบบเล่นเสียงและวิดีโอสำหรับงานพิธีการ งานแสดง และงานถ่ายทอด สำหรับ Windows และ macOS ทำงานแบบออฟไลน์ พร้อมบอร์ดเพลย์ลิสต์ นับถอยหลัง Mark In/Out มิเตอร์ระดับมืออาชีพ และรีโมตผ่านโทรศัพท์มือถือ">
+<meta property="og:title" content="MR.JOM Studio Player — ระบบเล่นเสียงและวิดีโอสำหรับงานพิธีการ">
+<meta property="og:description" content="ดาวน์โหลดสำหรับ Windows และ macOS · ทำงานแบบออฟไลน์ · อัปเดตอัตโนมัติ">
 <meta property="og:image" content="og.jpg">
 <meta name="theme-color" content="#0c0f14">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
    IDEA: the playout desk at night; the page is the console's front panel.
    PICTURE: the real app screenshot in a window frame, lit by the on-air green.
    COLOUR and TYPE: console near-black, signal sky-blue for actions, on-air green for "ready"; IBM Plex Sans Thai, tabular numbers.
-   LAYOUT: header, hero with download + screenshot, features, install steps, release history, footer. */
+   LAYOUT: header, hero with download (current version only) + screenshot, features, install steps, footer. */
 :root{color-scheme:dark;--bg:#0c0f14;--p1:#12161d;--p2:#181d26;--line:#262e3a;--ink:#e8edf3;--dim:#93a0b0;--faint:#5b6674;--acc:#3fb6ff;--ok:#33d17a;--warn:#ff4b4b;--y:#f5c211}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -71,17 +71,13 @@ nav a:hover{color:var(--ink)}
 section{padding:clamp(48px,7vw,88px) 0}
 h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
 .sub{color:var(--dim);margin:0 0 34px;max-width:44em}
-.whatsnew{background:linear-gradient(180deg,#141d29,#0f141b);border:1px solid #23415c;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:inset 0 1px 0 #ffffff0d,0 10px 30px #0006}
-.wn-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wn-h h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
-.wn-tag{font-size:12px;font-weight:700;color:#03111b;background:var(--acc);border-radius:6px;padding:3px 9px}
-.whatsnew ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--dim)}.whatsnew li b{color:var(--ink)}.whatsnew li::marker{color:var(--acc)}
-.wn-f{margin:14px 0 0;font-size:14px;color:var(--faint)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .feat div{background:var(--p1);padding:24px 24px 26px}
 .feat h3{margin:12px 0 6px;font-size:18px;line-height:1.3}
 .feat p{margin:0;color:var(--dim);font-size:15px}
 .feat .ic{width:26px;height:26px;color:var(--acc)}
-.feat div:nth-child(3) .ic,.feat div:nth-child(6) .ic{color:var(--ok)}
+.feat .new{display:inline-block;font-size:11px;font-weight:700;color:#03111b;background:var(--acc);border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:3px}
+.feat div:nth-child(3) .ic,.feat div:nth-child(6) .ic,.feat div:nth-child(7) .ic{color:var(--ok)}
 .feat div:nth-child(4) .ic{color:var(--y)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;position:relative}
@@ -93,22 +89,12 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:b
 .callout .ic{color:var(--y);margin-top:2px}
 .req{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;color:var(--dim);font-size:15px}
 .req b{color:var(--ink);font-weight:600}
-.rels{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.rel{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 22px;align-items:start;padding:18px 22px;border-top:1px solid var(--line);background:var(--p1)}
-.rel:first-child{border-top:0}
-.rel .v{font-weight:700;font-size:18px}
-.rel .v small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.rel .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140a;background:var(--ok);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-.rel .gets{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.rel .notes{color:var(--dim);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
-.rel a.get{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 14px;color:var(--ink);background:var(--p2)}
-.rel a.get:hover{border-color:var(--acc)}
-.rel.load{color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--dim)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media(max-width:700px){nav{display:none}.rel{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+@media(max-width:1020px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){nav{display:none}.feat{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -126,131 +112,99 @@ footer a{color:var(--dim)}
 <symbol id="i-meter" viewBox="0 0 24 24"><path d="M6 20V10M10 20V4M14 20v-7M18 20V8"/></symbol>
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3v10M7 8l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></symbol>
 <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .4 1 .2 2 .1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <header><div class="wrap">
  <a class="brand" href="#" aria-label="MR.JOM Studio Player"><img src="icon.svg" alt=""><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></a>
- <nav><a href="#new">มีอะไรใหม่</a><a href="#features">ความสามารถ</a><a href="#install">วิธีติดตั้ง</a><a href="#versions">เวอร์ชันทั้งหมด</a><a href="https://github.com/wudcc-web/studio-player">GitHub</a></nav>
+ <nav><a href="#features">ความสามารถ</a><a href="#install">การติดตั้ง</a><a href="#req">ความต้องการของระบบ</a></nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
  <div class="lockup"><img src="icon.svg" alt=""><span class="bw"><b>MR.JOM</b><small>STUDIO PLAYER</small></span></div>
- <h1>เครื่องเล่นเสียงและวิดีโอสำหรับงานพิธีการและงานแสดง</h1>
- <p class="lead">จัดเพลย์ลิสต์หลายชุดบนบอร์ดเดียว นับถอยหลังตัวใหญ่ ครอสเฟดนุ่มระหว่างเพลง ตัดเล่นเฉพาะช่วงด้วย Mark In/Out และมีมิเตอร์ความดังแบบมืออาชีพ ใช้งานออฟไลน์ได้ทั้งหมด</p>
+ <h1>ระบบเล่นเสียงและวิดีโอสำหรับงานพิธีการ งานแสดง และงานถ่ายทอด</h1>
+ <p class="lead">ควบคุมคิวเสียงได้อย่างแม่นยำในหน้าจอเดียว ด้วยบอร์ดเพลย์ลิสต์หลายชุด นาฬิกานับถอยหลัง ครอสเฟดระหว่างเพลง การกำหนดช่วงเล่นด้วย Mark In/Out และมิเตอร์ระดับมืออาชีพ รองรับการควบคุมผ่านโทรศัพท์มือถือ และทำงานได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</p>
  <div class="dl">
   <div class="btns" id="btns">
    <a class="btn pri" id="dlWin" data-os="win" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-win"/></svg>ดาวน์โหลดสำหรับ Windows <small class="sz"></small></a>
    <a class="btn" id="dlMac" data-os="mac" href="https://github.com/wudcc-web/studio-player/releases/latest"><svg class="ic"><use href="#i-apple"/></svg>ดาวน์โหลดสำหรับ macOS <small class="sz"></small></a>
   </div>
-  <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชันล่าสุด <b id="dlVer">—</b></span><span id="dlDate"></span><span>ฟรี · Windows 10/11 (64-bit) · macOS 12 ขึ้นไป (Apple silicon และ Intel)</span></div>
+  <div class="meta num" id="dlMeta"><span><span class="dot"></span>เวอร์ชัน <b id="dlVer">ล่าสุด</b></span><span id="dlDate"></span><span>Windows 10/11 (64-bit) · macOS 12 ขึ้นไป (Apple silicon และ Intel)</span></div>
  </div>
- <p class="notice" id="osNote">โปรแกรมนี้ใช้บนคอมพิวเตอร์ Windows และ Mac — ดาวน์โหลดไว้แล้วนำไปติดตั้งบนคอมพิวเตอร์ได้</p>
+ <p class="notice" id="osNote">โปรแกรมนี้ใช้งานบนคอมพิวเตอร์ Windows และ Mac กรุณาเปิดหน้านี้จากคอมพิวเตอร์ที่ต้องการติดตั้ง</p>
  <figure class="shot" style="margin-bottom:0;margin-inline:0"><div class="bar"><i></i><i></i><i></i><span>MR.JOM Studio Player</span></div>
-  <picture><source srcset="screenshot.webp" type="image/webp"><img src="screenshot-1600.jpg" width="1600" height="900" alt="หน้าจอ Studio Player: จอ RTA และมิเตอร์ด้านบน เส้นเสียงพร้อมช่วง In/Out 2 ช่วง และบอร์ดเพลย์ลิสต์ 3 ชุดด้านล่าง"></picture>
+  <picture><source srcset="screenshot.webp" type="image/webp"><img src="screenshot-1600.jpg" width="1600" height="900" alt="หน้าจอ MR.JOM Studio Player: จอ RTA และมิเตอร์ด้านบน เส้นเสียงพร้อมช่วง In/Out และบอร์ดเพลย์ลิสต์ด้านล่าง"></picture>
  </figure>
 </div></div>
 
-<section id="new" style="padding-bottom:0"><div class="wrap">
- <div class="whatsnew">
-  <div class="wn-h"><span class="wn-tag">ใหม่</span><h2>มีอะไรใหม่ในเวอร์ชัน 1.6</h2></div>
-  <ul>
-   <li><b>หน้าตาใหม่ MR.JOM</b> ไอคอนและโลโก้ลายมือใหม่ ปุ่มมีมิติ แยกสีตามหน้าที่: ออกอากาศแดง, In/Out เหลือง, พรีวิวฟ้า</li>
-   <li><b>แถบพรีวิว (CUE)</b> คลิกเพลงครั้งเดียวเพื่อดูเส้นเสียง ฟังพรีวิว และตั้ง In/Out โดยไม่กระทบเพลงที่ออกอากาศ</li>
-   <li><b>เกนรายเพลง</b> ปรับความดังแต่ละเพลง พร้อมปุ่มปรับอัตโนมัติตามเป้า LUFS</li>
-   <li><b>โหมดจบเพลงแล้วหยุด</b> เล่นจบแล้วรอ ไม่ข้ามไปเพลงถัดไป เหมาะกับงานคิวเสียงพิธีการ</li>
-   <li><b>ย่อแถบคลังด้านซ้ายได้</b> (Ctrl+B) และบอร์ดเพลย์ลิสต์ได้พื้นที่ 3 ใน 4 ของจอเสมอ</li>
-  </ul>
-  <p class="wn-f">เครื่องที่ติดตั้งไว้แล้ว: Windows อัปเดตให้เอง · Mac จะขึ้นปุ่มสีเขียวให้ดาวน์โหลดเวอร์ชันใหม่</p>
- </div>
-</div></section>
-
 <section id="features"><div class="wrap">
- <h2>ทุกอย่างที่ต้องใช้หน้างาน อยู่ในหน้าจอเดียว</h2>
- <p class="sub">ออกแบบมาสำหรับคนคุมเสียงในงานพิธีการ งานรับปริญญา งานแสดง และงานประชุม ที่ต้องปล่อยคิวเสียงให้ตรงจังหวะ</p>
+ <h2>ความสามารถหลัก</h2>
+ <p class="sub">ออกแบบสำหรับผู้ควบคุมเสียงในงานพิธีการ งานรับปริญญา งานแสดง และการประชุม ซึ่งต้องการความแม่นยำและความต่อเนื่องในการปล่อยคิว</p>
  <div class="feat">
-  <div><svg class="ic"><use href="#i-list"/></svg><h3>บอร์ดเพลย์ลิสต์หลายชุด</h3><p>เปิดหลายเพลย์ลิสต์เคียงกันบนพื้นที่ 3 ใน 4 ของจอ แยกชื่อโฟลเดอร์กับชื่อเพลง ลากจัดลำดับหรือคัดลอกข้ามชุด กรอบเขียวคือกำลังออกอากาศ กรอบฟ้าคือที่เลือกไว้ ย่อแถบคลังด้านซ้ายเพื่อให้บอร์ดกว้างขึ้นได้</p></div>
-  <div><svg class="ic"><use href="#i-cue"/></svg><h3>แถบพรีวิว (CUE)</h3><p>คลิกเพลงครั้งเดียว เส้นเสียงของเพลงนั้นขึ้นใต้เพลงที่กำลังออกอากาศ ฟังพรีวิวผ่านหูฟังแยกช่องเสียงได้ ตั้ง In/Out แล้วกดปุ่มออกอากาศสีแดงเมื่อพร้อม</p></div>
-  <div><svg class="ic"><use href="#i-flag"/></svg><h3>Mark In / Out หลายช่วง</h3><p>ตั้งจุดเริ่ม-จบได้หลายช่วงในไฟล์เดียว เล่นต่อเนื่องทุกช่วงหรือเลือกเล่นช่วงเดียว ป้ายสีเหลืองหน้าลำดับเพลงบอกว่าเพลงไหนตั้งช่วงไว้</p></div>
-  <div><svg class="ic"><use href="#i-gain"/></svg><h3>เกนความดังรายเพลง</h3><p>ปรับเกนแต่ละเพลง −24 ถึง +12 dB เส้นเสียงย่อ-ขยายตามจริง หรือกดอัตโนมัติให้วัด LUFS แล้วปรับให้ตรงเป้า โดยไม่ให้พีคเกิน −1 dBFS</p></div>
-  <div><svg class="ic"><use href="#i-clock"/></svg><h3>นับถอยหลัง ครอสเฟด และโหมดเล่น</h3><p>เวลาคงเหลือตัวใหญ่ กะพริบแดงเมื่อใกล้หมด ครอสเฟด 0–15 วินาที และเลือกโหมดเล่นต่อเนื่อง ซ้ำทั้งรายการ ซ้ำเพลงเดียว หรือจบเพลงแล้วหยุด</p></div>
-  <div><svg class="ic"><use href="#i-meter"/></svg><h3>มิเตอร์แบบมิกเซอร์</h3><p>RTA 1/3 ออกเตฟ, Peak/RMS L-R พร้อมไฟ Clip, ความดัง LUFS ตามมาตรฐาน ITU-R BS.1770, LRA และ Correlation เลือกช่องเสียงหลักออกมิกเซอร์ได้</p></div>
+  <div><svg class="ic"><use href="#i-list"/></svg><h3>บอร์ดเพลย์ลิสต์หลายชุด</h3><p>แสดงหลายเพลย์ลิสต์พร้อมกัน แยกชื่อโฟลเดอร์และชื่อไฟล์อย่างชัดเจน จัดลำดับด้วยการลากวาง และระบุสถานะด้วยสี: เขียวคือกำลังออกอากาศ ฟ้าคือรายการที่เลือก</p></div>
+  <div><svg class="ic"><use href="#i-cue"/></svg><h3>แถบพรีวิว (CUE)</h3><p>ตรวจฟังและเตรียมเพลงถัดไปผ่านหูฟังแยกช่องเสียง โดยไม่กระทบเสียงที่กำลังออกอากาศ แล้วส่งขึ้นออกอากาศได้ทันทีเมื่อพร้อม</p></div>
+  <div><svg class="ic"><use href="#i-flag"/></svg><h3>Mark In / Out หลายช่วง</h3><p>กำหนดจุดเริ่มและจุดจบได้หลายช่วงในไฟล์เดียว เลือกเล่นต่อเนื่องทุกช่วงหรือเฉพาะช่วงที่ต้องการ</p></div>
+  <div><svg class="ic"><use href="#i-gain"/></svg><h3>เกนความดังรายเพลง</h3><p>ปรับเกนแต่ละไฟล์ได้ตั้งแต่ −24 ถึง +12 dB หรือปรับอัตโนมัติตามเป้า LUFS โดยควบคุมพีคไม่ให้เกิน −1 dBFS</p></div>
+  <div><svg class="ic"><use href="#i-clock"/></svg><h3>นับถอยหลังและครอสเฟด</h3><p>แสดงเวลาคงเหลือขนาดใหญ่พร้อมสัญญาณเตือนก่อนจบ ครอสเฟด 0–15 วินาที โหมดเล่นซ้ำ และโหมดจบเพลงแล้วหยุดสำหรับงานคิวเสียง</p></div>
+  <div><svg class="ic"><use href="#i-meter"/></svg><h3>มิเตอร์ระดับมืออาชีพ</h3><p>RTA 1/3 ออกเตฟ, Peak/RMS L-R พร้อมสัญญาณ Clip, ความดัง LUFS ตามมาตรฐาน ITU-R BS.1770, LRA และ Correlation</p></div>
+  <div><svg class="ic"><use href="#i-phone"/></svg><h3>รีโมตผ่านโทรศัพท์มือถือ<span class="new">ใหม่</span></h3><p>ควบคุมการเล่น ระดับเสียง และเลือกคิวเพลงจากโทรศัพท์ผ่าน Wi-Fi เครือข่ายเดียวกัน เพียงสแกน QR code ไม่ต้องติดตั้งแอปเพิ่มเติม</p></div>
+  <div><svg class="ic"><use href="#i-link"/></svg><h3>ดาวน์โหลดจากลิงก์<span class="new">ใหม่</span></h3><p>นำเข้าวิดีโอหรือเสียงจาก YouTube, Facebook, TikTok และแพลตฟอร์มอื่น เข้าสู่คลังสื่อและเพลย์ลิสต์ได้โดยตรง</p></div>
  </div>
 </div></section>
 
 <section id="install" style="padding-top:0"><div class="wrap">
- <h2>ติดตั้งใน 4 ขั้นตอน</h2>
- <p class="sub">ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ติดตั้งครั้งเดียว หลังจากนั้นโปรแกรมจะแจ้งเมื่อมีเวอร์ชันใหม่</p>
+ <h2>การติดตั้ง</h2>
+ <p class="sub">ติดตั้งได้โดยไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ หลังติดตั้งแล้ว โปรแกรมจะตรวจสอบและแจ้งเวอร์ชันใหม่ให้โดยอัตโนมัติ</p>
  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="win"><svg class="ic"><use href="#i-win"/></svg>Windows</button><button type="button" role="tab" data-tab="mac"><svg class="ic"><use href="#i-apple"/></svg>macOS</button></div>
  <div class="osp" data-p="win">
  <ol class="steps">
-  <li><h3>ดาวน์โหลด</h3><p>กดปุ่ม “ดาวน์โหลดสำหรับ Windows” ด้านบน จะได้ไฟล์ <kbd>StudioPlayer-Setup.exe</kbd> ในโฟลเดอร์ Downloads</p></li>
-  <li><h3>เปิดตัวติดตั้ง</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด ถ้า Windows ขึ้นหน้าต่างเตือน ให้กด <kbd>More info</kbd> แล้ว <kbd>Run anyway</kbd></p></li>
-  <li><h3>ติดตั้ง</h3><p>กด ถัดไป เลือกโฟลเดอร์ (ใช้ค่าเดิมได้) แล้วกด ติดตั้ง รอประมาณครึ่งนาที จะมีไอคอนบนเดสก์ท็อปและเมนู Start</p></li>
-  <li><h3>นำเข้าเพลง</h3><p>เปิดโปรแกรม กด “นำเข้าโฟลเดอร์” หรือลากไฟล์มาวาง สร้างเพลย์ลิสต์ แล้วเปิดบอร์ดเพลย์ลิสต์เพื่อเริ่มงาน</p></li>
+  <li><h3>ดาวน์โหลด</h3><p>เลือก “ดาวน์โหลดสำหรับ Windows” ระบบจะบันทึกไฟล์ <kbd>StudioPlayer-Setup.exe</kbd> ไว้ในโฟลเดอร์ Downloads</p></li>
+  <li><h3>เปิดตัวติดตั้ง</h3><p>ดับเบิลคลิกไฟล์ที่ดาวน์โหลด หากปรากฏหน้าต่างแจ้งเตือนของ Windows ให้เลือก <kbd>More info</kbd> แล้วเลือก <kbd>Run anyway</kbd></p></li>
+  <li><h3>ติดตั้ง</h3><p>ดำเนินการตามขั้นตอนของตัวติดตั้ง ใช้ตำแหน่งติดตั้งตามค่าเริ่มต้นได้ เมื่อเสร็จสิ้นจะมีทางลัดบนเดสก์ท็อปและเมนู Start</p></li>
+  <li><h3>เริ่มใช้งาน</h3><p>เปิดโปรแกรม นำเข้าไฟล์หรือโฟลเดอร์ สร้างเพลย์ลิสต์ แล้วเปิดบอร์ดเพลย์ลิสต์เพื่อเริ่มงาน</p></li>
  </ol>
- <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>หน้าเตือน “Windows protected your PC” ขึ้นเพราะโปรแกรมยังไม่ได้ซื้อใบรับรองการเซ็นโค้ด ไม่ได้หมายความว่ามีไวรัส และจะถามเฉพาะครั้งแรกเท่านั้น บน Windows โปรแกรมจะดาวน์โหลดและติดตั้งเวอร์ชันใหม่ให้เอง</div></div>
+ <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>หน้าต่าง “Windows protected your PC” จะแสดงเฉพาะการติดตั้งครั้งแรก เนื่องจากโปรแกรมยังไม่ได้ลงทะเบียนใบรับรองการเซ็นโค้ด ไม่ได้หมายความว่าไฟล์ไม่ปลอดภัย การอัปเดตครั้งต่อไปจะดำเนินการให้โดยอัตโนมัติ</div></div>
  </div>
  <div class="osp" data-p="mac" hidden>
  <ol class="steps">
-  <li><h3>ดาวน์โหลด</h3><p>กดปุ่ม “ดาวน์โหลดสำหรับ macOS” จะได้ไฟล์ <kbd>StudioPlayer-mac.dmg</kbd> ใช้ได้ทั้ง Mac ชิป Apple (M1–M4) และรุ่น Intel</p></li>
-  <li><h3>ลากไปที่ Applications</h3><p>ดับเบิลคลิกไฟล์ .dmg แล้วลากไอคอน Studio Player ไปวางที่โฟลเดอร์ Applications ในหน้าต่างเดียวกัน</p></li>
-  <li><h3>เปิดครั้งแรก</h3><p>เปิด Studio Player จาก Applications ถ้าขึ้นว่าเปิดไม่ได้ ให้ไปที่ <kbd>System Settings</kbd> → <kbd>Privacy &amp; Security</kbd> เลื่อนลงแล้วกด <kbd>Open Anyway</kbd></p></li>
-  <li><h3>นำเข้าเพลง</h3><p>กด “นำเข้าโฟลเดอร์” หรือลากไฟล์จาก Finder มาวาง เมื่อมีเวอร์ชันใหม่ ปุ่มสีเขียวจะขึ้นมุมขวาบน ให้ดาวน์โหลด .dmg ใหม่แล้วลากทับ</p></li>
+  <li><h3>ดาวน์โหลด</h3><p>เลือก “ดาวน์โหลดสำหรับ macOS” ระบบจะบันทึกไฟล์ <kbd>.dmg</kbd> ซึ่งรองรับทั้ง Mac ชิป Apple silicon (M1 ขึ้นไป) และ Intel</p></li>
+  <li><h3>ติดตั้งลงเครื่อง</h3><p>ดับเบิลคลิกไฟล์ .dmg แล้วลากไอคอน Studio Player ไปยังโฟลเดอร์ Applications</p></li>
+  <li><h3>เปิดใช้งานครั้งแรก</h3><p>เปิด Studio Player จาก Applications หากระบบแจ้งว่าไม่สามารถเปิดได้ ให้ไปที่ <kbd>System Settings</kbd> → <kbd>Privacy &amp; Security</kbd> แล้วเลือก <kbd>Open Anyway</kbd></p></li>
+  <li><h3>เริ่มใช้งาน</h3><p>นำเข้าไฟล์หรือลากไฟล์จาก Finder มาวาง เมื่อมีเวอร์ชันใหม่ โปรแกรมจะแสดงปุ่มดาวน์โหลดที่มุมขวาบน</p></li>
  </ol>
- <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>macOS จะถามเฉพาะครั้งแรก เพราะโปรแกรมยังไม่ได้ลงทะเบียนกับ Apple ไม่ได้หมายความว่ามีไวรัส บน macOS 14 หรือเก่ากว่า คลิกขวาที่แอปแล้วเลือก Open ก็ได้ ถ้าขึ้นว่าไฟล์ “เสียหาย” (damaged) ให้เปิด Terminal แล้วพิมพ์ <kbd>xattr -cr "/Applications/Studio Player.app"</kbd> จากนั้นเปิดใหม่</div></div>
+ <div class="callout"><svg class="ic"><use href="#i-warn"/></svg><div>macOS จะสอบถามเฉพาะการเปิดใช้งานครั้งแรก เนื่องจากโปรแกรมยังไม่ได้ลงทะเบียนกับ Apple ไม่ได้หมายความว่าไฟล์ไม่ปลอดภัย</div></div>
  </div>
- <div class="req"><span><b>ระบบ</b> Windows 10/11 (64-bit) หรือ macOS 12 ขึ้นไป</span><span><b>พื้นที่</b> ประมาณ 400 MB + ไฟล์เพลงที่นำเข้า</span><span><b>อินเทอร์เน็ต</b> ใช้เฉพาะตอนดาวน์โหลดและอัปเดต</span></div>
-</div></section>
-
-<section id="versions" style="padding-top:0"><div class="wrap">
- <h2>เวอร์ชันทั้งหมด</h2>
- <p class="sub">ดาวน์โหลดเวอร์ชันก่อนหน้าได้ถ้าจำเป็น ข้อมูลนี้ดึงจาก GitHub Releases โดยตรง</p>
- <div class="rels" id="rels"><div class="rel load">กำลังโหลดรายการเวอร์ชัน…</div></div>
+ <div class="req" id="req"><span><b>ระบบปฏิบัติการ</b> Windows 10/11 (64-bit) หรือ macOS 12 ขึ้นไป</span><span><b>พื้นที่ว่าง</b> ประมาณ 400 MB และพื้นที่สำหรับไฟล์สื่อที่นำเข้า</span><span><b>อินเทอร์เน็ต</b> ใช้เฉพาะการติดตั้ง การอัปเดต และการดาวน์โหลดจากลิงก์</span><span><b>รีโมตมือถือ</b> โทรศัพท์และคอมพิวเตอร์ต้องเชื่อมต่อ Wi-Fi เครือข่ายเดียวกัน</span></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
- <span>MR.JOM Studio Player · เครื่องเล่นเสียงและวิดีโอแบบออฟไลน์สำหรับ Windows และ macOS</span>
- <span><a href="https://github.com/wudcc-web/studio-player"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-gh"/></svg> ซอร์สโค้ดบน GitHub</a> · <a href="https://github.com/wudcc-web/studio-player/issues">แจ้งปัญหา</a></span>
+ <span>MR.JOM Studio Player · <span id="ftVer">เวอร์ชันล่าสุด</span></span>
+ <span><a href="https://github.com/wudcc-web/studio-player"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-gh"/></svg> GitHub</a></span>
 </div></footer>
 
 <script>
 {
-const REPO='wudcc-web/studio-player',API='https://api.github.com/repos/'+REPO;
+const REPO='wudcc-web/studio-player';
 const $=s=>document.querySelector(s);
 const mb=b=>(b/1048576).toFixed(0)+' MB';
-const thDate=s=>{try{return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
-const exeOf=r=>(r.assets||[]).find(a=>/\.exe$/i.test(a.name));
-const dmgOf=r=>(r.assets||[]).find(a=>/\.dmg$/i.test(a.name));
-const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-
+const thDate=s=>{try{return new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}};
 const ua=navigator.userAgent,isMac=/Macintosh|Mac OS X/i.test(ua)&&!/iPhone|iPad|iPod/i.test(ua)&&!(navigator.maxTouchPoints>1),isWin=/Windows/i.test(ua),OS=isMac?'mac':'win';
 if(!isMac&&!isWin)$('#osNote').style.display='block';
 if(isMac){$('#dlMac').classList.add('pri');$('#dlWin').classList.remove('pri');$('#btns').prepend($('#dlMac'))}
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('.osp').forEach(p=>p.hidden=p.dataset.p!==t)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));tab(OS);
-
-async function load(){
- let rels=[];
- try{const r=await fetch(API+'/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);rels=(await r.json()).filter(x=>!x.draft&&!x.prerelease)}
- catch(e){$('#rels').innerHTML='';const d=el('div','rel load');d.append('โหลดรายการไม่สำเร็จ — ดูทุกเวอร์ชันได้ที่ ');const a=el('a',null,'หน้า Releases บน GitHub');a.href='https://github.com/'+REPO+'/releases';d.append(a);$('#rels').append(d);return}
- const latest=rels.find(r=>exeOf(r)||dmgOf(r));
- const lw=rels.find(r=>exeOf(r)),lm=rels.find(r=>dmgOf(r));
- if(lw){const a=exeOf(lw);$('#dlWin').href=a.browser_download_url;$('#dlWin .sz').textContent=mb(a.size)}
- if(lm){const a=dmgOf(lm);$('#dlMac').href=a.browser_download_url;$('#dlMac .sz').textContent=mb(a.size)}else{$('#dlMac .sz').textContent='เร็ว ๆ นี้'}
- if(latest){$('#dlVer').textContent=latest.tag_name.replace(/^v/,'');$('#dlDate').textContent='เผยแพร่ '+thDate(latest.published_at)}
- const box=$('#rels');box.innerHTML='';
- if(!rels.length){box.append(el('div','rel load','ยังไม่มีเวอร์ชันที่เผยแพร่'));return}
- rels.forEach(r=>{const a=exeOf(r);const row=el('div','rel');
-  const v=el('div','v num',r.tag_name.replace(/^v/,'เวอร์ชัน '));if(r===latest)v.append(el('span','tag','ล่าสุด'));v.append(el('small',null,thDate(r.published_at)));
-  const notes=el('div','notes',(r.body||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim()||'ตัวติดตั้งสำหรับ Windows (64-bit)');
-  row.append(v,notes);
-  const dl=el('div','gets');[[a,'Windows','i-win'],[dmgOf(r),'macOS','i-apple']].forEach(([x,lab,icn])=>{if(!x)return;const g=el('a','get');g.href=x.browser_download_url;g.innerHTML=`<svg class="ic" style="width:16px;height:16px"><use href="#${icn}"/></svg>`;g.append(el('span','num',lab+' · '+mb(x.size)));dl.append(g)});row.append(dl);
-  box.append(row)});
-}
-load();
+// only the current release is offered; the buttons fall back to the GitHub "latest release" page
+fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+ const exe=(r.assets||[]).find(a=>/\.exe$/i.test(a.name)),dmg=(r.assets||[]).find(a=>/\.dmg$/i.test(a.name)),v=String(r.tag_name||'').replace(/^v/,'');
+ if(exe){$('#dlWin').href=exe.browser_download_url;$('#dlWin .sz').textContent=mb(exe.size)}
+ if(dmg){$('#dlMac').href=dmg.browser_download_url;$('#dlMac .sz').textContent=mb(dmg.size)}
+ if(v){$('#dlVer').textContent=v;$('#ftVer').textContent='เวอร์ชัน '+v}
+ if(r.published_at)$('#dlDate').textContent='เผยแพร่ '+thDate(r.published_at);
+}).catch(()=>{});
 }
 </script>
 </body>

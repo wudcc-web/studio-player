@@ -8,4 +8,5 @@ s = s.replace(/<link rel="manifest"[^>]*>\r?\n/, '')
      .replace('<link rel="icon" href="icon-192.png">', `<link rel="icon" href="icon-192.png">\n<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data:">`);
 if (s.includes('fonts.googleapis.com')) throw new Error('Google Fonts link still present');
 fs.writeFileSync(path.join(root, 'app', 'index.html'), s);
+fs.copyFileSync(path.join(root, 'web', 'remote.html'), path.join(root, 'app', 'remote.html'));
 console.log('app/index.html ready');
