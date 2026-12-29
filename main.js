@@ -9,6 +9,8 @@ const MOD = isMac ? 'Cmd' : 'Ctrl';
 const path = require('path');
 const fs = require('fs');
 const { createRemote } = require('./remote');
+const { createRelay } = require('./relay');
+const qrcode = require('qrcode-generator');
 const { createDownloader } = require('./downloader');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
@@ -205,23 +207,42 @@ ipcMain.handle('update:check', () => checkUpdate(true));
 ipcMain.handle('update:install', () => installUpdate());
 ipcMain.handle('update:releases', () => shell.openExternal(SITE));
 
-// ---------- phone remote ----------
+// ---------- phone remote: direct Wi-Fi (local server) + internet (encrypted relay) ----------
 const toPage = (ch, data) => { if (win && !win.isDestroyed()) win.webContents.send(ch, data); };
+const qr = (text) => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return 'data:image/svg+xml;base64,' + Buffer.from(q.createSvgTag({ cellSize: 6, margin: 3, scalable: true })).toString('base64'); };
+let lanErr = '';
+const sendClients = () => toPage('remote:clients', remote.clients() + relay.clients());
 const remote = createRemote({
   pageFile: path.join(__dirname, 'app', 'remote.html'),
   onCommand: (c) => toPage('remote:cmd', c),
-  onClients: (n) => toPage('remote:clients', n)
+  onClients: sendClients
 });
+const relay = createRelay({
+  brokers: process.env.SP_RELAY_BROKER ? [process.env.SP_RELAY_BROKER] : null,
+  onCommand: (c) => toPage('remote:cmd', c),
+  onClients: sendClients,
+  onStatus: (st) => toPage('remote:relay', st)
+});
+let remoteOn = false;
+function remoteInfo() {
+  if (!remoteOn) return { running: false };
+  const lan = remote.info(), rl = relay.info();
+  return { running: true, clients: remote.clients() + relay.clients(), pin: lan.pin || cfg.remotePin,
+    lan: lan.running ? { url: lan.url, urls: lan.urls, link: lan.link, qr: lan.qr } : { error: lanErr || 'เปิดการเชื่อมต่อผ่าน Wi-Fi ไม่สำเร็จ' },
+    relay: { status: rl.status, link: rl.link, qr: rl.link ? qr(rl.link) : '' } };
+}
 async function remoteStart() {
-  const info = await remote.start(cfg.remotePin);
-  cfg.remotePin = info.pin; cfg.remote = true; saveCfg();
-  return info;
+  remoteOn = true; cfg.remote = true;
+  try { const i = await remote.start(cfg.remotePin); cfg.remotePin = i.pin; lanErr = ''; } catch (e) { lanErr = String(e.message || e); }
+  await relay.start(cfg.relaySecret); cfg.relaySecret = relay.secret;
+  saveCfg();
+  return remoteInfo();
 }
 ipcMain.handle('remote:start', async () => { try { return await remoteStart(); } catch (e) { return { running: false, error: String(e.message || e) }; } });
-ipcMain.handle('remote:stop', () => { remote.stop(); cfg.remote = false; saveCfg(); return { running: false }; });
-ipcMain.handle('remote:info', () => remote.info());
-ipcMain.handle('remote:newPin', () => { cfg.remotePin = remote.newPin(); saveCfg(); return remote.info(); });
-ipcMain.on('remote:state', (_e, s) => { if (s && typeof s === 'object') remote.push(s); });
+ipcMain.handle('remote:stop', () => { remoteOn = false; remote.stop(); relay.stop(); cfg.remote = false; saveCfg(); return { running: false }; });
+ipcMain.handle('remote:info', () => remoteInfo());
+ipcMain.handle('remote:newPin', async () => { if (remote.running()) cfg.remotePin = remote.newPin(); cfg.relaySecret = await relay.renew(); saveCfg(); sendClients(); return remoteInfo(); });
+ipcMain.on('remote:state', (_e, s) => { if (s && typeof s === 'object') { remote.push(s); relay.push(s); } });
 
 // ---------- download from a link ----------
 let dl = null;
@@ -242,6 +263,6 @@ ipcMain.handle('dl:reveal', (_e, file) => { if (file) shell.showItemInFolder(Str
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => { createWindow(); setupUpdater(); if (cfg.remote) remoteStart().catch(() => {}); });
-app.on('before-quit', () => { try { remote.stop(); if (dl) dl.cancelAll(); } catch (e) {} });
+app.on('before-quit', () => { try { remote.stop(); relay.dispose(); if (dl) dl.cancelAll(); } catch (e) {} });
 app.on('window-all-closed', () => app.quit());
 app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

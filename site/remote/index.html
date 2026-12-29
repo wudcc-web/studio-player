@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio Remote">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>MR.JOM Studio Player · รีโมต</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f14;--p1:#12161d;--p2:#181d26;--p3:#222a35;--line:#2a3340;--ink:#eef2f7;--dim:#8f9bab;--faint:#5d6876;--acc:#3fb6ff;--ok:#33d17a;--air:#ff3b4f;--warn:#ff4b4b;--y:#ffc93c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI","Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.num{font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#161c25,#10141a);position:sticky;top:0;z-index:5}
+.top img{width:28px;height:28px;border-radius:7px}
+.top .ttl{flex:1;min-width:0}.top b{display:block;font-size:15px;letter-spacing:.01em}.top small{color:var(--dim);font-size:12px}
+.conn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);white-space:nowrap}
+.conn i{width:8px;height:8px;border-radius:50%;background:var(--faint)}.conn.on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}.conn.off i{background:var(--warn)}
+main{padding:14px 14px 120px;max-width:560px;margin:auto}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:16px}
+.now{position:relative;overflow:hidden}
+.now.air{border-color:#33d17a66;box-shadow:inset 0 0 0 1px #33d17a22}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:var(--p3);color:var(--dim)}
+.state.air{background:var(--air);color:#fff}.state.air::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.title{font-size:19px;font-weight:650;margin:10px 0 2px;line-height:1.3;word-break:break-word}
+.folder{color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{font-size:58px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px;color:var(--acc);line-height:1}
+.big small{font-size:28px;opacity:.75}
+.big.warn{color:var(--warn);animation:blink 1s infinite}
+.bar{position:relative;height:34px;margin:6px 0 0;touch-action:none;cursor:pointer}
+.bar .tr{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:var(--p3)}
+.bar .fill{position:absolute;left:0;top:14px;height:6px;border-radius:3px;background:var(--acc)}
+.bar .knob{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0008}
+.times{display:flex;justify-content:space-between;color:var(--dim);font-size:12.5px}
+.meta{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.meta span:nth-child(odd){color:var(--dim)}.meta span:nth-child(even){text-align:right;font-weight:600;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;gap:10px;align-items:center;margin:16px 0 10px}
+.tb{height:58px;border-radius:14px;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center}
+.tb:active{transform:scale(.96);background:var(--p3)}
+.tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb.play{height:70px;background:var(--ok);border-color:var(--ok);color:#04170b}.tb.play.on{background:var(--y);border-color:var(--y)}
+.tb.play svg{width:32px;height:32px;fill:currentColor;stroke:none}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sb{height:44px;border-radius:12px;background:var(--p2);border:1px solid var(--line);font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.sb:active{background:var(--p3)}.sb.on{border-color:var(--acc);color:var(--acc)}.sb.red{color:#ff8d98}
+.vol{display:flex;align-items:center;gap:12px;margin-top:14px}
+.vol .mute{width:44px;height:44px;border-radius:12px;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.vol .mute.on{color:var(--warn);border-color:#ff4b4b88}
+.vol .mute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vol input{flex:1;height:30px;accent-color:var(--acc)}
+.vol output{width:46px;text-align:right;font-weight:600}
+h2{font-size:14px;color:var(--dim);font-weight:600;margin:22px 4px 8px;display:flex;align-items:center;gap:8px}
+select{width:100%;height:46px;border-radius:12px;background:var(--p1);border:1px solid var(--line);color:var(--ink);font:inherit;padding:0 12px}
+.list{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--p1)}
+.it{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:last-child{border-bottom:0}
+.it .n{color:var(--faint);font-size:13px;text-align:center}
+.it .nm{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .fd{grid-column:2;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .l{grid-row:span 2;color:var(--dim);font-size:13px}
+.it .cue{display:inline-block;background:var(--y);color:#241a00;border-radius:4px;font-size:10px;font-weight:800;padding:0 4px;margin-right:6px;vertical-align:1px}
+.it.cur{background:#33d17a14;box-shadow:inset 3px 0 0 var(--ok)}.it.cur .n{color:var(--ok)}
+.it.sel{background:#3fb6ff1c;box-shadow:inset 3px 0 0 var(--acc)}
+.empty{padding:22px;text-align:center;color:var(--dim)}
+.go{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0c0f1400,#0c0f14 30%);z-index:6;transform:translateY(130%);transition:transform .2s}
+.go.show{transform:none}
+.go button{width:100%;max-width:532px;display:block;margin:auto;height:56px;border-radius:14px;background:var(--air);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 24px #0009}
+.go small{display:block;font-weight:500;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px}
+.login{max-width:380px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login img{width:72px;height:72px;border-radius:18px}
+.login h1{font-size:20px;margin:16px 0 4px}.login p{color:var(--dim);margin:0 0 20px}
+.login input{width:100%;height:58px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--ink);font-size:28px;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}
+.login button{width:100%;height:52px;margin-top:12px;border-radius:14px;background:var(--acc);color:#04121c;font-weight:700;font-size:16px}
+.login .err{color:var(--warn);min-height:22px;margin-top:10px;font-size:14px}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--p3);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+</svg>
+
+<section class="login" id="login" hidden>
+ <img src="icon.png" alt="">
+ <h1>MR.JOM Studio Player</h1>
+ <p>กรอกรหัสเชื่อมต่อ 6 หลักที่แสดงในหน้าต่าง “รีโมตมือถือ” ของโปรแกรม</p>
+ <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="รหัสเชื่อมต่อ">
+ <button id="pinGo">เชื่อมต่อ</button>
+ <div class="err" id="pinErr"></div>
+</section>
+
+<section class="login" id="pair" hidden>
+ <img src="icon.png" alt="">
+ <h1>MR.JOM Studio Player</h1>
+ <p>กรุณาสแกน QR code จากหน้าต่าง “รีโมตมือถือ” ในโปรแกรมบนคอมพิวเตอร์ เพื่อเชื่อมต่อโทรศัพท์เครื่องนี้</p>
+</section>
+
+<div id="app" hidden>
+ <div class="top"><img src="icon.png" alt=""><div class="ttl"><b>MR.JOM Studio Player</b><small id="modeLbl">รีโมตควบคุม</small></div><div class="conn" id="conn"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
+ <main>
+  <div class="card now" id="now">
+   <span class="state" id="state">หยุด</span>
+   <div class="title" id="title">ยังไม่ได้เลือกเพลง</div>
+   <div class="folder" id="folder">&nbsp;</div>
+   <div class="big num" id="rem">-0:00<small>.0</small></div>
+   <div class="bar" id="bar"><div class="tr"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+   <div class="times num"><span id="el">0:00</span><span id="tot">0:00</span></div>
+   <div class="meta"><span>เพลงถัดไป</span><span id="next">—</span><span>จบรายการเวลา</span><span id="endAt" class="num">--:--</span><span id="timerK" hidden>ตั้งเวลาหยุด</span><span id="timer" class="num" hidden></span></div>
+  </div>
+
+  <div class="tp">
+   <button class="tb" data-c="prev" aria-label="ก่อนหน้า"><svg><use href="#i-prev"/></svg></button>
+   <button class="tb" data-c="stop" aria-label="หยุด"><svg><use href="#i-stop"/></svg></button>
+   <button class="tb play" id="playBtn" data-c="toggle" aria-label="เล่นหรือพัก"><svg><use id="playUse" href="#i-play"/></svg></button>
+   <button class="tb" data-c="fadeStop" aria-label="เฟดออกแล้วหยุด" style="font-size:12px;font-weight:700">เฟด<br>หยุด</button>
+   <button class="tb" data-c="next" aria-label="ถัดไป"><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div class="row">
+   <button class="sb" data-nudge="-10">« 10 วิ</button>
+   <button class="sb" id="rep" data-c="repeat">เล่นต่อเนื่อง</button>
+   <button class="sb" data-nudge="10">10 วิ »</button>
+  </div>
+  <div class="vol">
+   <button class="mute" id="mute" data-c="mute" aria-label="ปิดเสียง"><svg><use id="volUse" href="#i-vol"/></svg></button>
+   <input type="range" id="vol" min="0" max="100" step="1" aria-label="ระดับเสียง">
+   <output id="volV" class="num">0%</output>
+  </div>
+
+  <h2>คิวเพลง</h2>
+  <select id="pls" aria-label="เลือกเพลย์ลิสต์"></select>
+  <div class="list" id="list"><div class="empty">กำลังโหลดรายการ…</div></div>
+ </main>
+ <div class="go" id="go"><button id="goBtn">ออกอากาศเพลงที่เลือก<small id="goName"></small></button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Relay transport shared by the desktop app (Node/Electron main) and the phone page (browser).
+// The phone and the computer both connect OUT to a public MQTT broker over secure WebSocket,
+// so it works on any network (campus Wi-Fi with client isolation, wired LAN, 4G/5G).
+// Every message is end-to-end encrypted (AES-256-GCM); the key travels only inside the QR code
+// (URL fragment), never to any server.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RelayCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  // brokers on port 443 first: campus firewalls usually allow only 80/443
+  const BROKERS = [
+    'wss://mqtt.eclipseprojects.io:443/mqtt',
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt',
+    'wss://test.mosquitto.org:8081/mqtt'
+  ];
+  const te = new TextEncoder(), td = new TextDecoder();
+  const C = globalThis.crypto;
+
+  // ---------- tiny MQTT 3.1.1 client (QoS 0) over WebSocket ----------
+  function varLen(n) { const o = []; do { let b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 128; o.push(b); } while (n > 0); return o; }
+  function str(s) { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
+  function packet(type, body) { const h = [type, ...varLen(body.length)]; const out = new Uint8Array(h.length + body.length); out.set(h); out.set(body, h.length); return out; }
+
+  class Mqtt {
+    constructor(url, { onMessage, onState, timeout = 8000 } = {}) {
+      this.url = url; this.onMessage = onMessage || (() => {}); this.onState = onState || (() => {});
+      this.timeout = timeout; this.ws = null; this.subs = new Set(); this.pid = 1; this.buf = new Uint8Array(0);
+      this.ready = false; this.closed = false; this.ping = null;
+    }
+    connect() {
+      return new Promise((resolve, reject) => {
+        let done = false;
+        const fail = (e) => { if (!done) { done = true; reject(e instanceof Error ? e : new Error(String(e))); } try { this.ws && this.ws.close(); } catch (x) {} };
+        const t = setTimeout(() => fail(new Error('timeout')), this.timeout);
+        let ws;
+        try { ws = new WebSocket(this.url, ['mqtt']); } catch (e) { clearTimeout(t); return fail(e); }
+        this.ws = ws; ws.binaryType = 'arraybuffer';
+        ws.onopen = () => {
+          const id = 'sp' + Math.random().toString(36).slice(2, 12);
+          const body = [...str('MQTT'), 4, 0x02, 0, 40, ...str(id)];
+          ws.send(packet(0x10, body));
+        };
+        ws.onerror = () => fail(new Error('network'));
+        ws.onclose = () => {
+          clearTimeout(t); clearInterval(this.ping); const was = this.ready; this.ready = false;
+          if (!done) fail(new Error('closed'));
+          else if (was && !this.closed) this.onState('down');
+        };
+        ws.onmessage = (ev) => {
+          const d = new Uint8Array(ev.data); const nb = new Uint8Array(this.buf.length + d.length); nb.set(this.buf); nb.set(d, this.buf.length); this.buf = nb;
+          for (;;) {
+            if (this.buf.length < 2) break;
+            let mul = 1, len = 0, i = 1, b;
+            do { if (i >= this.buf.length) return; b = this.buf[i++]; len += (b & 127) * mul; mul *= 128; } while (b & 128);
+            if (this.buf.length < i + len) break;
+            const type = this.buf[0], p = this.buf.subarray(i, i + len); this.buf = this.buf.slice(i + len);
+            if ((type & 0xf0) === 0x20) { // CONNACK
+              if (p[1] !== 0) { fail(new Error('refused ' + p[1])); return; }
+              clearTimeout(t); this.ready = true; done = true;
+              this.ping = setInterval(() => { try { ws.send(new Uint8Array([0xc0, 0])); } catch (e) {} }, 25000);
+              for (const s of this.subs) this._sub(s);
+              this.onState('up'); resolve(this);
+            } else if ((type & 0xf0) === 0x30) { // PUBLISH (QoS 0)
+              const tl = (p[0] << 8) | p[1], topic = td.decode(p.subarray(2, 2 + tl));
+              let off = 2 + tl; if (type & 0x06) off += 2;
+              try { this.onMessage(topic, p.slice(off)); } catch (e) {}
+            }
+          }
+        };
+      });
+    }
+    _sub(topic) { const id = this.pid++ & 0xffff || 1; this.ws.send(packet(0x82, [id >> 8, id & 255, ...str(topic), 0])); }
+    subscribe(topic) { this.subs.add(topic); if (this.ready) this._sub(topic); }
+    publish(topic, bytes) {
+      if (!this.ready) return false;
+      const t = str(topic), body = new Uint8Array(t.length + bytes.length); body.set(t); body.set(bytes, t.length);
+      try { this.ws.send(packet(0x30, body)); return true; } catch (e) { return false; }
+    }
+    close() { this.closed = true; clearInterval(this.ping); try { this.ws && this.ws.send(new Uint8Array([0xe0, 0])); this.ws && this.ws.close(); } catch (e) {} }
+  }
+
+  // ---------- encoding / encryption ----------
+  const b64u = (u8) => { let s = ''; u8.forEach((c) => (s += String.fromCharCode(c))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); return Uint8Array.from(b, (c) => c.charCodeAt(0)); };
+  const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+  async function pipeThrough(u8, stream) { const r = new Response(new Blob([u8]).stream().pipeThrough(stream)); return new Uint8Array(await r.arrayBuffer()); }
+  const canZip = typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined';
+
+  class Box {
+    constructor(key) { this.key = key; }
+    static async create(keyBytes) { return new Box(await C.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt', 'decrypt'])); }
+    async seal(obj) {
+      let plain = te.encode(JSON.stringify(obj)), flag = 0;
+      if (canZip && plain.length > 2048) { plain = await pipeThrough(plain, new CompressionStream('gzip')); flag = 1; }
+      const msg = new Uint8Array(plain.length + 1); msg[0] = flag; msg.set(plain, 1);
+      const iv = C.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await C.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, msg));
+      const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+    }
+    async open(bytes) {
+      const pt = new Uint8Array(await C.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12) }, this.key, bytes.subarray(12)));
+      let body = pt.subarray(1);
+      if (pt[0] === 1) body = await pipeThrough(body, new DecompressionStream('gzip'));
+      return JSON.parse(td.decode(body));
+    }
+  }
+
+  // Pairing secret = room id (16 bytes) + AES key (32 bytes); kept together as one string in the QR
+  function newSecret() { return b64u(C.getRandomValues(new Uint8Array(48))); }
+  function parseSecret(s) { const b = unb64u(s); if (b.length !== 48) throw new Error('bad secret'); return { room: hex(b.subarray(0, 16)), key: b.slice(16) }; }
+
+  return { BROKERS, Mqtt, Box, newSecret, parseSecret, b64u, unb64u };
+});
+
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{if(!isFinite(s)||s<0)s=0;s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const REP={off:'เล่นต่อเนื่อง',all:'ซ้ำทั้งรายการ',one:'ซ้ำเพลงเดียว',stop:'จบแล้วหยุด'};
+let key='',S={},recv=0,es=null,sel=null,dragging=false,volT=0,list=null;
+
+// the QR code carries the code in the address (#k=123456); keep it, then hide it from the address bar
+const h=new URLSearchParams(location.hash.slice(1));
+const RELAY=h.has('s')||location.protocol==='https:';
+if(RELAY){}else if(/^\d{6}$/.test(h.get('k')||'')){key=h.get('k');try{localStorage.setItem('sp.key',key)}catch(e){}history.replaceState(null,'',location.pathname)}
+else{try{key=localStorage.getItem('sp.key')||''}catch(e){}}
+
+let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),1600)};
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+async function cmd(c){vib();if(RELAY)return relaySend(c);try{const r=await fetch('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},body:JSON.stringify(c)});if(r.status===401)return showLogin('รหัสเชื่อมต่อเปลี่ยนแล้ว กรุณากรอกรหัสใหม่');if(!r.ok)toast('ส่งคำสั่งไม่สำเร็จ')}catch(e){toast('ขาดการเชื่อมต่อกับโปรแกรม')}}
+
+function showLogin(msg){if(es){es.close();es=null}$('#app').hidden=true;$('#login').hidden=false;$('#pinErr').textContent=msg||'';$('#pin').value='';setTimeout(()=>$('#pin').focus(),50)}
+async function tryKey(k){try{const r=await fetch('/api/check',{headers:{'X-Key':k}});if(r.ok)return'ok';if(r.status===429)return'locked';return'bad'}catch(e){return'net'}}
+$('#pinGo').onclick=async()=>{const k=$('#pin').value.replace(/\D/g,'');if(k.length!==6){$('#pinErr').textContent='กรุณากรอกรหัส 6 หลัก';return}
+ const r=await tryKey(k);if(r==='ok'){key=k;try{localStorage.setItem('sp.key',k)}catch(e){}start()}
+ else $('#pinErr').textContent=r==='locked'?'กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่':r==='net'?'เชื่อมต่อโปรแกรมไม่ได้ กรุณาตรวจสอบ Wi-Fi':'รหัสไม่ถูกต้อง'};
+$('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinGo').click()});
+
+
+// ---------- internet mode: both sides talk through an encrypted relay ----------
+const RC=window.RelayCore;let rc=null,box=null,room='',bIdx=0,custom='',lastApp=0,helloT=null,waitT=null,connecting=false;
+const pid=(()=>{try{let v=localStorage.getItem('sp.pid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('sp.pid',v)}return v}catch(e){return Math.random().toString(36).slice(2,12)}})();
+const rnd=()=>Math.random().toString(36).slice(2,12);
+async function relayPub(o){if(!rc||!rc.ready||!box)return false;try{return rc.publish(`mrjomsp/${room}/p`,await box.seal({...o,id:pid,ts:Date.now(),n:rnd()}))}catch(e){return false}}
+async function relaySend(c){if(!(await relayPub({t:'cmd',c})))toast('ขาดการเชื่อมต่อ กำลังเชื่อมต่อใหม่…')}
+const hello=full=>relayPub({t:'hello',full:!!full});
+async function onRelay(topic,bytes){let m;try{m=await box.open(bytes)}catch(e){return}lastApp=Date.now();setConn(true,'เชื่อมต่อแล้ว');if(m.t==='s'&&m.d)onData(m.d)}
+async function relayConnect(){if(connecting)return;connecting=true;clearTimeout(waitT);if(rc){rc.close();rc=null}
+ const list=RC.BROKERS,url=custom||list[bIdx%list.length];setConn(false,'กำลังเชื่อมต่อ…');
+ const c=new RC.Mqtt(url,{onMessage:onRelay,onState:st=>{if(st==='down'&&c===rc){setConn(false,'กำลังเชื่อมต่อใหม่…');setTimeout(relayConnect,1500)}}});c.subscribe(`mrjomsp/${room}/a`);
+ try{await c.connect()}catch(e){connecting=false;if(!custom)bIdx++;setConn(false,'กำลังเชื่อมต่อ…');return setTimeout(relayConnect,1200)}
+ rc=c;connecting=false;const t0=Date.now();hello(true);clearInterval(helloT);helloT=setInterval(()=>hello(false),10000);
+ // no answer from the computer on this server: try the next one (the computer may be on another)
+ waitT=setTimeout(()=>{if(lastApp<t0){setConn(false,'ไม่พบโปรแกรม · ตรวจสอบว่าเปิดรีโมตมือถือไว้ในโปรแกรม');if(!custom){bIdx++;relayConnect()}else waitT=setTimeout(relayConnect,5000)}},7000)}
+setInterval(()=>{if(RELAY&&rc&&rc.ready&&lastApp&&Date.now()-lastApp>25000)setConn(false,'โปรแกรมไม่ตอบสนอง · กำลังรอ…')},3000);
+async function relayStart(){let sec=h.get('s')||'',b=h.get('b')||'';
+ if(!sec){try{const j=JSON.parse(localStorage.getItem('sp.relay')||'null');if(j){sec=j.s;b=j.b}}catch(e){}}
+ if(!sec){$('#pair').hidden=false;return}
+ try{localStorage.setItem('sp.relay',JSON.stringify({s:sec,b}))}catch(e){}
+ if(/^wss?:\/\//.test(b))custom=b;else bIdx=Math.max(0,parseInt(b,10)||0);
+ let p;try{p=RC.parseSecret(sec);box=await RC.Box.create(p.key)}catch(e){$('#pair').hidden=false;return}
+ room=p.room;$('#modeLbl').textContent='รีโมตควบคุม · ผ่านอินเทอร์เน็ต';$('#app').hidden=false;relayConnect()}
+addEventListener('pagehide',()=>{if(RELAY)relayPub({t:'bye'})});
+function setConn(on,txt){const c=$('#conn');c.className='conn '+(on?'on':'off');c.lastChild.textContent=txt}
+async function start(){if(!key)return showLogin();const r=await tryKey(key);if(r==='bad')return showLogin();if(r==='locked')return showLogin('กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่');
+ $('#login').hidden=true;$('#app').hidden=false;connect()}
+function connect(){if(es)es.close();es=new EventSource('/api/events?k='+encodeURIComponent(key));setConn(false,'กำลังเชื่อมต่อ…');
+ es.onopen=()=>{setConn(true,'เชื่อมต่อแล้ว');cmd({cmd:'sync'})};
+ es.onerror=async()=>{setConn(false,'กำลังเชื่อมต่อใหม่…');if(es.readyState===2){const r=await tryKey(key);if(r==='bad')return showLogin('รหัสเชื่อมต่อเปลี่ยนแล้ว กรุณากรอกรหัสใหม่');setTimeout(connect,2000)}};
+ es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}onData(d)}}
+function onData(d){if('rem'in d){recv=performance.now()}Object.assign(S,d);if(d.playlists)renderPls();if(d.list){list=d.list;renderList()}renderNow()}
+
+function renderPls(){const s=$('#pls'),v=list?list.src:s.value;s.innerHTML=(S.playlists||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${p.n})</option>`).join('');if(v)s.value=v}
+$('#pls').onchange=e=>{sel=null;updGo();cmd({cmd:'view',src:e.target.value})};
+function renderList(){const L=$('#list');if(!list||!list.items.length){L.innerHTML='<div class="empty">ยังไม่มีเพลงในรายการนี้</div>';return}
+ $('#pls').value=list.src;
+ L.innerHTML=list.items.map((x,i)=>`<div class="it" data-k="${esc(x.k)}"><span class="n num">${i+1}</span><span class="nm">${x.c?'<span class="cue">IN/OUT</span>':''}${esc(x.n)}</span><span class="l num">${fmt(x.l)}</span><span class="fd">${esc(x.f)}</span></div>`).join('');markList()}
+function markList(){const cur=S.src===(list&&list.src)?S.k:null;document.querySelectorAll('.it').forEach(e=>{e.classList.toggle('cur',e.dataset.k===cur);e.classList.toggle('sel',e.dataset.k===sel)})}
+$('#list').onclick=e=>{const it=e.target.closest('.it');if(!it)return;sel=sel===it.dataset.k?null:it.dataset.k;markList();updGo()};
+function updGo(){const it=sel&&list&&list.items.find(x=>x.k===sel);$('#go').classList.toggle('show',!!it);$('#goName').textContent=it?it.n:''}
+$('#goBtn').onclick=()=>{if(!sel||!list)return;cmd({cmd:'playItem',src:list.src,k:sel});const it=list.items.find(x=>x.k===sel);toast('ออกอากาศ: '+(it?it.n:''));sel=null;markList();updGo()};
+
+function remNow(){if(!S.playing||!recv)return S.rem||0;return Math.max(0,(S.rem||0)-(performance.now()-recv)/1000)}
+function renderNow(){
+ const st=$('#state'),air=!!S.playing;st.textContent=air?'ON AIR':(S.label||'หยุด');st.classList.toggle('air',air);$('#now').classList.toggle('air',air);
+ $('#title').textContent=S.title||'ยังไม่ได้เลือกเพลง';$('#folder').textContent=S.folder||'\u00a0';
+ $('#playUse').setAttribute('href',air?'#i-pause':'#i-play');$('#playBtn').classList.toggle('on',air);
+ $('#next').textContent=S.next||(S.shuffle?'สุ่มลำดับ':'—');$('#endAt').textContent=S.endAt||'--:--';
+ $('#timerK').hidden=$('#timer').hidden=!S.timer;$('#timer').textContent=fmt(S.timer);
+ $('#rep').textContent=REP[S.repeat]||REP.off;$('#rep').classList.toggle('on',S.repeat&&S.repeat!=='off');
+ $('#mute').classList.toggle('on',!!S.muted);$('#volUse').setAttribute('href',S.muted?'#i-mute':'#i-vol');
+ if(performance.now()-volT>1200){$('#vol').value=Math.round((S.vol||0)*100);$('#volV').textContent=Math.round((S.vol||0)*100)+'%'}
+ markList()}
+function tick(){requestAnimationFrame(tick);if($('#app').hidden)return;const r=remNow(),tot=S.tot||0,el=Math.max(0,tot-r);
+ const rs=Math.floor(r*10)/10,b=$('#rem');const html=`-${fmt(Math.floor(rs))}<small>.${Math.floor(rs*10)%10}</small>`;if(b.innerHTML!==html)b.innerHTML=html;
+ b.classList.toggle('warn',!!S.playing&&S.warnAt>0&&tot>0&&r<=S.warnAt);
+ if(!dragging){const f=tot>0?Math.min(1,el/tot):0;$('#fill').style.width=f*100+'%';$('#knob').style.left=f*100+'%';$('#el').textContent=fmt(el)}$('#tot').textContent=fmt(tot)}
+requestAnimationFrame(tick);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cmd({cmd:b.dataset.c});const n=e.target.closest('[data-nudge]');if(n)cmd({cmd:'nudge',d:+n.dataset.nudge})});
+$('#vol').oninput=e=>{volT=performance.now();$('#volV').textContent=e.target.value+'%';clearTimeout(e.target._t);e.target._t=setTimeout(()=>cmd({cmd:'vol',v:e.target.value/100}),60)};
+// seek by dragging the progress bar; the command is sent when the finger is lifted
+const bar=$('#bar');let frac=0;
+const fAt=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+bar.addEventListener('pointerdown',e=>{if(!(S.tot>0))return;dragging=true;bar.setPointerCapture(e.pointerId);frac=fAt(e);show()});
+bar.addEventListener('pointermove',e=>{if(!dragging)return;frac=fAt(e);show()});
+bar.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;cmd({cmd:'seek',t:frac})});
+bar.addEventListener('pointercancel',()=>{dragging=false});
+function show(){$('#fill').style.width=frac*100+'%';$('#knob').style.left=frac*100+'%';$('#el').textContent=fmt(frac*(S.tot||0))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(RELAY){if(box&&(!rc||!rc.ready))relayConnect();else if(rc&&rc.ready)hello(true);return}if(key&&!$('#app').hidden&&(!es||es.readyState===2))connect()});
+if(RELAY)relayStart();else start();
+})();
+</script>
+</body>
+</html>

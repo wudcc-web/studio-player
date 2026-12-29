@@ -1,7 +1,7 @@
 {
   "name": "studio-player",
   "productName": "Studio Player",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "MR.JOM Studio Player — offline audio/video playout",
   "author": "Studio Player",
   "license": "UNLICENSED",
@@ -34,6 +34,8 @@
       "preload.js",
       "remote.js",
       "downloader.js",
+      "relay.js",
+      "relay-core.js",
       "app/**/*",
       "package.json"
     ],

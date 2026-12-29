@@ -17,7 +17,8 @@ contextBridge.exposeInMainWorld('studio', {
     newPin: () => ipcRenderer.invoke('remote:newPin'),
     state: (s) => ipcRenderer.send('remote:state', s),
     onCommand: (cb) => { ipcRenderer.on('remote:cmd', (_e, c) => cb(c)); },
-    onClients: (cb) => { ipcRenderer.on('remote:clients', (_e, n) => cb(n)); }
+    onClients: (cb) => { ipcRenderer.on('remote:clients', (_e, n) => cb(n)); },
+    onRelay: (cb) => { ipcRenderer.on('remote:relay', (_e, s) => cb(s)); }
   },
   dl: {
     start: (o) => ipcRenderer.invoke('dl:start', o),

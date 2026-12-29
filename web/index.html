@@ -275,6 +275,7 @@ input[type=range]{accent-color:var(--acc);height:28px}
 .dlj .a{display:flex;gap:4px}.dlj .a .btn{height:26px;padding:0 8px;font-size:12px}
 .rqr{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
 .rqr img{width:200px;height:200px;border-radius:10px;background:#fff;padding:6px}
+.rtabs{margin:0 0 16px}.rtabs .btn{flex:1}
 .rinfo .k{font-size:12px;color:var(--dim);margin-top:10px}.rinfo .k:first-child{margin-top:0}
 .rinfo .v{font-size:15px;font-weight:600;word-break:break-all;user-select:text}
 .rinfo .pin{font-size:30px;letter-spacing:.18em;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc)}
@@ -1317,10 +1318,10 @@ if(window.studio&&window.studio.dl){const DL=window.studio.dl,jobsUI=new Map();$
 if(window.studio&&window.studio.remote){const R=window.studio.remote;let rInfo={running:false},rClients=0,rView=null,dynSig='',listSig='',plSig='';$('#bRemote').hidden=false;
  const setBadge=()=>{const b=$('#rBadge');b.hidden=!rClients;b.textContent=rClients;$('#bRemote').classList.toggle('live',!!rInfo.running);$('#bRemote').title=rInfo.running?`รีโมตมือถือ: เปิดอยู่ · เชื่อมต่อ ${rClients} เครื่อง`:'ควบคุมโปรแกรมด้วยโทรศัพท์มือถือผ่าน Wi-Fi'};
  R.info().then(i=>{rInfo=i;setBadge()});
- R.onClients(n=>{const more=n>rClients;rClients=n;setBadge();if(more){dynSig=listSig=plSig='';push(true)}if(!$('#modal').hidden&&$('#rCount'))$('#rCount').textContent=n});
+ R.onClients(n=>{const more=n>rClients;rClients=n;if(n&&!rInfo.running)R.info().then(i=>{rInfo=i;setBadge()});setBadge();if(more){dynSig=listSig=plSig='';push(true)}if(!$('#modal').hidden&&$('#rCount'))$('#rCount').textContent=n});
  const items=src=>queueOf(src).map(it=>{const m=files.get(it.f);return{k:it.k,n:baseName(m.name),f:m.folder,c:hasCue(m)?1:0,l:Math.round(effLen(m)),v:m.kind==='video'?1:0}});
  let lastList=0;
- function push(force){if(!rInfo.running||(!rClients&&!force))return;const d=decks[A],m=curM(),du=dur(),t=d.el.currentTime||0;let rem=0,tot=0;
+ function push(force){if(!rClients&&!force)return;const d=decks[A],m=curM(),du=dur(),t=d.el.currentTime||0;let rem=0,tot=0;
   if(m){const SG=segs(m,du);tot=SG.reduce((a,x)=>a+Math.max(0,x.out-x.in),0);rem=remAt(m,t,du)}
   let nx=null;if(!st.shuffle&&st.cur){const q=curQ(),n=nextIdx();if(n>=0&&q[n]){const nm=files.get(q[n].f);nx=nm?baseName(nm.name):null}}
   const dyn={playing:isPlaying(),label:$('#stateLbl').textContent,title:m?baseName(m.name):'',folder:m?m.folder:'',video:m?.kind==='video',rem:Math.round(rem*100)/100,tot:Math.round(tot*100)/100,warnAt:S().warn,warn:$('#remain').classList.contains('warn'),vol:st.vol,muted:st.muted,repeat:st.repeat,shuffle:st.shuffle,next:nx,endAt:$('#endAt').textContent,src:st.cur?.src||null,k:st.cur?.k||null,timer:timerEnd?Math.max(0,Math.round((timerEnd-Date.now())/1000)):0,ver:1};
@@ -1340,12 +1341,26 @@ if(window.studio&&window.studio.remote){const R=window.studio.remote;let rInfo={
   case'repeat':$('#bRep').click();break;case'shuffle':$('#bShuf').click();break;
   case'playItem':{const q=queueOf(c.src),i=q.findIndex(x=>x.k===c.k);if(i>=0)await playAt(c.src,i,{fade:isPlaying()&&S().xfManual?S().xf:0});break}
   case'view':rView=c.src||null;listSig='';break;case'sync':dynSig=listSig=plSig='';break}}catch(e){}push(true)});
- async function remoteDialog(){const body=()=>rInfo.running?`<div class="rqr"><img src="${rInfo.qr}" alt="QR code สำหรับเชื่อมต่อรีโมต"><div class="rinfo"><div class="k">สถานะ</div><div class="v" style="color:var(--ok)">เปิดใช้งาน · เชื่อมต่อแล้ว <span id="rCount">${rClients}</span> เครื่อง</div><div class="k">ที่อยู่สำหรับเปิดในเบราว์เซอร์มือถือ</div><div class="v">${esc(rInfo.url)}</div><div class="k">รหัสเชื่อมต่อ</div><div class="v pin">${esc(rInfo.pin)}</div></div></div>
-   <ol class="rsteps"><li>เชื่อมต่อโทรศัพท์กับ Wi-Fi เครือข่ายเดียวกับเครื่องนี้</li><li>สแกน QR code ด้วยกล้องโทรศัพท์ (เชื่อมต่อให้อัตโนมัติ) หรือเปิดที่อยู่ด้านบนแล้วกรอกรหัสเชื่อมต่อ</li><li>ควบคุมการเล่น ระดับเสียง และเลือกคิวเพลงจากโทรศัพท์ได้ทันที</li></ol>
-   <p class="rnote">หาก Windows หรือ macOS ถามสิทธิ์การเชื่อมต่อเครือข่าย ให้กด “อนุญาต” (Allow) สำหรับเครือข่ายส่วนตัว · การเปลี่ยนรหัสจะตัดการเชื่อมต่อโทรศัพท์ทุกเครื่องที่เชื่อมอยู่${rInfo.urls&&rInfo.urls.length>1?`<br>ที่อยู่อื่นของเครื่องนี้: ${rInfo.urls.slice(1).map(u=>esc(u.url)).join(' · ')}`:''}</p>`
-   :`<p style="margin:0;color:var(--dim);line-height:1.7">ใช้โทรศัพท์มือถือเป็นรีโมตควบคุมโปรแกรมผ่าน Wi-Fi เครือข่ายเดียวกัน ไม่ต้องติดตั้งแอปเพิ่มเติม</p><ul class="rsteps"><li>เล่น พัก หยุด เปลี่ยนเพลง และเลื่อนตำแหน่ง</li><li>ปรับระดับเสียงและปิดเสียง</li><li>ดูเวลาคงเหลือ และเลือกคิวเพลงจากเพลย์ลิสต์</li></ul>${rInfo.error?`<p class="rnote" style="color:var(--warn)">${esc(rInfo.error)}</p>`:''}`;
+ let rMode=localStorage.getItem('sp.rMode')||'net';
+ const relayTxt=st=>({up:['var(--ok)','พร้อมใช้งาน'],connecting:['#ffc93c','กำลังเชื่อมต่อเซิร์ฟเวอร์…'],error:['var(--warn)','เชื่อมต่ออินเทอร์เน็ตไม่ได้ · ใช้แบบผ่าน Wi-Fi แทนได้'],off:['var(--faint)','ปิดอยู่']})[st]||['var(--faint)',st];
+ R.onRelay(st=>{if(rInfo.relay)rInfo.relay.status=st;const e=$('#rRelaySt');if(e){const [c,t]=relayTxt(st);e.style.color=c;e.textContent=t}if(st==='up'&&$('#rQrNet')&&!$('#rQrNet').getAttribute('src'))R.info().then(i=>{rInfo=i;const q=$('#rQrNet');if(q&&i.relay?.qr)q.src=i.relay.qr})});
+ async function remoteDialog(){
+  const body=()=>{if(!rInfo.running)return`<p style="margin:0;color:var(--dim);line-height:1.7">ใช้โทรศัพท์มือถือเป็นรีโมตควบคุมโปรแกรม ไม่ต้องติดตั้งแอปเพิ่มเติม</p><ul class="rsteps"><li>เล่น พัก หยุด เปลี่ยนเพลง และเลื่อนตำแหน่ง</li><li>ปรับระดับเสียงและปิดเสียง</li><li>ดูเวลาคงเหลือ และเลือกคิวเพลงจากเพลย์ลิสต์</li></ul><p class="rnote">เชื่อมต่อได้ 2 แบบ: ผ่านอินเทอร์เน็ต (ใช้ได้ทุกเครือข่าย รวมถึง 4G/5G) หรือผ่าน Wi-Fi วงเดียวกันโดยตรง</p>${rInfo.error?`<p class="rnote" style="color:var(--warn)">${esc(rInfo.error)}</p>`:''}`;
+   const tabs=`<div class="seg rtabs"><button type="button" class="btn ${rMode==='net'?'on':''}" data-rm="net">ผ่านอินเทอร์เน็ต (แนะนำ)</button><button type="button" class="btn ${rMode==='lan'?'on':''}" data-rm="lan">ผ่าน Wi-Fi โดยตรง</button></div>`;
+   const cnt=`<div class="k">โทรศัพท์ที่เชื่อมต่อ</div><div class="v"><span id="rCount">${rClients}</span> เครื่อง</div>`;
+   if(rMode==='net'){const r=rInfo.relay||{},[c,t]=relayTxt(r.status);
+    return tabs+`<div class="rqr"><img id="rQrNet" src="${r.qr||''}" alt="QR code สำหรับเชื่อมต่อรีโมตผ่านอินเทอร์เน็ต"><div class="rinfo"><div class="k">สถานะ</div><div class="v" id="rRelaySt" style="color:${c}">${t}</div>${cnt}<div class="k">วิธีเชื่อมต่อ</div><div class="v" style="font-weight:500;font-size:14px">สแกน QR code ด้วยกล้องโทรศัพท์ แล้วแตะลิงก์ที่ปรากฏ</div></div></div>
+    <ol class="rsteps"><li>ใช้ได้ทั้ง Wi-Fi ทุกเครือข่าย สายแลน และ 4G/5G ขอเพียงคอมพิวเตอร์และโทรศัพท์เชื่อมต่ออินเทอร์เน็ต</li><li>ข้อมูลทุกคำสั่งเข้ารหัสแบบ End-to-end กุญแจอยู่ใน QR code นี้เท่านั้น ไม่ส่งผ่านเซิร์ฟเวอร์</li><li>บันทึกหน้ารีโมตไว้บนหน้าจอโฮมของโทรศัพท์ เพื่อเปิดใช้ครั้งต่อไปได้ทันที</li></ol>
+    <p class="rnote">การเปลี่ยนรหัสจะยกเลิก QR code เดิม โทรศัพท์ทุกเครื่องต้องสแกนใหม่</p>`}
+   const L=rInfo.lan||{};
+   return tabs+(L.error?`<p class="rnote" style="color:var(--warn)">${esc(L.error)}</p>`:`<div class="rqr"><img src="${L.qr}" alt="QR code สำหรับเชื่อมต่อรีโมตผ่าน Wi-Fi"><div class="rinfo"><div class="k">ที่อยู่สำหรับเปิดในเบราว์เซอร์มือถือ</div><div class="v">${esc(L.url)}</div><div class="k">รหัสเชื่อมต่อ</div><div class="v pin">${esc(rInfo.pin)}</div>${cnt}</div></div>
+    <ol class="rsteps"><li>เชื่อมต่อโทรศัพท์กับ Wi-Fi เครือข่ายเดียวกับคอมพิวเตอร์เครื่องนี้</li><li>สแกน QR code หรือเปิดที่อยู่ด้านบนแล้วกรอกรหัสเชื่อมต่อ</li></ol>
+    <p class="rnote">แบบนี้ไม่ต้องใช้อินเทอร์เน็ต แต่ใช้ไม่ได้กับเครือข่ายที่ปิดการเชื่อมต่อระหว่างอุปกรณ์ (เช่น Wi-Fi องค์กรหรือมหาวิทยาลัย) หากเปิดหน้าไม่ขึ้น ให้ใช้แบบผ่านอินเทอร์เน็ต · บน Windows หากเครือข่ายตั้งเป็น Public ให้อนุญาตโปรแกรมใน Windows Defender Firewall สำหรับ Public networks ด้วย${L.urls&&L.urls.length>1?`<br>ที่อยู่อื่นของเครื่องนี้: ${L.urls.slice(1).map(u=>esc(u.url)).join(' · ')}`:''}</p>`)};
   const acts=()=>rInfo.running?[{label:'ปิดรีโมต',cls:'danger',v:'off'},{label:'เปลี่ยนรหัส',v:'pin'},{label:'เสร็จ',cls:'pri',v:null}]:[{label:'ยกเลิก',v:null},{label:'เปิดใช้รีโมต',cls:'pri',v:'on'}];
-  for(;;){const r=await modal('รีโมตมือถือ',body(),acts());if(r==='on'){rInfo=await R.start();setBadge();if(rInfo.running)push(true);continue}if(r==='off'){rInfo=await R.stop();setBadge();break}if(r==='pin'){rInfo=await R.newPin();setBadge();continue}break}}
+  const onTab=e=>{const b=e.target.closest('[data-rm]');if(!b)return;rMode=b.dataset.rm;localStorage.setItem('sp.rMode',rMode);$('#mBody').innerHTML=body()};
+  $('#mBody').addEventListener('click',onTab);
+  try{for(;;){const r=await modal('รีโมตมือถือ',body(),acts());if(r==='on'){$('#bRemote').disabled=true;toast('กำลังเปิดรีโมต…',15000);rInfo=await R.start();$('#bRemote').disabled=false;$('#toast').hidden=true;setBadge();if(rInfo.running)push(true);continue}if(r==='off'){rInfo=await R.stop();setBadge();break}if(r==='pin'){rInfo=await R.newPin();setBadge();continue}break}}
+  finally{$('#mBody').removeEventListener('click',onTab)}}
  $('#bRemote').onclick=remoteDialog}
 /* ---------- install / offline ---------- */
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#bInstall').hidden=false});

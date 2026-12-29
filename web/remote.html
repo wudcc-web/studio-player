@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Studio Remote">
-<link rel="icon" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>MR.JOM Studio Player · รีโมต</title>
 <style>
 :root{color-scheme:dark;--bg:#0c0f14;--p1:#12161d;--p2:#181d26;--p3:#222a35;--line:#2a3340;--ink:#eef2f7;--dim:#8f9bab;--faint:#5d6876;--acc:#3fb6ff;--ok:#33d17a;--air:#ff3b4f;--warn:#ff4b4b;--y:#ffc93c}
@@ -96,7 +96,7 @@ select{width:100%;height:46px;border-radius:12px;background:var(--p1);border:1px
 </svg>
 
 <section class="login" id="login" hidden>
- <img src="/icon.png" alt="">
+ <img src="icon.png" alt="">
  <h1>MR.JOM Studio Player</h1>
  <p>กรอกรหัสเชื่อมต่อ 6 หลักที่แสดงในหน้าต่าง “รีโมตมือถือ” ของโปรแกรม</p>
  <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="รหัสเชื่อมต่อ">
@@ -104,8 +104,14 @@ select{width:100%;height:46px;border-radius:12px;background:var(--p1);border:1px
  <div class="err" id="pinErr"></div>
 </section>
 
+<section class="login" id="pair" hidden>
+ <img src="icon.png" alt="">
+ <h1>MR.JOM Studio Player</h1>
+ <p>กรุณาสแกน QR code จากหน้าต่าง “รีโมตมือถือ” ในโปรแกรมบนคอมพิวเตอร์ เพื่อเชื่อมต่อโทรศัพท์เครื่องนี้</p>
+</section>
+
 <div id="app" hidden>
- <div class="top"><img src="/icon.png" alt=""><div class="ttl"><b>MR.JOM Studio Player</b><small>รีโมตควบคุม</small></div><div class="conn" id="conn"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
+ <div class="top"><img src="icon.png" alt=""><div class="ttl"><b>MR.JOM Studio Player</b><small id="modeLbl">รีโมตควบคุม</small></div><div class="conn" id="conn"><i></i><span>กำลังเชื่อมต่อ…</span></div></div>
  <main>
   <div class="card now" id="now">
    <span class="state" id="state">หยุด</span>
@@ -143,6 +149,7 @@ select{width:100%;height:46px;border-radius:12px;background:var(--p1);border:1px
 </div>
 <div class="toast" id="toast"></div>
 
+<!--RELAY-CORE-->
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -153,12 +160,13 @@ let key='',S={},recv=0,es=null,sel=null,dragging=false,volT=0,list=null;
 
 // the QR code carries the code in the address (#k=123456); keep it, then hide it from the address bar
 const h=new URLSearchParams(location.hash.slice(1));
-if(/^\d{6}$/.test(h.get('k')||'')){key=h.get('k');try{localStorage.setItem('sp.key',key)}catch(e){}history.replaceState(null,'',location.pathname)}
+const RELAY=h.has('s')||location.protocol==='https:';
+if(RELAY){}else if(/^\d{6}$/.test(h.get('k')||'')){key=h.get('k');try{localStorage.setItem('sp.key',key)}catch(e){}history.replaceState(null,'',location.pathname)}
 else{try{key=localStorage.getItem('sp.key')||''}catch(e){}}
 
 let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),1600)};
 const vib=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
-async function cmd(c){vib();try{const r=await fetch('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},body:JSON.stringify(c)});if(r.status===401)return showLogin('รหัสเชื่อมต่อเปลี่ยนแล้ว กรุณากรอกรหัสใหม่');if(!r.ok)toast('ส่งคำสั่งไม่สำเร็จ')}catch(e){toast('ขาดการเชื่อมต่อกับโปรแกรม')}}
+async function cmd(c){vib();if(RELAY)return relaySend(c);try{const r=await fetch('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json','X-Key':key},body:JSON.stringify(c)});if(r.status===401)return showLogin('รหัสเชื่อมต่อเปลี่ยนแล้ว กรุณากรอกรหัสใหม่');if(!r.ok)toast('ส่งคำสั่งไม่สำเร็จ')}catch(e){toast('ขาดการเชื่อมต่อกับโปรแกรม')}}
 
 function showLogin(msg){if(es){es.close();es=null}$('#app').hidden=true;$('#login').hidden=false;$('#pinErr').textContent=msg||'';$('#pin').value='';setTimeout(()=>$('#pin').focus(),50)}
 async function tryKey(k){try{const r=await fetch('/api/check',{headers:{'X-Key':k}});if(r.ok)return'ok';if(r.status===429)return'locked';return'bad'}catch(e){return'net'}}
@@ -167,13 +175,39 @@ $('#pinGo').onclick=async()=>{const k=$('#pin').value.replace(/\D/g,'');if(k.len
  else $('#pinErr').textContent=r==='locked'?'กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่':r==='net'?'เชื่อมต่อโปรแกรมไม่ได้ กรุณาตรวจสอบ Wi-Fi':'รหัสไม่ถูกต้อง'};
 $('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinGo').click()});
 
+
+// ---------- internet mode: both sides talk through an encrypted relay ----------
+const RC=window.RelayCore;let rc=null,box=null,room='',bIdx=0,custom='',lastApp=0,helloT=null,waitT=null,connecting=false;
+const pid=(()=>{try{let v=localStorage.getItem('sp.pid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('sp.pid',v)}return v}catch(e){return Math.random().toString(36).slice(2,12)}})();
+const rnd=()=>Math.random().toString(36).slice(2,12);
+async function relayPub(o){if(!rc||!rc.ready||!box)return false;try{return rc.publish(`mrjomsp/${room}/p`,await box.seal({...o,id:pid,ts:Date.now(),n:rnd()}))}catch(e){return false}}
+async function relaySend(c){if(!(await relayPub({t:'cmd',c})))toast('ขาดการเชื่อมต่อ กำลังเชื่อมต่อใหม่…')}
+const hello=full=>relayPub({t:'hello',full:!!full});
+async function onRelay(topic,bytes){let m;try{m=await box.open(bytes)}catch(e){return}lastApp=Date.now();setConn(true,'เชื่อมต่อแล้ว');if(m.t==='s'&&m.d)onData(m.d)}
+async function relayConnect(){if(connecting)return;connecting=true;clearTimeout(waitT);if(rc){rc.close();rc=null}
+ const list=RC.BROKERS,url=custom||list[bIdx%list.length];setConn(false,'กำลังเชื่อมต่อ…');
+ const c=new RC.Mqtt(url,{onMessage:onRelay,onState:st=>{if(st==='down'&&c===rc){setConn(false,'กำลังเชื่อมต่อใหม่…');setTimeout(relayConnect,1500)}}});c.subscribe(`mrjomsp/${room}/a`);
+ try{await c.connect()}catch(e){connecting=false;if(!custom)bIdx++;setConn(false,'กำลังเชื่อมต่อ…');return setTimeout(relayConnect,1200)}
+ rc=c;connecting=false;const t0=Date.now();hello(true);clearInterval(helloT);helloT=setInterval(()=>hello(false),10000);
+ // no answer from the computer on this server: try the next one (the computer may be on another)
+ waitT=setTimeout(()=>{if(lastApp<t0){setConn(false,'ไม่พบโปรแกรม · ตรวจสอบว่าเปิดรีโมตมือถือไว้ในโปรแกรม');if(!custom){bIdx++;relayConnect()}else waitT=setTimeout(relayConnect,5000)}},7000)}
+setInterval(()=>{if(RELAY&&rc&&rc.ready&&lastApp&&Date.now()-lastApp>25000)setConn(false,'โปรแกรมไม่ตอบสนอง · กำลังรอ…')},3000);
+async function relayStart(){let sec=h.get('s')||'',b=h.get('b')||'';
+ if(!sec){try{const j=JSON.parse(localStorage.getItem('sp.relay')||'null');if(j){sec=j.s;b=j.b}}catch(e){}}
+ if(!sec){$('#pair').hidden=false;return}
+ try{localStorage.setItem('sp.relay',JSON.stringify({s:sec,b}))}catch(e){}
+ if(/^wss?:\/\//.test(b))custom=b;else bIdx=Math.max(0,parseInt(b,10)||0);
+ let p;try{p=RC.parseSecret(sec);box=await RC.Box.create(p.key)}catch(e){$('#pair').hidden=false;return}
+ room=p.room;$('#modeLbl').textContent='รีโมตควบคุม · ผ่านอินเทอร์เน็ต';$('#app').hidden=false;relayConnect()}
+addEventListener('pagehide',()=>{if(RELAY)relayPub({t:'bye'})});
 function setConn(on,txt){const c=$('#conn');c.className='conn '+(on?'on':'off');c.lastChild.textContent=txt}
 async function start(){if(!key)return showLogin();const r=await tryKey(key);if(r==='bad')return showLogin();if(r==='locked')return showLogin('กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่');
  $('#login').hidden=true;$('#app').hidden=false;connect()}
 function connect(){if(es)es.close();es=new EventSource('/api/events?k='+encodeURIComponent(key));setConn(false,'กำลังเชื่อมต่อ…');
  es.onopen=()=>{setConn(true,'เชื่อมต่อแล้ว');cmd({cmd:'sync'})};
  es.onerror=async()=>{setConn(false,'กำลังเชื่อมต่อใหม่…');if(es.readyState===2){const r=await tryKey(key);if(r==='bad')return showLogin('รหัสเชื่อมต่อเปลี่ยนแล้ว กรุณากรอกรหัสใหม่');setTimeout(connect,2000)}};
- es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}if('rem'in d){recv=performance.now()}Object.assign(S,d);if(d.playlists)renderPls();if(d.list){list=d.list;renderList()}renderNow()}}
+ es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}onData(d)}}
+function onData(d){if('rem'in d){recv=performance.now()}Object.assign(S,d);if(d.playlists)renderPls();if(d.list){list=d.list;renderList()}renderNow()}
 
 function renderPls(){const s=$('#pls'),v=list?list.src:s.value;s.innerHTML=(S.playlists||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${p.n})</option>`).join('');if(v)s.value=v}
 $('#pls').onchange=e=>{sel=null;updGo();cmd({cmd:'view',src:e.target.value})};
@@ -212,8 +246,8 @@ bar.addEventListener('pointermove',e=>{if(!dragging)return;frac=fAt(e);show()});
 bar.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;cmd({cmd:'seek',t:frac})});
 bar.addEventListener('pointercancel',()=>{dragging=false});
 function show(){$('#fill').style.width=frac*100+'%';$('#knob').style.left=frac*100+'%';$('#el').textContent=fmt(frac*(S.tot||0))}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&!$('#app').hidden&&(!es||es.readyState===2))connect()});
-start();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(RELAY){if(box&&(!rc||!rc.ready))relayConnect();else if(rc&&rc.ready)hello(true);return}if(key&&!$('#app').hidden&&(!es||es.readyState===2))connect()});
+if(RELAY)relayStart();else start();
 })();
 </script>
 </body>
